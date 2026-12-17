@@ -644,7 +644,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             <div id="status-auto-bkp-dia" style="font-size: 10.5px; color: #86efac; text-align: center; line-height: 1.35; padding: 6px 8px; background: rgba(255,255,255,0.05); border-radius: 6px;" title="Arquivo único substituído automaticamente a cada movimentação">Auto-BKP Único Ativo</div>
             <button type="button" class="backup-btn" id="btn-vincular-pasta-bkp" onclick="vincularArquivoUnicoBackup()"><i class="fa-solid fa-folder-open"></i> Vincular Arquivo BKP Único</button>
             <button type="button" class="backup-btn" onclick="exportarBackup()"><i class="fa-solid fa-download"></i> Salvar Backup</button>
-            <button type="button" class="backup-btn" onclick="document.getElementById('import-file').click()"><i class="fa-solid fa-upload"></i> Restaurar Backup</button>
+            <button type="button" class="backup-btn" id="btn-restaurar-bkp" onclick="abrirSeletorRestaurarBackup()"><i class="fa-solid fa-upload"></i> Restaurar Backup</button>
             <input type="file" id="import-file" style="display:none" onchange="importarBackup(event)">
         </div>
     </aside>
@@ -919,7 +919,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <button type="button" class="btn" style="background: #64748b;" onclick="definirPeriodo30DiasHosp()">Últimos 30 Dias</button>
                     </div>
                     <table>
-                        <thead><tr><th>Hóspede Principal & Acompanhantes</th><th>Quarto</th><th>Período (Entrada / Saída)</th><th>Veículo / Placa</th><th>Toalhas</th><th>Pagamento</th><th>Status</th></tr></thead>
+                        <thead><tr><th>Hóspede Principal & Acompanhantes</th><th>Quarto</th><th>Período (Entrada / Saída)</th><th>Veículo / Placa</th><th>Toalhas</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
                         <tbody id="tabela-relatorio-hospedes"></tbody>
                     </table>
                 </div>
@@ -1252,7 +1252,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                             <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--primary);"></i> Histórico de Vendas de Frigobar</h3>
                         </div>
                         <table>
-                            <thead><tr><th>Data/Hora</th><th>Item</th><th>Qtd</th><th>Quarto</th><th>Total</th><th>Pagamento</th></tr></thead>
+                            <thead><tr><th>Data/Hora</th><th>Item</th><th>Qtd</th><th>Quarto</th><th>Total</th><th>Pagamento</th><th>Ações</th></tr></thead>
                             <tbody id="tabela-frigobar-vendas"></tbody>
                         </table>
                     </div>
@@ -1441,7 +1441,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <button type="button" class="btn" style="background: #64748b;" onclick="definirPeriodo30DiasFin()">Últimos 30 Dias</button>
                     </div>
                     <table>
-                        <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th></tr></thead>
+                        <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th><th>Ações</th></tr></thead>
                         <tbody id="tabela-financeiro"></tbody>
                     </table>
                     <div id="paginacao-financeiro" class="pagination-bar"></div>
@@ -2536,6 +2536,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 opCaixa.value = usuarioLogadoAtual.nome;
             }
 
+            atualizarVisibilidadeBotoesBackupMaster();
             let liMenuUsuarios = document.getElementById('li-menu-usuarios');
             if(liMenuUsuarios) {
                 liMenuUsuarios.style.display = isMaster ? 'block' : 'none';
@@ -2559,6 +2560,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
         function sairSistemaUsuario() {
             usuarioLogadoAtual = null;
+            atualizarVisibilidadeBotoesBackupMaster();
             estoqueAdminLiberado = false;
             document.getElementById('input-senha-acesso').value = '';
             document.getElementById('login-erro').style.display = 'none';
@@ -2677,6 +2679,19 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
             saveDB(db);
             limparFormUsuario();
+        }
+
+
+        function ehUsuarioMaster() {
+            return !!(usuarioLogadoAtual && usuarioLogadoAtual.perfil === 'Master');
+        }
+
+        function exigirMasterParaDeletar(acaoDescricao = 'excluir este registro') {
+            if (!ehUsuarioMaster()) {
+                mostrarToast(`Acesso negado: apenas o usuário Master pode ${acaoDescricao}.`, 'error');
+                return false;
+            }
+            return true;
         }
 
         function excluirUsuarioSistema(userId) {
@@ -2994,7 +3009,24 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             }
         }
 
+
+        function abrirSeletorRestaurarBackup() {
+            if (!exigirMasterParaDeletar('restaurar backup')) return;
+            document.getElementById('import-file')?.click();
+        }
+
+        function atualizarVisibilidadeBotoesBackupMaster() {
+            let isMaster = ehUsuarioMaster();
+            let btnVinc = document.getElementById('btn-vincular-pasta-bkp');
+            let btnRest = document.getElementById('btn-restaurar-bkp');
+            let inpFile = document.getElementById('import-file');
+            if (btnVinc) btnVinc.style.display = isMaster ? 'flex' : 'none';
+            if (btnRest) btnRest.style.display = isMaster ? 'flex' : 'none';
+            if (inpFile && !isMaster) inpFile.value = '';
+        }
+
         async function vincularArquivoUnicoBackup() {
+            if (!exigirMasterParaDeletar('vincular arquivo de backup')) return;
             try {
                 if (window.showSaveFilePicker) {
                     const handle = await window.showSaveFilePicker({
@@ -3125,6 +3157,10 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function importarBackup(event) {
+            if (!exigirMasterParaDeletar('restaurar backup')) {
+                if (event && event.target) event.target.value = '';
+                return;
+            }
             let file = event.target.files[0];
             if (!file) return;
             let reader = new FileReader();
@@ -3265,6 +3301,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function excluirQuarto(quartoId) {
+            if (!exigirMasterParaDeletar('excluir quarto')) return;
             let db = getDB();
             let q = db.quartos.find(item => item.id == quartoId);
             if(!q) return;
@@ -3280,6 +3317,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function excluirHospede(hospedeId) {
+            if (!exigirMasterParaDeletar('excluir hóspede')) return;
             let db = getDB();
             let h = db.hospedes.find(item => item.id == hospedeId);
             if(!h) return;
@@ -3352,6 +3390,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function excluirEmpresa(empresaId) {
+            if (!exigirMasterParaDeletar('excluir empresa')) return;
             let db = getDB();
             let emp = (db.empresas || []).find(e => e.id == empresaId);
             if(!emp) return;
@@ -3402,7 +3441,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <button type="button" class="btn btn-sm btn-accent" onclick="abrirModalOrdemPagamentoEmpresa(${emp.id})" title="Gerar Ordem de Pagamento da Empresa"><i class="fa-solid fa-file-invoice-dollar"></i> Ordem Pag.</button>
                         <button type="button" class="btn btn-sm" style="background:var(--primary);" onclick="abrirHistoricoPorTermo('${nomeEsc}')" title="Ver Histórico da Empresa"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</button>
                         <button type="button" class="btn btn-sm btn-success" onclick="editarEmpresaCadastro(${emp.id})" title="Editar Empresa"><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="excluirEmpresa(${emp.id})"><i class="fa-solid fa-trash"></i></button>
+                        ${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirEmpresa(${emp.id})" title="Excluir Empresa (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}
                     </td>
                 </tr>`;
             });
@@ -5573,6 +5612,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function excluirAdiantamentoPessoa(id) {
+            if (!exigirMasterParaDeletar('excluir adiantamento salarial')) return;
             let db = getDB();
             if(confirm('Excluir este lançamento de adiantamento salarial?')) {
                 db.adiantamentos_salarios = (db.adiantamentos_salarios || []).filter(a => a.id != id);
@@ -5622,7 +5662,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <td><span class="badge badge-info">${escapeHtml(a.pagamento)}</span></td>
                         <td>${escapeHtml(a.obs || '-')}</td>
                         <td><b style="color:var(--danger);">R$ ${(parseFloat(a.valor) || 0).toFixed(2)}</b></td>
-                        <td class="print-btn"><button type="button" class="btn btn-danger btn-sm" onclick="excluirAdiantamentoPessoa(${a.id})"><i class="fa-solid fa-trash"></i></button></td>
+                        <td class="print-btn">${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirAdiantamentoPessoa(${a.id})" title="Excluir Adiantamento (Master)"><i class="fa-solid fa-trash"></i></button>` : '<span style="color:var(--text-light); font-size:11.5px;">Master</span>'}</td>
                     </tr>`;
                 });
             }
@@ -6373,7 +6413,70 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             mostrarToast('Estacionamento registrado!');
         }
 
+
+        function excluirReserva(reservaId) {
+            if (!exigirMasterParaDeletar('excluir reserva/estadia')) return;
+            let db = getDB();
+            let res = (db.reservas || []).find(r => String(r.id) === String(reservaId));
+            if (!res) return;
+            let h = (db.hospedes || []).find(item => item.id == res.hospede_id) || { nome: 'Hóspede' };
+            let q = (db.quartos || []).find(item => item.id == res.quarto_id);
+            let msg = res.status === 'Hospedado'
+                ? `ATENÇÃO: Esta reserva está com check-in ativo (Hóspede: ${h.nome}). Deseja realmente excluir e liberar o quarto?`
+                : `Tem certeza que deseja excluir a reserva/estadia de ${h.nome} (Nota ${res.numNota || '-'})?`;
+            if (!confirm(msg)) return;
+
+            if (res.status === 'Hospedado' || res.status === 'Confirmada') {
+                if (q) {
+                    q.status = 'Disponível';
+                    q.manutencaoMotivo = '';
+                }
+            }
+            if (Array.isArray(db.estacionamento)) {
+                db.estacionamento = db.estacionamento.filter(e => String(e.reserva_id) !== String(reservaId));
+            }
+            db.reservas = (db.reservas || []).filter(r => String(r.id) !== String(reservaId));
+            saveDB(db);
+            mostrarToast('Reserva/estadia excluída!');
+        }
+
+        function excluirVendaFrigobar(vendaId) {
+            if (!exigirMasterParaDeletar('excluir venda de frigobar')) return;
+            let db = getDB();
+            let v = (db.frigobar_vendas || []).find(item => String(item.id) === String(vendaId));
+            if (!v) return;
+            if (!confirm(`Excluir venda de ${v.qtd || 1}x ${v.itemName || 'item'} (Quarto ${v.quartoNum || '?'})?`)) return;
+
+            let devolverEstoque = confirm('Deseja devolver a quantidade vendida ao estoque do frigobar?');
+            if (devolverEstoque && v.itemId) {
+                let itemEst = (db.frigobar_itens || []).find(i => String(i.id) === String(v.itemId));
+                if (itemEst) {
+                    itemEst.estoque = (itemEst.estoque || 0) + (parseInt(v.qtd) || 0);
+                }
+            }
+
+            db.frigobar_vendas = (db.frigobar_vendas || []).filter(item => String(item.id) !== String(vendaId));
+            saveDB(db);
+            mostrarToast('Venda de frigobar excluída!');
+        }
+
+        function excluirLancamentoFinanceiro(finId) {
+            if (!exigirMasterParaDeletar('excluir lançamento financeiro')) return;
+            let db = getDB();
+            let f = (db.financeiro || []).find(item => String(item.id) === String(finId));
+            if (!f) return;
+            if (!confirm(`Excluir o lançamento "${f.descricao || 'Financeiro'}" no valor de R$ ${(parseFloat(f.valor) || 0).toFixed(2)}?`)) return;
+
+            if (f.adiantamento_id && Array.isArray(db.adiantamentos_salarios)) {
+                db.adiantamentos_salarios = db.adiantamentos_salarios.filter(a => String(a.id) !== String(f.adiantamento_id));
+            }
+            db.financeiro = (db.financeiro || []).filter(item => String(item.id) !== String(finId));
+            saveDB(db);
+            mostrarToast('Lançamento financeiro excluído!');
+        }
+
         function excluirEstacionamento(id) {
+            if (!exigirMasterParaDeletar('excluir registro de estacionamento')) return;
             let db = getDB();
             if(confirm('Excluir este registro?')) {
                 db.estacionamento = db.estacionamento.filter(item => item.id != id);
@@ -6455,6 +6558,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function excluirItemFrigobar(id) {
+            if (!exigirMasterParaDeletar('excluir produto do frigobar')) return;
             if(!verificarSenhaAdminEstoque()) return;
             let db = getDB();
             if(confirm('Excluir este produto do frigobar?')) {
@@ -6557,7 +6661,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             });
 
             if(filtradas.length === 0) {
-                tbodyRel.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-light);">Nenhuma reserva encontrada no período.</td></tr>`;
+                tbodyRel.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--text-light);">Nenhuma reserva encontrada no período.</td></tr>`;
                 return;
             }
 
@@ -6702,7 +6806,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     <td><span class="badge ${badgeStatus}">${escapeHtml(q.status)}</span></td>
                     <td><span class="badge ${badgeLimpeza}">${escapeHtml(q.limpeza)}</span> <button type="button" class="btn btn-sm" onclick="mudarLimpeza(${q.id})">Mudar</button></td>
                     <td>${manutCol}</td>
-                    <td style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-success" onclick="editarQuartoCadastro(${q.id})" title="Editar Quarto"><i class="fa-solid fa-pen"></i></button><button type="button" class="btn btn-danger btn-sm" onclick="excluirQuarto(${q.id})"><i class="fa-solid fa-trash"></i></button></td>
+                    <td style="display:flex; gap:6px;"><button type="button" class="btn btn-sm btn-success" onclick="editarQuartoCadastro(${q.id})" title="Editar Quarto"><i class="fa-solid fa-pen"></i></button>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirQuarto(${q.id})" title="Excluir Quarto (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}</td>
                 </tr>`;
 
                 if(q.status === 'Disponível' && q.limpeza === 'Limpo') {
@@ -6880,7 +6984,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <td class="print-btn" style="display:flex; gap:6px; align-items:center;">
                             <button type="button" class="btn btn-sm" style="background:#64748b;" title="Diminuir 1" onclick="ajustarEstoqueFrigobar(${i.id}, -1)">-1</button>
                             <button type="button" class="btn btn-success btn-sm" title="Adicionar 1" onclick="ajustarEstoqueFrigobar(${i.id}, 1)">+1</button>
-                            <button type="button" class="btn btn-danger btn-sm" title="Excluir produto" onclick="excluirItemFrigobar(${i.id})"><i class="fa-solid fa-trash"></i></button>
+                            ${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" title="Excluir produto (Master)" onclick="excluirItemFrigobar(${i.id})"><i class="fa-solid fa-trash"></i></button>` : ''}
                         </td>
                     </tr>`;
                 });
@@ -6910,7 +7014,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let tbodyFrigVendas = document.getElementById('tabela-frigobar-vendas');
             if(tbodyFrigVendas) {
                 tbodyFrigVendas.innerHTML = '';
-                db.frigobar_vendas.slice().reverse().forEach(v => tbodyFrigVendas.innerHTML += `<tr><td>${escapeHtml(v.dataHora)}</td><td>${escapeHtml(v.itemName)}</td><td>${v.qtd}</td><td>Quarto ${escapeHtml(v.quartoNum)}</td><td><b>R$ ${v.total.toFixed(2)}</b></td><td>${escapeHtml(v.pagamento)}</td></tr>`);
+                db.frigobar_vendas.slice().reverse().forEach(v => tbodyFrigVendas.innerHTML += `<tr><td>${escapeHtml(v.dataHora)}</td><td>${escapeHtml(v.itemName)}</td><td>${v.qtd}</td><td>Quarto ${escapeHtml(v.quartoNum)}</td><td><b>R$ ${v.total.toFixed(2)}</b></td><td>${escapeHtml(v.pagamento)}</td><td>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirVendaFrigobar(${v.id})" title="Excluir Venda (Master)"><i class="fa-solid fa-trash"></i></button>` : '<span style="color:var(--text-light); font-size:11.5px;">Master</span>'}</td></tr>`);
             }
 
             let inicioEst = document.getElementById('rel-est-inicio').value;
@@ -6919,7 +7023,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let tbodyEst = document.getElementById('tabela-estacionamento');
             if(tbodyEst) {
                 tbodyEst.innerHTML = '';
-                estFiltrado.forEach(e => tbodyEst.innerHTML += `<tr><td>${formatarDataBR(e.entrada)} até ${formatarDataBR(e.saida)}</td><td><b>${escapeHtml(e.dono)}</b></td><td>${escapeHtml(e.veiculo)} (${escapeHtml(e.placa)})</td><td><b>R$ ${(parseFloat(e.total) || 0).toFixed(2)}</b></td><td>${escapeHtml(e.pagamento)}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="excluirEstacionamento(${e.id})"><i class="fa-solid fa-trash"></i></button></td></tr>`);
+                estFiltrado.forEach(e => tbodyEst.innerHTML += `<tr><td>${formatarDataBR(e.entrada)} até ${formatarDataBR(e.saida)}</td><td><b>${escapeHtml(e.dono)}</b></td><td>${escapeHtml(e.veiculo)} (${escapeHtml(e.placa)})</td><td><b>R$ ${(parseFloat(e.total) || 0).toFixed(2)}</b></td><td>${escapeHtml(e.pagamento)}</td><td>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirEstacionamento(${e.id})" title="Excluir Estacionamento (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`);
             }
 
             atualizarCaixaFrigobar();
@@ -6937,7 +7041,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let fatiaFin = finOrdenado.slice((pFin - 1) * ITENS_POR_PAGINA, pFin * ITENS_POR_PAGINA);
             fatiaFin.forEach(f => {
                 let cor = f.tipo === 'Receita' ? 'color:var(--success)' : 'color:var(--danger)';
-                tbodyFin.innerHTML += `<tr><td>${formatarDataBR(f.data)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td></tr>`;
+                tbodyFin.innerHTML += `<tr><td>${formatarDataBR(f.data)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td><td>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})" title="Excluir Lançamento (Master)"><i class="fa-solid fa-trash"></i></button>` : '<span style="color:var(--text-light); font-size:11.5px;">Master</span>'}</td></tr>`;
             });
             renderizarControlesPaginacao('paginacao-financeiro', 'financeiro', totalFinFiltrado, 'irPaginaFinanceiro');
             atualizarDashboardAcionavel(db, hojeStr);
@@ -7033,7 +7137,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     <td style="display:flex; gap:6px;">
                         <button type="button" class="btn btn-sm" style="background:var(--primary);" onclick="abrirHistoricoPorTermo('${nomeEsc}')" title="Ver Histórico"><i class="fa-solid fa-clock-rotate-left"></i></button>
                         <button type="button" class="btn btn-sm btn-success" onclick="selecionarHospedeCadastro(${h.id})" title="Editar Cadastro"><i class="fa-solid fa-pen"></i></button>
-                        <button type="button" class="btn btn-danger btn-sm" onclick="excluirHospede(${h.id})" title="Excluir"><i class="fa-solid fa-trash"></i></button>
+                        ${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirHospede(${h.id})" title="Excluir Hóspede (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}
                     </td>
                 </tr>`;
             });

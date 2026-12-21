@@ -456,6 +456,35 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         </div>
     </div>
 
+    <!-- Modal para Editar Lançamento Financeiro (Valor e Forma de Pagamento) -->
+    <div id="modal-editar-financeiro" class="modal-overlay" onmousedown="if(event.target === this) fecharModalEditarFinanceiro()">
+        <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+            <h3><i class="fa-solid fa-pen-to-square" style="color: var(--accent);"></i> Editar Lançamento Financeiro</h3>
+            <div id="modal-edit-fin-info" class="modal-summary-box"></div>
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+                <div class="form-group">
+                    <label>Valor (R$) *</label>
+                    <input type="number" step="0.01" min="0.01" id="modal-edit-fin-valor" placeholder="0.00" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
+                </div>
+                <div class="form-group">
+                    <label>Forma de Pagamento *</label>
+                    <select id="modal-edit-fin-pagamento">
+                        <option value="Dinheiro">Dinheiro</option>
+                        <option value="PIX">PIX</option>
+                        <option value="Cartão de Crédito">Cartão de Crédito</option>
+                        <option value="Cartão de Débito">Cartão de Débito</option>
+                        <option value="Transferência / Boleto">Transferência / Boleto</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalEditarFinanceiro()">Cancelar</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="confirmarEdicaoFinanceiro()"><i class="fa-solid fa-check"></i> Salvar Alteração</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal para Troca de Quarto -->
     <div id="modal-troca-quarto" class="modal-overlay" onmousedown="if(event.target === this) fecharModalTrocaQuarto()">
         <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
@@ -2823,7 +2852,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
         window.addEventListener('keydown', function(e) {
             if (e.key === 'Escape') {
-                ['modal-baixa-divida', 'modal-troca-quarto', 'modal-manutencao-quarto', 'modal-detalhe-divida', 'modal-acoes-quarto-recep', 'modal-rapido-hospede', 'modal-ordem-pagamento'].forEach(id => {
+                ['modal-baixa-divida', 'modal-editar-financeiro', 'modal-troca-quarto', 'modal-manutencao-quarto', 'modal-detalhe-divida', 'modal-acoes-quarto-recep', 'modal-rapido-hospede', 'modal-ordem-pagamento'].forEach(id => {
                     let el = document.getElementById(id);
                     if(el && el.style.display === 'flex') el.style.display = 'none';
                 });
@@ -6478,6 +6507,78 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             mostrarToast('Venda de frigobar excluída!');
         }
 
+        let lancamentoFinEditId = null;
+
+        function abrirModalEditarFinanceiro(finId) {
+            let db = getDB();
+            let f = (db.financeiro || []).find(item => String(item.id) === String(finId));
+            if (!f) {
+                mostrarToast('Lançamento financeiro não encontrado.', 'error');
+                return;
+            }
+            lancamentoFinEditId = f.id;
+            document.getElementById('modal-edit-fin-info').innerHTML = `
+                <b>Data:</b> ${formatarDataBR(f.data)} &nbsp;|&nbsp; <b>Tipo:</b> ${escapeHtml(f.tipo)}<br>
+                <b>Descrição:</b> ${escapeHtml(f.descricao)}
+            `;
+            document.getElementById('modal-edit-fin-valor').value = (parseFloat(f.valor) || 0).toFixed(2);
+            let selPag = document.getElementById('modal-edit-fin-pagamento');
+            let formaAtual = f.formaPagamento || 'Dinheiro';
+            if (!Array.from(selPag.options).some(opt => opt.value === formaAtual)) {
+                let newOpt = document.createElement('option');
+                newOpt.value = formaAtual;
+                newOpt.text = formaAtual;
+                selPag.appendChild(newOpt);
+            }
+            selPag.value = formaAtual;
+            document.getElementById('modal-editar-financeiro').style.display = 'flex';
+            setTimeout(() => {
+                let inp = document.getElementById('modal-edit-fin-valor');
+                if (inp) { inp.focus(); inp.select(); }
+            }, 40);
+        }
+
+        function fecharModalEditarFinanceiro() {
+            document.getElementById('modal-editar-financeiro').style.display = 'none';
+            lancamentoFinEditId = null;
+        }
+
+        function confirmarEdicaoFinanceiro() {
+            if (!lancamentoFinEditId) return;
+            let novoValor = parseFloat(document.getElementById('modal-edit-fin-valor').value);
+            let novaForma = document.getElementById('modal-edit-fin-pagamento').value;
+
+            if (isNaN(novoValor) || novoValor <= 0) {
+                mostrarToast('Informe um valor válido maior que zero.', 'error');
+                return;
+            }
+
+            let db = getDB();
+            let f = (db.financeiro || []).find(item => String(item.id) === String(lancamentoFinEditId));
+            if (!f) {
+                mostrarToast('Lançamento não encontrado.', 'error');
+                fecharModalEditarFinanceiro();
+                return;
+            }
+
+            let valorAntigo = parseFloat(f.valor) || 0;
+            f.valor = novoValor;
+            f.formaPagamento = novaForma;
+
+            // Se estiver vinculado a um adiantamento salarial, sincroniza o valor e a forma de pagamento lá também
+            if (f.adiantamento_id) {
+                let ad = (db.adiantamentos_salarios || []).find(a => String(a.id) === String(f.adiantamento_id));
+                if (ad) {
+                    ad.valor = novoValor;
+                    ad.pagamento = novaForma;
+                }
+            }
+
+            saveDB(db);
+            fecharModalEditarFinanceiro();
+            mostrarToast(`Lançamento atualizado: R$ ${valorAntigo.toFixed(2)} → R$ ${novoValor.toFixed(2)} (${novaForma})`);
+        }
+
         function excluirLancamentoFinanceiro(finId) {
             if (!exigirMasterParaDeletar('excluir lançamento financeiro')) return;
             let db = getDB();
@@ -7059,7 +7160,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let fatiaFin = finOrdenado.slice((pFin - 1) * ITENS_POR_PAGINA, pFin * ITENS_POR_PAGINA);
             fatiaFin.forEach(f => {
                 let cor = f.tipo === 'Receita' ? 'color:var(--success)' : 'color:var(--danger)';
-                tbodyFin.innerHTML += `<tr><td>${formatarDataBR(f.data)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td><td>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})" title="Excluir Lançamento (Master)"><i class="fa-solid fa-trash"></i></button>` : '<span style="color:var(--text-light); font-size:11.5px;">Master</span>'}</td></tr>`;
+                tbodyFin.innerHTML += `<tr><td>${formatarDataBR(f.data)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td><td style="display:flex; gap:6px; align-items:center;"><button type="button" class="btn btn-sm" style="background:var(--primary);" onclick="abrirModalEditarFinanceiro(${f.id})" title="Editar Valor e Forma de Pagamento"><i class="fa-solid fa-pen"></i></button>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})" title="Excluir Lançamento (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`;
             });
             renderizarControlesPaginacao('paginacao-financeiro', 'financeiro', totalFinFiltrado, 'irPaginaFinanceiro');
             atualizarDashboardAcionavel(db, hojeStr);

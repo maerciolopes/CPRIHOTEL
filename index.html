@@ -3627,7 +3627,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let hospPrincipalId = document.getElementById('res-hospede')?.value;
             let filtrados = db.hospedes.filter(h => String(h.id) !== String(hospPrincipalId) && matchNomeOuCPF(h, termo));
             if(filtrados.length === 0) {
-                select.innerHTML = `<option value="" disabled>Nenhum hóspede cadastrado encontrado</option>`;
+                select.innerHTML = `<option value="" disabled>Não cadastrado — será salvo apenas o nome digitado</option>`;
             } else {
                 filtrados.forEach(h => {
                     select.innerHTML += `<option value="${h.id}">${escapeHtml(h.nome)} (CPF: ${escapeHtml(h.cpf)})</option>`;
@@ -3682,8 +3682,8 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             div.style.borderBottom = '1px dashed var(--border)';
             div.innerHTML = `
                 <div class="form-group">
-                    <label><i class="fa-solid fa-magnifying-glass"></i> Acompanhante #${index} (Cadastrado)</label>
-                    <input type="text" class="acomp-busca" placeholder="Pesquisar por nome ou CPF..." oninput="filtrarAcompanhanteSelect(this)" style="margin-bottom: 5px;">
+                    <label><i class="fa-solid fa-magnifying-glass"></i> Acompanhante #${index} (Pesquisar ou digitar nome)</label>
+                    <input type="text" class="acomp-busca" placeholder="Pesquisar cadastro ou digitar só o nome..." oninput="filtrarAcompanhanteSelect(this)" style="margin-bottom: 5px;">
                     <select class="acomp-select" size="3" style="height: 75px; display: none;" onchange="selecionarAcompanhanteSelect(this)"></select>
                     <small class="acomp-selecionado-info" style="color: var(--success); font-weight: 600; display: none;"></small>
                 </div>
@@ -3918,11 +3918,6 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 let acompId = selAcomp ? selAcomp.value : '';
                 let textoDigitado = buscaAcomp ? buscaAcomp.value.trim() : '';
 
-                if(!acompId && textoDigitado) {
-                    mostrarToast(`Selecione o Acompanhante #${i + 1} cadastrado na lista (ou cadastre-o primeiro em Hóspedes).`, 'error');
-                    return;
-                }
-
                 if(acompId) {
                     if(String(acompId) === String(hospede_id)) {
                         mostrarToast(`O Acompanhante #${i + 1} não pode ser o mesmo hóspede principal.`, 'error');
@@ -3943,6 +3938,26 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         hospede_id: hospAcomp.id,
                         nome: hospAcomp.nome,
                         cpf: hospAcomp.cpf || '-',
+                        entrada: entVal || entrada,
+                        saida: saiVal || saida,
+                        diaria: diariaAcomp,
+                        valor: valAcomp,
+                        valorEntrada: entValorAcomp,
+                        checkinFeito: false,
+                        checkoutFeito: false
+                    });
+                    valorTotalGeral += valAcomp;
+                } else if(textoDigitado) {
+                    let entVal = row.querySelector('.acomp-entrada')?.value;
+                    let saiVal = row.querySelector('.acomp-saida')?.value;
+                    let diariaAcomp = parseFloat(row.querySelector('.acomp-diaria')?.value) || 0;
+                    let valAcomp = parseFloat(row.querySelector('.acomp-valor')?.value) || 0;
+                    let entValorAcomp = parseFloat(row.querySelector('.acomp-entrada-valor')?.value) || 0;
+
+                    acompanhantes.push({
+                        hospede_id: null,
+                        nome: textoDigitado,
+                        cpf: '-',
                         entrada: entVal || entrada,
                         saida: saiVal || saida,
                         diaria: diariaAcomp,
@@ -3997,7 +4012,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         id: reservaId + 10 + idxAcomp,
                         descricao: `Reserva (Nota ${numNota}) - Acompanhante: ${ac.nome} (Quarto ${q.numero})`,
                         tipo: 'Receita', valor: ac.valorEntrada, data: dataPagamentoSinal,
-                        hospede_id: ac.hospede_id, formaPagamento: pagamento
+                        hospede_id: ac.hospede_id || parseInt(hospede_id), formaPagamento: pagamento
                     });
                 }
             });

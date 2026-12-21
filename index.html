@@ -481,6 +481,10 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <option value="Outros">Outros</option>
                     </select>
                 </div>
+                <div class="form-group">
+                    <label>Horário do Pagamento *</label>
+                    <input type="time" id="modal-edit-fin-hora" step="1" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
+                </div>
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalEditarFinanceiro()">Cancelar</button>

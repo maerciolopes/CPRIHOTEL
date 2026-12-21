@@ -438,6 +438,10 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     <label>Data do Pagamento</label>
                     <input type="date" id="modal-input-data">
                 </div>
+                <div class="form-group">
+                    <label>Horário do Pagamento</label>
+                    <input type="time" id="modal-input-hora" step="1">
+                </div>
             </div>
             <div class="form-group">
                 <label>Forma de Pagamento</label>
@@ -809,6 +813,29 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <div class="form-group"><label>Complemento</label><input type="text" id="h-comp" placeholder="Apt 101, Bloco B"></div>
                         <div class="form-group"><label>Bairro</label><input type="text" id="h-bairro" placeholder="Centro"></div>
                         <div class="form-group"><label>Cidade / UF</label><input type="text" id="h-cidade" placeholder="Três Corações - MG"></div>
+                    </div>
+                    <div class="form-section-title">Check-in Direto (Opcional)</div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Quarto Disponível</label>
+                            <select id="h-checkin-quarto" onchange="aoSelecionarQuartoCheckinDireto()">
+                                <option value="">Não fazer check-in agora</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Valor da Diária (R$)</label>
+                            <input type="number" step="0.01" id="h-checkin-valor" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Data do Check-in (12h)</label>
+                            <input type="date" id="h-checkin-data">
+                        </div>
+                        <div class="form-group" style="justify-content:flex-end;">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#f8fafc; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); margin:0;">
+                                <input type="checkbox" id="h-checkin-auto" style="width:16px; height:16px;">
+                                <span><b>Fazer Check-in automático direto</b></span>
+                            </label>
+                        </div>
                     </div>
                     <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
                         <button type="button" class="btn btn-accent" id="btn-salvar-hospede" onclick="salvarHospede()"><i class="fa-solid fa-save"></i> Salvar Hóspede</button>
@@ -1420,6 +1447,10 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <div class="form-group">
                             <label>Data *</label>
                             <input type="date" id="fin-data">
+                        </div>
+                        <div class="form-group">
+                            <label>Horário *</label>
+                            <input type="time" id="fin-hora" step="1">
                         </div>
                         <div class="form-group">
                             <label>Forma de Pagamento</label>
@@ -2811,6 +2842,22 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             });
         }
 
+        
+        function getHoraLocalHMS(dateObj = new Date()) {
+            const h = String(dateObj.getHours()).padStart(2, '0');
+            const m = String(dateObj.getMinutes()).padStart(2, '0');
+            const s = String(dateObj.getSeconds()).padStart(2, '0');
+            return `${h}:${m}:${s}`;
+        }
+
+        function normalizarDataHoraISO(dataStr, horaStr) {
+            let d = (dataStr || getDataLocalISO()).trim();
+            let h = (horaStr || '00:00:00').trim();
+            if (/^\d{2}:\d{2}$/.test(h)) h = `${h}:00`;
+            if (!/^\d{2}:\d{2}:\d{2}$/.test(h)) h = '00:00:00';
+            return `${d}T${h}`;
+        }
+
         function formatarDataBR(dataIso) {
             if(!dataIso) return '-';
             let partes = dataIso.split('-');
@@ -3506,6 +3553,109 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             });
         }
 
+        function popularSelectQuartosCheckinHospede(db) {
+            let sel = document.getElementById('h-checkin-quarto');
+            if (!sel) return;
+            let valAtual = sel.value;
+            let disponiveis = (db.quartos || [])
+                .filter(q => q.status === 'Disponível')
+                .sort((a, b) => (parseInt(String(a.numero).replace(/\D/g, '')) || 0) - (parseInt(String(b.numero).replace(/\D/g, '')) || 0));
+
+            sel.innerHTML = '<option value="">Não fazer check-in agora</option>';
+            disponiveis.forEach(q => {
+                sel.innerHTML += `<option value="${q.id}" data-tarifa="${parseFloat(q.tarifa) || 0}">Quarto ${escapeHtml(q.numero)} - ${escapeHtml(q.categoria)} (R$ ${(parseFloat(q.tarifa) || 0).toFixed(2)})</option>`;
+            });
+
+            if (valAtual && Array.from(sel.options).some(o => String(o.value) === String(valAtual))) {
+                sel.value = valAtual;
+            }
+            let inpData = document.getElementById('h-checkin-data');
+            if (inpData && !inpData.value) {
+                inpData.value = getDataLocalISO();
+            }
+        }
+
+        function aoSelecionarQuartoCheckinDireto() {
+            let sel = document.getElementById('h-checkin-quarto');
+            let inpValor = document.getElementById('h-checkin-valor');
+            let chkAuto = document.getElementById('h-checkin-auto');
+            let inpData = document.getElementById('h-checkin-data');
+            if (!sel) return;
+
+            if (sel.value) {
+                let opt = sel.options[sel.selectedIndex];
+                let tarifa = parseFloat(opt?.getAttribute('data-tarifa')) || 0;
+                if (inpValor && tarifa > 0) inpValor.value = tarifa.toFixed(2);
+                if (chkAuto) chkAuto.checked = true;
+                if (inpData && !inpData.value) inpData.value = getDataLocalISO();
+            } else if (chkAuto) {
+                chkAuto.checked = false;
+            }
+        }
+
+        function executarCheckinDiretoCadastroHospede(db, hospedeObj, empresaId) {
+            let chkAuto = document.getElementById('h-checkin-auto');
+            let selQuarto = document.getElementById('h-checkin-quarto');
+            let inpValor = document.getElementById('h-checkin-valor');
+            let inpData = document.getElementById('h-checkin-data');
+
+            if (!chkAuto || !chkAuto.checked || !selQuarto || !selQuarto.value) return null;
+
+            let quartoId = parseInt(selQuarto.value);
+            let q = (db.quartos || []).find(item => item.id == quartoId);
+            if (!q || q.status !== 'Disponível') {
+                mostrarToast('O quarto selecionado não está disponível para check-in.', 'error');
+                return null;
+            }
+
+            let dataCheckin = (inpData && inpData.value) ? inpData.value : getDataLocalISO();
+            let dtSaida = new Date(dataCheckin + 'T12:00:00');
+            dtSaida.setDate(dtSaida.getDate() + 1);
+            let dataSaida = getDataLocalISO(dtSaida);
+
+            let valorInformado = parseFloat(inpValor?.value);
+            let tarifaEfetiva = (!isNaN(valorInformado) && valorInformado > 0) ? valorInformado : (parseFloat(q.tarifa) || 0);
+
+            q.status = 'Ocupado';
+            q.limpeza = 'Limpo';
+            q.manutencaoMotivo = '';
+            if (tarifaEfetiva > 0) q.tarifa = tarifaEfetiva;
+
+            let numNota = proximoNumeroNota();
+            let reservaId = Date.now() + 7;
+            let novaReserva = {
+                id: reservaId,
+                numNota,
+                empresa_id: empresaId ? parseInt(empresaId) : '',
+                hospede_id: hospedeObj.id,
+                quarto_id: q.id,
+                entrada: dataCheckin,
+                saida: dataSaida,
+                veiculo: 'Não informado',
+                placa: 'Não informada',
+                temToalha: 'Sim',
+                qtdToalha: 2,
+                acompanhantes: [],
+                pagamento: 'PIX',
+                valor: tarifaEfetiva,
+                valorEntrada: 0,
+                status: 'Hospedado',
+                trechosQuarto: [{
+                    quarto_id: q.id,
+                    quartoNumero: q.numero,
+                    tarifa: tarifaEfetiva,
+                    entrada: dataCheckin,
+                    saida: dataSaida
+                }],
+                historicoAbatimentos: [],
+                diariasExcluidas: []
+            };
+
+            if (!Array.isArray(db.reservas)) db.reservas = [];
+            db.reservas.push(novaReserva);
+            return { quartoNumero: q.numero, dataCheckin, tarifaEfetiva };
+        }
+
         function limparFormHospede() {
             if(document.getElementById('h-edit-id')) document.getElementById('h-edit-id').value = '';
             document.getElementById('h-nome').value = '';
@@ -3530,6 +3680,14 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             if(btnCancelar) btnCancelar.style.display = 'none';
             let panel = document.getElementById('panel-form-hospede');
             if(panel) panel.style.borderTop = '';
+            let selQ = document.getElementById('h-checkin-quarto');
+            let inpV = document.getElementById('h-checkin-valor');
+            let inpD = document.getElementById('h-checkin-data');
+            let chkA = document.getElementById('h-checkin-auto');
+            if(selQ) selQ.value = '';
+            if(inpV) inpV.value = '';
+            if(inpD) inpD.value = getDataLocalISO();
+            if(chkA) chkA.checked = false;
         }
 
         function salvarHospede() {
@@ -3555,10 +3713,16 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 mostrarToast('Já existe um hóspede cadastrado com este CPF! Clique em Editar na lista abaixo para atualizar.', 'error');
                 return;
             }
-            db.hospedes.push({ id: Date.now(), nome, cpf: cpf || '-', empresa_id: empresa_id ? parseInt(empresa_id) : '', tel, cep, rua, num, comp, bairro, cidade });
+            let novoHosp = { id: Date.now(), nome, cpf: cpf || '-', empresa_id: empresa_id ? parseInt(empresa_id) : '', tel, cep, rua, num, comp, bairro, cidade };
+            db.hospedes.push(novoHosp);
+            let resCheckin = executarCheckinDiretoCadastroHospede(db, novoHosp, empresa_id);
             saveDB(db);
             limparFormHospede();
-            mostrarToast('Hóspede cadastrado com sucesso!');
+            if (resCheckin) {
+                mostrarToast(`Hóspede cadastrado e check-in direto feito no Quarto ${resCheckin.quartoNumero} (${formatarDataBR(resCheckin.dataCheckin)})!`);
+            } else {
+                mostrarToast('Hóspede cadastrado com sucesso!');
+            }
         }
 
         function atualizarHospedeCadastro() {
@@ -5422,6 +5586,8 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let inputVal = document.getElementById('modal-input-valor');
             inputVal.value = dividaTotal.toFixed(2);
             document.getElementById('modal-input-data').value = getDataLocalISO();
+            let inpHoraBaixa = document.getElementById('modal-input-hora');
+            if (inpHoraBaixa) inpHoraBaixa.value = getHoraLocalHMS();
             document.getElementById('modal-select-pagamento').value = 'Dinheiro';
             atualizarPreviewRestanteModalBaixa();
             document.getElementById('modal-baixa-divida').style.display = 'flex';
@@ -5474,10 +5640,14 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 }
             }
 
+            let horaPagamento = (document.getElementById('modal-input-hora')?.value || getHoraLocalHMS()).trim();
+            if (/^\d{2}:\d{2}$/.test(horaPagamento)) horaPagamento += ':00';
             db.financeiro.push({
                 id: Date.now(),
                 descricao: descFinanceiro,
                 tipo: 'Receita', valor: valorInput, data: dataPagamento,
+                horaPagamento,
+                dataHora: normalizarDataHoraISO(dataPagamento, horaPagamento),
                 hospede_id: alvoHospedeId, formaPagamento: tipoPagamento
             });
 
@@ -6447,11 +6617,13 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             if(!inicio || !fim) { mostrarToast('Preencha o período do turno.', 'error'); return; }
 
             let db = getDB();
-            let lancamentos = db.financeiro.filter(f =>
-                f.data >= inicio.split('T')[0] &&
-                f.data <= fim.split('T')[0] &&
-                !(f.descricao || '').toLowerCase().startsWith('frigobar')
-            );
+            let inicioDt = inicio.length === 16 ? inicio + ':00' : inicio;
+            let fimDt = fim.length === 16 ? fim + ':59' : fim;
+            let lancamentos = db.financeiro.filter(f => {
+                let fHora = f.horaPagamento || (f.dataHora && f.dataHora.includes('T') ? f.dataHora.split('T')[1] : '00:00:00');
+                let fDt = normalizarDataHoraISO(f.data, fHora);
+                return fDt >= inicioDt && fDt <= fimDt && !(f.descricao || '').toLowerCase().startsWith('frigobar');
+            });
             let porDinheiro = 0, porPix = 0, porCartao = 0, totalReceitas = 0, totalDespesas = 0, totalExtras = 0;
             let htmlReceitas = `<h4>Receitas (${escapeHtml(operador)})</h4><table><thead><tr><th>Data</th><th>Descrição</th><th>Forma</th><th>Valor</th></tr></thead><tbody>`;
             let htmlDespesas = `<h4>Despesas (${escapeHtml(operador)})</h4><table><thead><tr><th>Data</th><th>Descrição</th><th>Forma</th><th>Valor</th></tr></thead><tbody>`;
@@ -6820,7 +6992,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             }
 
             let db = getDB();
-            db.financeiro.push({ id: Date.now(), descricao: desc, tipo, valor: parseFloat(valor), data, formaPagamento: pagamento });
+            db.financeiro.push({ id: Date.now(), descricao: desc, tipo, valor: parseFloat(valor), data, horaPagamento: (document.getElementById('fin-hora')?.value ? (document.getElementById('fin-hora').value.length === 5 ? document.getElementById('fin-hora').value + ':00' : document.getElementById('fin-hora').value) : getHoraLocalHMS()), dataHora: normalizarDataHoraISO(data, document.getElementById('fin-hora')?.value || getHoraLocalHMS()), formaPagamento: pagamento });
             saveDB(db);
             document.getElementById('fin-desc').value = '';
             document.getElementById('fin-valor').value = '';
@@ -7284,6 +7456,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         }
 
         function carregarHospedes() {
+            popularSelectQuartosCheckinHospede(getDB());
             let db = getDB();
             let query = (document.getElementById('busca-hospede-input')?.value || '').trim().toLowerCase();
             let container = document.getElementById('container-tabela-hospedes');

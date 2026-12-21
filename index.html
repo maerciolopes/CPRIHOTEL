@@ -516,7 +516,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     <input type="text" id="rap-h-nome" placeholder="Nome completo">
                 </div>
                 <div class="form-group">
-                    <label>CPF *</label>
+                    <label>CPF (Opcional)</label>
                     <input type="text" id="rap-h-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14">
                 </div>
                 <div class="form-group">
@@ -768,7 +768,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     <div class="form-section-title">Dados Pessoais & Contato</div>
                     <div class="form-grid">
                         <div class="form-group"><label>Nome Completo *</label><input type="text" id="h-nome" placeholder="Nome do hóspede"></div>
-                        <div class="form-group"><label>CPF *</label><input type="text" id="h-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14"></div>
+                        <div class="form-group"><label>CPF (Opcional)</label><input type="text" id="h-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14"></div>
                         <div class="form-group"><label>Telefone / WhatsApp</label><input type="text" id="h-tel" placeholder="(35) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15"></div>
                         <div class="form-group"><label>Empresa Vinculada (Opcional)</label><select id="h-empresa"><option value="">Particular / Sem Empresa</option></select></div>
                     </div>
@@ -1943,17 +1943,18 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let num = document.getElementById('rap-h-num').value.trim();
             let cidade = document.getElementById('rap-h-cidade').value.trim();
 
-            if (!nome || !cpf) {
-                mostrarToast('Preencha Nome e CPF do hóspede!', 'error');
+            if (!nome) {
+                mostrarToast('Preencha o Nome do hóspede!', 'error');
                 return;
             }
 
             let db = getDB();
-            let existente = db.hospedes.find(h => (h.cpf || '').replace(/\D/g, '') === cpf.replace(/\D/g, ''));
+            let cpfDigitos = cpf.replace(/\D/g, '');
+            let existente = cpfDigitos ? db.hospedes.find(h => (h.cpf || '').replace(/\D/g, '') === cpfDigitos) : null;
             let novoHosp = existente || {
                 id: Date.now(),
                 nome,
-                cpf,
+                cpf: cpf || '-',
                 empresa_id: empId ? parseInt(empId) : '',
                 tel,
                 cep,
@@ -2350,7 +2351,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             });
 
             db.hospedes.forEach(h => {
-                if(h.nome.toLowerCase().includes(termoLower) || h.cpf.includes(termoLower)) {
+                if((h.nome || '').toLowerCase().includes(termoLower) || (h.cpf || '').includes(termoLower)) {
                     let resHospedado = db.reservas.find(r => r.hospede_id == h.id && r.status === 'Hospedado');
                     let resDividaAberta = !resHospedado ? db.reservas.find(r => r.hospede_id == h.id && r.status === 'Finalizada' && r.dividaPendente) : null;
                     let resConfirmada = (!resHospedado && !resDividaAberta) ? db.reservas.find(r => r.hospede_id == h.id && r.status === 'Confirmada') : null;
@@ -3489,13 +3490,14 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let comp = document.getElementById('h-comp').value.trim();
             let bairro = document.getElementById('h-bairro').value;
             let cidade = document.getElementById('h-cidade').value;
-            if(!nome || !cpf) { mostrarToast('Nome e CPF são obrigatórios!', 'error'); return; }
+            if(!nome) { mostrarToast('O nome do hóspede é obrigatório!', 'error'); return; }
             let db = getDB();
-            if(db.hospedes.some(h => (h.cpf || '').replace(/\D/g, '') === cpf.replace(/\D/g, ''))) {
+            let cpfDigitos = cpf.replace(/\D/g, '');
+            if(cpfDigitos && db.hospedes.some(h => (h.cpf || '').replace(/\D/g, '') === cpfDigitos)) {
                 mostrarToast('Já existe um hóspede cadastrado com este CPF! Clique em Editar na lista abaixo para atualizar.', 'error');
                 return;
             }
-            db.hospedes.push({ id: Date.now(), nome, cpf, empresa_id: empresa_id ? parseInt(empresa_id) : '', tel, cep, rua, num, comp, bairro, cidade });
+            db.hospedes.push({ id: Date.now(), nome, cpf: cpf || '-', empresa_id: empresa_id ? parseInt(empresa_id) : '', tel, cep, rua, num, comp, bairro, cidade });
             saveDB(db);
             limparFormHospede();
             mostrarToast('Hóspede cadastrado com sucesso!');
@@ -3518,7 +3520,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let bairro = document.getElementById('h-bairro').value;
             let cidade = document.getElementById('h-cidade').value;
 
-            if(!nome || !cpf) { mostrarToast('Nome e CPF são obrigatórios!', 'error'); return; }
+            if(!nome) { mostrarToast('O nome do hóspede é obrigatório!', 'error'); return; }
 
             let db = getDB();
             let idx = db.hospedes.findIndex(item => String(item.id) === String(editId));
@@ -3527,7 +3529,8 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 return;
             }
 
-            let cpfDuplicado = db.hospedes.some(h => String(h.id) !== String(editId) && (h.cpf || '').replace(/\D/g, '') === cpf.replace(/\D/g, ''));
+            let cpfDigitos = cpf.replace(/\D/g, '');
+            let cpfDuplicado = cpfDigitos && db.hospedes.some(h => String(h.id) !== String(editId) && (h.cpf || '').replace(/\D/g, '') === cpfDigitos);
             if(cpfDuplicado) {
                 mostrarToast('Já existe outro hóspede cadastrado com este CPF!', 'error');
                 return;
@@ -3535,7 +3538,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
             db.hospedes[idx] = {
                 ...db.hospedes[idx],
-                nome, cpf,
+                nome, cpf: cpf || '-',
                 empresa_id: empresa_id ? parseInt(empresa_id) : '',
                 tel, cep, rua, num, comp, bairro, cidade
             };

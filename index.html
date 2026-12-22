@@ -460,32 +460,42 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         </div>
     </div>
 
-    <!-- Modal para Editar Lançamento Financeiro (Valor e Forma de Pagamento) -->
+    <!-- Modal para Editar Lançamento Financeiro (Descrição, Data, Hora, Valor e Forma de Pagamento) -->
     <div id="modal-editar-financeiro" class="modal-overlay" onmousedown="if(event.target === this) fecharModalEditarFinanceiro()">
-        <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+        <div class="modal-card" style="max-width: 560px;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
             <h3><i class="fa-solid fa-pen-to-square" style="color: var(--accent);"></i> Editar Lançamento Financeiro</h3>
             <div id="modal-edit-fin-info" class="modal-summary-box"></div>
-            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label>Descrição *</label>
+                <input type="text" id="modal-edit-fin-desc" placeholder="Descrição do lançamento" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
+            </div>
+            <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 12px;">
                 <div class="form-group">
-                    <label>Valor (R$) *</label>
-                    <input type="number" step="0.01" min="0.01" id="modal-edit-fin-valor" placeholder="0.00" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
-                </div>
-                <div class="form-group">
-                    <label>Forma de Pagamento *</label>
-                    <select id="modal-edit-fin-pagamento">
-                        <option value="Dinheiro">Dinheiro</option>
-                        <option value="PIX">PIX</option>
-                        <option value="Cartão de Crédito">Cartão de Crédito</option>
-                        <option value="Cartão de Débito">Cartão de Débito</option>
-                        <option value="Transferência / Boleto">Transferência / Boleto</option>
-                        <option value="Outros">Outros</option>
-                    </select>
+                    <label>Data *</label>
+                    <input type="date" id="modal-edit-fin-data">
                 </div>
                 <div class="form-group">
                     <label>Horário do Pagamento *</label>
                     <input type="time" id="modal-edit-fin-hora" step="1" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
                 </div>
+                <div class="form-group">
+                    <label>Valor (R$) *</label>
+                    <input type="number" step="0.01" min="0.01" id="modal-edit-fin-valor" placeholder="0.00" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
+                </div>
             </div>
+            <div class="form-group">
+                <label>Forma de Pagamento *</label>
+                <select id="modal-edit-fin-pagamento">
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="PIX">PIX</option>
+                    <option value="Cartão de Crédito">Cartão de Crédito</option>
+                    <option value="Cartão de Débito">Cartão de Débito</option>
+                    <option value="Transferência / Boleto">Transferência / Boleto</option>
+                    <option value="Transferência Bancária">Transferência Bancária</option>
+                    <option value="Outros">Outros</option>
+                </select>
+            </div>
+            <small id="modal-edit-fin-sync-hint" style="display:block; margin-top:8px; font-size:11.5px; color:var(--text-light);">Alterações sincronizam com Gestão de Dívidas, DP e Fechamento de Caixa.</small>
             <div class="modal-actions">
                 <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalEditarFinanceiro()">Cancelar</button>
                 <button type="button" class="btn btn-sm btn-success" onclick="confirmarEdicaoFinanceiro()"><i class="fa-solid fa-check"></i> Salvar Alteração</button>
@@ -1505,7 +1515,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <button type="button" class="btn" style="background: #64748b;" onclick="definirPeriodo30DiasFin()">Últimos 30 Dias</button>
                     </div>
                     <table>
-                        <thead><tr><th>Data</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th><th>Ações</th></tr></thead>
+                        <thead><tr><th>Data / Hora</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th><th>Ações</th></tr></thead>
                         <tbody id="tabela-financeiro"></tbody>
                     </table>
                     <div id="paginacao-financeiro" class="pagination-bar"></div>
@@ -3247,6 +3257,9 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                     atualizarIndicadorAutoBackup(`BKP Único Interno • ${horaAgora}`, '#fde047');
                 }
 
+                if (!gravouNoArquivoPasta && !autoBackupFileHandle) {
+                    // Mantém snapshot interno atualizado (localStorage + IndexedDB + OPFS); download em massa só quando solicitado explicitamente
+                }
                 if (forcarDownload && !gravouNoArquivoPasta) {
                     let blob = new Blob([dbContent], { type: 'application/json;charset=utf-8' });
                     let url = URL.createObjectURL(blob);
@@ -4262,10 +4275,13 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let nomeHosp = h ? h.nome : 'Hóspede';
 
             if(valorEntrada > 0) {
+                let horaNow = getHoraLocalHMS();
                 db.financeiro.push({
                     id: reservaId + 1,
+                    reserva_id: reservaId,
                     descricao: `Reserva (Nota ${numNota}) - Hóspede: ${nomeHosp} (Quarto ${q.numero})`,
                     tipo: 'Receita', valor: valorEntrada, data: dataPagamentoSinal,
+                    horaPagamento: horaNow, dataHora: normalizarDataHoraISO(dataPagamentoSinal, horaNow),
                     hospede_id: parseInt(hospede_id), formaPagamento: pagamento
                 });
             }
@@ -5684,8 +5700,12 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
             let horaPagamento = (document.getElementById('modal-input-hora')?.value || getHoraLocalHMS()).trim();
             if (/^\d{2}:\d{2}$/.test(horaPagamento)) horaPagamento += ':00';
+            let finBaixaId = Date.now();
+            let abatId = finBaixaId + 2;
             db.financeiro.push({
-                id: Date.now(),
+                id: finBaixaId,
+                reserva_id: res.id,
+                abatimento_id: abatId,
                 descricao: descFinanceiro,
                 tipo: 'Receita', valor: valorInput, data: dataPagamento,
                 horaPagamento,
@@ -5695,6 +5715,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
             if(!res.historicoAbatimentos) res.historicoAbatimentos = [];
             res.historicoAbatimentos.push({
+                id: abatId,
                 data: dataPagamento,
                 valor: valorInput,
                 tipoPagamento,
@@ -6803,7 +6824,8 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
             let db = getDB();
             db.estacionamento.push({ id: Date.now(), entrada, saida, dono, cpf: cpf || '-', veiculo, placa, total: valorTotal, pagamento });
-            db.financeiro.push({ id: Date.now() + 1, descricao: `Estacionamento - ${dono} (${veiculo} - ${placa})`, tipo: 'Receita', valor: valorTotal, data: dataPagamento, formaPagamento: pagamento });
+            let horaEst = getHoraLocalHMS();
+            db.financeiro.push({ id: Date.now() + 1, descricao: `Estacionamento - ${dono} (${veiculo} - ${placa})`, tipo: 'Receita', valor: valorTotal, data: dataPagamento, horaPagamento: horaEst, dataHora: normalizarDataHoraISO(dataPagamento, horaEst), formaPagamento: pagamento });
             saveDB(db);
 
             document.getElementById('est-dono').value = '';
@@ -6863,6 +6885,18 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
         let lancamentoFinEditId = null;
 
+        function encontrarAbatimentoVinculado(res, finItem) {
+            if (!res || !Array.isArray(res.historicoAbatimentos)) return -1;
+            if (finItem.abatimento_id) {
+                let idxById = res.historicoAbatimentos.findIndex(ab => String(ab.id) === String(finItem.abatimento_id));
+                if (idxById !== -1) return idxById;
+            }
+            let valorFin = parseFloat(finItem.valor) || 0;
+            return res.historicoAbatimentos.findIndex(ab =>
+                ab.data === finItem.data && Math.abs((parseFloat(ab.valor) || 0) - valorFin) < 0.01
+            );
+        }
+
         function abrirModalEditarFinanceiro(finId) {
             let db = getDB();
             let f = (db.financeiro || []).find(item => String(item.id) === String(finId));
@@ -6871,11 +6905,18 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 return;
             }
             lancamentoFinEditId = f.id;
+            let temVinculoDivida = !!(f.reserva_id || f.abatimento_id || (f.descricao || '').toLowerCase().includes('abatimento') || (f.descricao || '').toLowerCase().includes('baixa nf'));
             document.getElementById('modal-edit-fin-info').innerHTML = `
-                <b>Data:</b> ${formatarDataBR(f.data)} &nbsp;|&nbsp; <b>Tipo:</b> ${escapeHtml(f.tipo)}<br>
-                <b>Descrição:</b> ${escapeHtml(f.descricao)}
+                <b>Tipo:</b> ${escapeHtml(f.tipo)} &nbsp;|&nbsp; <b>ID:</b> <code>${escapeHtml(f.id)}</code>
+                ${temVinculoDivida ? '<br><span class="badge badge-info" style="margin-top:4px;"><i class="fa-solid fa-link"></i> Vinculado a Gestão de Dívidas</span>' : ''}
             `;
+            document.getElementById('modal-edit-fin-desc').value = f.descricao || '';
+            document.getElementById('modal-edit-fin-data').value = f.data || getDataLocalISO();
+            let horaAtual = f.horaPagamento || (f.dataHora && f.dataHora.includes('T') ? f.dataHora.split('T')[1] : getHoraLocalHMS());
+            if (/^\d{2}:\d{2}$/.test(horaAtual)) horaAtual += ':00';
+            document.getElementById('modal-edit-fin-hora').value = horaAtual;
             document.getElementById('modal-edit-fin-valor').value = (parseFloat(f.valor) || 0).toFixed(2);
+
             let selPag = document.getElementById('modal-edit-fin-pagamento');
             let formaAtual = f.formaPagamento || 'Dinheiro';
             if (!Array.from(selPag.options).some(opt => opt.value === formaAtual)) {
@@ -6885,6 +6926,14 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 selPag.appendChild(newOpt);
             }
             selPag.value = formaAtual;
+
+            let hint = document.getElementById('modal-edit-fin-sync-hint');
+            if (hint) {
+                hint.innerText = temVinculoDivida
+                    ? 'Ao salvar, o abatimento e o saldo devedor na Gestão de Dívidas serão recalculados automaticamente.'
+                    : 'Alterações sincronizam com DP (se vale) e Fechamento de Caixa.';
+            }
+
             document.getElementById('modal-editar-financeiro').style.display = 'flex';
             setTimeout(() => {
                 let inp = document.getElementById('modal-edit-fin-valor');
@@ -6899,9 +6948,17 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
 
         function confirmarEdicaoFinanceiro() {
             if (!lancamentoFinEditId) return;
-            let novoValor = parseFloat(document.getElementById('modal-edit-fin-valor').value);
-            let novaForma = document.getElementById('modal-edit-fin-pagamento').value;
+            let novaDesc = (document.getElementById('modal-edit-fin-desc')?.value || '').trim();
+            let novaData = (document.getElementById('modal-edit-fin-data')?.value || getDataLocalISO()).trim();
+            let novaHora = (document.getElementById('modal-edit-fin-hora')?.value || getHoraLocalHMS()).trim();
+            if (/^\d{2}:\d{2}$/.test(novaHora)) novaHora += ':00';
+            let novoValor = parseFloat(document.getElementById('modal-edit-fin-valor')?.value);
+            let novaForma = document.getElementById('modal-edit-fin-pagamento')?.value || 'Dinheiro';
 
+            if (!novaDesc) {
+                mostrarToast('Informe a descrição do lançamento.', 'error');
+                return;
+            }
             if (isNaN(novoValor) || novoValor <= 0) {
                 mostrarToast('Informe um valor válido maior que zero.', 'error');
                 return;
@@ -6916,21 +6973,51 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             }
 
             let valorAntigo = parseFloat(f.valor) || 0;
+            f.descricao = novaDesc;
+            f.data = novaData;
+            f.horaPagamento = novaHora;
+            f.dataHora = normalizarDataHoraISO(novaData, novaHora);
             f.valor = novoValor;
             f.formaPagamento = novaForma;
 
-            // Se estiver vinculado a um adiantamento salarial, sincroniza o valor e a forma de pagamento lá também
             if (f.adiantamento_id) {
                 let ad = (db.adiantamentos_salarios || []).find(a => String(a.id) === String(f.adiantamento_id));
                 if (ad) {
                     ad.valor = novoValor;
                     ad.pagamento = novaForma;
+                    ad.data = novaData;
                 }
             }
 
+            let reservasAlvo = [];
+            if (f.reserva_id) {
+                let r = (db.reservas || []).find(item => String(item.id) === String(f.reserva_id));
+                if (r) reservasAlvo.push(r);
+            } else if (f.notaFiscal && f.empresa_id) {
+                reservasAlvo = (db.reservas || []).filter(item =>
+                    String(item.empresa_id) === String(f.empresa_id) &&
+                    (item.historicoAbatimentos || []).some(ab => ab.notaFiscal === f.notaFiscal)
+                );
+            }
+
+            let hojeStr = getDataLocalISO();
+            reservasAlvo.forEach(res => {
+                let idxAb = encontrarAbatimentoVinculado(res, f);
+                if (idxAb !== -1) {
+                    res.historicoAbatimentos[idxAb].valor = novoValor;
+                    res.historicoAbatimentos[idxAb].data = novaData;
+                    res.historicoAbatimentos[idxAb].tipoPagamento = novaForma;
+                }
+                let q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id));
+                let resumoPos = calcularResumoContaReserva(res, q, db, hojeStr);
+                if (res.status === 'Finalizada') {
+                    res.dividaPendente = resumoPos.dividaTotal > 0;
+                }
+            });
+
             saveDB(db);
             fecharModalEditarFinanceiro();
-            mostrarToast(`Lançamento atualizado: R$ ${valorAntigo.toFixed(2)} → R$ ${novoValor.toFixed(2)} (${novaForma})`);
+            mostrarToast(`Lançamento atualizado: R$ ${valorAntigo.toFixed(2)} → R$ ${novoValor.toFixed(2)} (${novaHora})`);
         }
 
         function excluirLancamentoFinanceiro(finId) {
@@ -6938,14 +7025,44 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let db = getDB();
             let f = (db.financeiro || []).find(item => String(item.id) === String(finId));
             if (!f) return;
-            if (!confirm(`Excluir o lançamento "${f.descricao || 'Financeiro'}" no valor de R$ ${(parseFloat(f.valor) || 0).toFixed(2)}?`)) return;
+
+            let temVinculoDivida = !!(f.reserva_id || f.abatimento_id || (f.descricao || '').toLowerCase().includes('abatimento') || (f.descricao || '').toLowerCase().includes('baixa nf'));
+            let msgConfirm = temVinculoDivida
+                ? `Excluir o lançamento "${f.descricao}" (R$ ${(parseFloat(f.valor) || 0).toFixed(2)})? O abatimento será estornado e o saldo devedor voltará para a Gestão de Dívidas.`
+                : `Excluir o lançamento "${f.descricao || 'Financeiro'}" no valor de R$ ${(parseFloat(f.valor) || 0).toFixed(2)}?`;
+            if (!confirm(msgConfirm)) return;
 
             if (f.adiantamento_id && Array.isArray(db.adiantamentos_salarios)) {
                 db.adiantamentos_salarios = db.adiantamentos_salarios.filter(a => String(a.id) !== String(f.adiantamento_id));
             }
+
+            let hojeStr = getDataLocalISO();
+            (db.reservas || []).forEach(res => {
+                let removeu = false;
+                if (Array.isArray(res.historicoAbatimentos)) {
+                    let antes = res.historicoAbatimentos.length;
+                    if (f.abatimento_id) {
+                        res.historicoAbatimentos = res.historicoAbatimentos.filter(ab => String(ab.id) !== String(f.abatimento_id));
+                    } else if (f.reserva_id && String(res.id) === String(f.reserva_id)) {
+                        let idxAb = encontrarAbatimentoVinculado(res, f);
+                        if (idxAb !== -1) res.historicoAbatimentos.splice(idxAb, 1);
+                    } else if (f.notaFiscal && f.empresa_id && String(res.empresa_id) === String(f.empresa_id)) {
+                        res.historicoAbatimentos = res.historicoAbatimentos.filter(ab => ab.notaFiscal !== f.notaFiscal);
+                    }
+                    if (res.historicoAbatimentos.length < antes) removeu = true;
+                }
+                if (removeu) {
+                    let q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id));
+                    let resumoPos = calcularResumoContaReserva(res, q, db, hojeStr);
+                    if (res.status === 'Finalizada' && resumoPos.dividaTotal > 0) {
+                        res.dividaPendente = true;
+                    }
+                }
+            });
+
             db.financeiro = (db.financeiro || []).filter(item => String(item.id) !== String(finId));
             saveDB(db);
-            mostrarToast('Lançamento financeiro excluído!');
+            mostrarToast('Lançamento excluído e dívidas recalculadas!');
         }
 
         function excluirEstacionamento(id) {
@@ -7514,7 +7631,9 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             let fatiaFin = finOrdenado.slice((pFin - 1) * ITENS_POR_PAGINA, pFin * ITENS_POR_PAGINA);
             fatiaFin.forEach(f => {
                 let cor = f.tipo === 'Receita' ? 'color:var(--success)' : 'color:var(--danger)';
-                tbodyFin.innerHTML += `<tr><td>${formatarDataBR(f.data)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td><td style="display:flex; gap:6px; align-items:center;"><button type="button" class="btn btn-sm" style="background:var(--primary);" onclick="abrirModalEditarFinanceiro(${f.id})" title="Editar Valor e Forma de Pagamento"><i class="fa-solid fa-pen"></i></button>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})" title="Excluir Lançamento (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`;
+                let horaExib = f.horaPagamento || (f.dataHora && f.dataHora.includes('T') ? f.dataHora.split('T')[1] : '');
+                let dataHoraExib = horaExib ? `${formatarDataBR(f.data)} <span style="font-size:11.5px; color:var(--text-light);">${escapeHtml(horaExib)}</span>` : formatarDataBR(f.data);
+                tbodyFin.innerHTML += `<tr><td>${dataHoraExib}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="${cor}; font-weight:600">R$ ${f.valor.toFixed(2)}</td><td style="display:flex; gap:6px; align-items:center;"><button type="button" class="btn btn-sm" style="background:var(--primary);" onclick="abrirModalEditarFinanceiro(${f.id})" title="Editar Lançamento (Data, Hora, Valor e Forma)"><i class="fa-solid fa-pen"></i></button>${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})" title="Excluir e Estornar (Master)"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`;
             });
             renderizarControlesPaginacao('paginacao-financeiro', 'financeiro', totalFinFiltrado, 'irPaginaFinanceiro');
             atualizarDashboardAcionavel(db, hojeStr);

@@ -40,14 +40,12 @@
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
 
-        /* Notificações Toast Flutuantes */
         #toast-container { position: fixed; top: 20px; right: 20px; z-index: 10000; display: flex; flex-direction: column; gap: 10px; }
         .toast { background: var(--primary); color: white; padding: 13px 18px; border-radius: var(--radius-sm); box-shadow: var(--shadow-md); font-size: 13.5px; font-weight: 500; display: flex; align-items: center; gap: 10px; border-left: 4px solid var(--accent); animation: slideIn 0.25s ease; max-width: 360px; }
         .toast.success { border-left-color: var(--success); }
         .toast.error { border-left-color: var(--danger); }
         @keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
 
-        /* Tela de Login / Senha */
         #login-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: radial-gradient(circle at top right, #162e5c 0%, #0b1c3c 68%); display: flex; justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
         .login-card { background: var(--white); padding: 44px 38px; border-radius: var(--radius-lg); width: 100%; max-width: 390px; text-align: center; box-shadow: 0 24px 48px rgba(0,0,0,0.32); border-top: 4px solid var(--accent); }
         .login-card h1 { color: var(--primary); font-size: 24px; margin-bottom: 6px; font-weight: 700; letter-spacing: 0.6px; }
@@ -59,7 +57,6 @@
 
         body { background-color: var(--bg-main); color: var(--text-main); display: flex; min-height: 100vh; height: 100vh; overflow: hidden; -webkit-font-smoothing: antialiased; line-height: 1.45; }
         
-        /* Sidebar refinada e limpa */
         aside { width: 252px; background: linear-gradient(180deg, #0b1c3c 0%, #091630 100%); color: var(--white); display: flex; flex-direction: column; border-right: 1px solid rgba(212, 175, 55, 0.28); flex-shrink: 0; }
         .sidebar-brand { padding: 26px 20px 22px; text-align: center; border-bottom: 1px solid rgba(255,255,255,0.07); }
         .sidebar-brand h1 { color: var(--accent); font-size: 20px; font-weight: 700; letter-spacing: 1.4px; }
@@ -84,7 +81,6 @@
         header { width: 100%; max-width: 100%; height: 68px; background: var(--white); border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 30px; box-shadow: var(--shadow-xs); z-index: 10; gap: 16px; }
         header h2 { font-size: 18px; color: var(--primary); font-weight: 700; letter-spacing: -0.25px; white-space: nowrap; }
         
-        /* Barra de Busca Global */
         .global-search-box { position: relative; width: 330px; max-width: 100%; }
         .global-search-box input { width: 100%; padding: 9px 14px 9px 36px; border: 1px solid var(--border); border-radius: 999px; font-size: 13px; outline: none; background: #f8fafc; color: var(--text-main); transition: 0.2s; }
         .global-search-box input:focus { border-color: var(--accent); background: var(--white); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -103,7 +99,6 @@
         .tab-content.active { display: block; animation: fadeIn 0.22s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Cards de KPI minimalistas e limpos */
         .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 18px; margin-bottom: 26px; }
         .card { background: var(--white); border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); position: relative; overflow: hidden; transition: transform 0.15s ease, box-shadow 0.15s ease; }
         .card:hover { transform: translateY(-1px); box-shadow: var(--shadow-md); }
@@ -111,13 +106,11 @@
         .card h3 { font-size: 11px; color: var(--text-light); text-transform: uppercase; letter-spacing: 0.65px; margin-bottom: 8px; font-weight: 600; }
         .card .value { font-size: 23px; font-weight: 700; color: var(--primary); font-variant-numeric: tabular-nums; letter-spacing: -0.4px; }
         
-        /* Painéis com respiro visual */
         .panel { background: var(--white); border-radius: var(--radius-md); padding: 26px 28px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); margin-bottom: 24px; }
         .panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
         .panel-header h3 { font-size: 16px; color: var(--primary); font-weight: 700; display: flex; align-items: center; gap: 9px; letter-spacing: -0.15px; }
         .panel h4 { font-size: 14.5px; font-weight: 600; color: var(--primary); }
 
-        /* Legenda e Painel Visual de Quartos */
         .rooms-legend { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; font-size: 12px; color: var(--text-light); }
         .rooms-legend span { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; }
         .legend-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -131,7 +124,6 @@
         .room-box.manutencao { border-color: #fed7aa; background: #fffaf5; }
         .badge-orange { background: #ffedd5; color: #c2410c; }
 
-        /* Sub-abas limpas */
         .recep-subtabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin-bottom: 22px; }
         .recep-subtab-btn { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px 16px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; transition: all 0.18s ease; box-shadow: var(--shadow-xs); text-align: left; }
         .recep-subtab-btn:hover { border-color: var(--accent); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
@@ -143,7 +135,6 @@
         .recep-pane, .subtab-pane { display: none; }
         .recep-pane.active, .subtab-pane.active { display: block; animation: fadeIn 0.2s ease; }
 
-        /* Grid de Quadradinhos de Dívidas */
         .debt-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 15px; margin-top: 12px; }
         .debt-card { background: var(--white); border: 1px solid var(--border); border-left: 3.5px solid var(--primary); border-radius: var(--radius-md); padding: 16px 18px; cursor: pointer; transition: all 0.18s ease; box-shadow: var(--shadow-xs); display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
         .debt-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--accent); }
@@ -161,7 +152,6 @@
         .room-box h4 { font-size: 15.5px; color: var(--primary); margin-bottom: 3px; font-weight: 700; font-variant-numeric: tabular-nums; }
         .room-box p { font-size: 11px; color: var(--text-light); margin-bottom: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-        /* Tabelas com leitura arejada */
         table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); overflow: hidden; background: var(--white); }
         th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border); font-size: 13.5px; font-variant-numeric: tabular-nums; vertical-align: middle; }
         tbody tr:last-child td { border-bottom: none; }
@@ -169,7 +159,6 @@
         tbody tr:nth-child(even) { background: #fcfdfe; }
         tbody tr:hover { background: #f4f7fb; }
 
-        /* Botões e estados de foco */
         .btn { background: var(--primary); color: var(--white); border: none; padding: 10px 18px; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 13px; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 7px; text-decoration: none; box-shadow: var(--shadow-xs); }
         .btn:hover { background: var(--primary-light); transform: translateY(-1px); }
         .btn:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -181,7 +170,6 @@
         .btn-success:hover { background: #15803d; }
         .btn-sm { padding: 6px 11px; font-size: 12px; }
 
-        /* Formulários organizados */
         .form-section-title { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px; color: var(--text-light); margin: 8px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-bottom: 20px; }
         .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -189,7 +177,6 @@
         .form-group input, .form-group select { width: 100%; max-width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 13.5px; outline: none; background: var(--white); color: var(--text-main); transition: border-color 0.2s, box-shadow 0.2s; }
         .form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 
-        /* Badges refinadas e suaves */
         .badge { padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600; display: inline-block; letter-spacing: 0.2px; }
         .badge-success { background: #e6f7ed; color: #15803d; }
         .badge-warning { background: #fef5e0; color: #b45309; }
@@ -197,7 +184,6 @@
         .badge-purple { background: #f4ebff; color: #6d28d9; }
         .badge-info { background: #e6f0ff; color: #1d4ed8; }
 
-        /* Modais limpos e seguros */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(2px); display: none; justify-content: center; align-items: center; z-index: 999; padding: 16px; }
         .modal-card { background: var(--white); padding: 28px 30px; border-radius: var(--radius-lg); width: 100%; max-width: 500px; box-shadow: var(--shadow-md); border: 1px solid var(--border); border-top: 4px solid var(--accent); overflow: hidden; }
         .modal-card h3 { color: var(--primary); margin-bottom: 14px; font-size: 17px; font-weight: 700; display: flex; align-items: center; gap: 9px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
@@ -243,38 +229,19 @@
             .tab-content.active, .subtab-pane.active { display: block !important; }
             body, main, .content-body { background: white !important; display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; width: 100% !important; zoom: 0.95; }
             .panel { border: none !important; box-shadow: none !important; padding: 6px 0 !important; margin: 0 !important; width: 100% !important; overflow: visible !important; }
-            .panel-header { margin-bottom: 8px !important; }
-            .panel-header h3, .panel h4 { font-size: 15px !important; margin-bottom: 6px !important; }
             table { border-radius: 0 !important; margin-top: 8px !important; width: 100% !important; font-size: 13px !important; overflow: visible !important; }
             th, td { padding: 7px 10px !important; font-size: 13px !important; line-height: 1.4 !important; }
-            .badge { padding: 3px 8px !important; font-size: 11px !important; }
-
-            body.print-extrato { page: portraitPage; zoom: 1; }
-            body.print-extrato #relatorios, body.print-extrato #rel-pane-extrato, body.print-extrato #panel-bloco-extrato { page: portraitPage; display: block !important; visibility: visible !important; opacity: 1 !important; overflow: visible !important; height: auto !important; }
-            body.print-extrato #container-extrato-individual { display: block !important; visibility: visible !important; background: white !important; border: none !important; padding: 4px !important; margin: 0 !important; width: 100% !important; }
-            body.print-caixa { page: portraitPage; zoom: 1; }
-            body.print-caixa #relatorios, body.print-caixa #rel-pane-caixa, body.print-caixa #panel-bloco-caixa { page: portraitPage; display: block !important; visibility: visible !important; opacity: 1 !important; overflow: visible !important; height: auto !important; }
+            body.print-extrato, body.print-caixa, body.print-ordem-pagamento { page: portraitPage; zoom: 1; }
+            body.print-caixa #relatorios, body.print-caixa #rel-pane-caixa, body.print-caixa #panel-bloco-caixa { display: block !important; visibility: visible !important; }
             .caixa-print-wrap { background: #ffffff; color: #0f172a; }
             .caixa-print-header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2px solid #0b1c3c; padding-bottom: 8px; margin-bottom: 14px; gap: 10px; }
-            .caixa-section-title { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.6px; color: #0b1c3c; margin: 10px 0 6px; font-weight: 700; }
-            .caixa-table-clean { width: 100%; border-collapse: collapse; margin: 0; border: 1px solid #cbd5e1; border-radius: 0; font-size: 12.5px; }
-            .caixa-table-clean th { background: #f1f5f9 !important; color: #0b1c3c !important; font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; padding: 7px 10px; border-bottom: 1px solid #94a3b8; position: static; }
-            .caixa-table-clean td { padding: 6px 10px; border-bottom: 1px solid #e2e8f0; color: #1e293b; font-size: 12.5px; line-height: 1.35; }
-            .caixa-row-subtotal td { background: #f8fafc !important; font-weight: 700; border-top: 1px solid #94a3b8; border-bottom: 1px solid #94a3b8; }
-            .caixa-row-destaque td { background: #f1f5f9 !important; font-weight: 700; font-size: 13.5px; border-top: 1.5px solid #0b1c3c; border-bottom: 1.5px solid #0b1c3c; }
-            body.print-ordem-pagamento { page: portraitPage; zoom: 1; }
-            body.print-ordem-pagamento #modal-ordem-pagamento { position: static !important; display: block !important; background: white !important; padding: 0 !important; width: 100% !important; height: auto !important; }
-            body.print-ordem-pagamento #modal-ordem-pagamento .modal-card { max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
-            body.print-ordem-pagamento .no-print-op { display: none !important; }
-            body.print-divida-quarto #modal-detalhe-divida { position: static !important; display: block !important; background: white !important; padding: 0 !important; width: 100% !important; height: auto !important; }
-            body.print-divida-quarto #modal-detalhe-divida .modal-card { max-width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: none !important; padding: 0 !important; }
         }
     </style>
 </head>
 <body>
     <div id="toast-container"></div>
 
-    <!-- Tela de Bloqueio por Usuário e Senha -->
+    <!-- Login -->
     <div id="login-screen">
         <div class="login-card">
             <h1>CAPRI HOTEL</h1>
@@ -286,20 +253,14 @@
         </div>
     </div>
 
-    <!-- Modal de Check-out com Data e Hora Retroativas / Editáveis -->
+    <!-- Modal Check-out com Data e Hora -->
     <div id="modal-checkout-data-hora" class="modal-overlay" onmousedown="if(event.target === this) fecharModalCheckout()">
         <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
             <h3><i class="fa-solid fa-clock-rotate-left" style="color: var(--accent);"></i> Confirmar Check-out (Data & Hora)</h3>
             <div id="modal-checkout-info" class="modal-summary-box"></div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Data do Check-out *</label>
-                    <input type="date" id="modal-checkout-data">
-                </div>
-                <div class="form-group">
-                    <label>Horário do Check-out *</label>
-                    <input type="time" id="modal-checkout-hora" step="1">
-                </div>
+                <div class="form-group"><label>Data do Check-out *</label><input type="date" id="modal-checkout-data"></div>
+                <div class="form-group"><label>Horário do Check-out *</label><input type="time" id="modal-checkout-hora" step="1"></div>
             </div>
             <div id="modal-checkout-divida-alerta" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; padding:10px 12px; border-radius:8px; font-size:12.5px; margin-bottom:10px;"></div>
             <div class="modal-actions">
@@ -309,42 +270,23 @@
         </div>
     </div>
 
-    <!-- Modal para Baixa de Dívida -->
+    <!-- Modal Baixa de Dívida -->
     <div id="modal-baixa-divida" class="modal-overlay" onmousedown="if(event.target === this) fecharModalBaixa()">
         <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
             <h3><i class="fa-solid fa-hand-holding-dollar" style="color: var(--accent);"></i> Abater / Quitar Dívida</h3>
             <div id="modal-info-hospede" class="modal-summary-box"></div>
-            <div id="modal-grupo-alvo-divida" class="form-group" style="margin-bottom: 14px; display: none;">
-                <label>Abater / Quitar Dívida de:</label>
-                <select id="modal-select-alvo-divida" onchange="atualizarValorModalBaixaAlvo()"></select>
-            </div>
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
                 <div class="form-group">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
-                        <label style="margin:0;">Valor do Pagamento (R$)</label>
+                        <label style="margin:0;">Valor (R$)</label>
                         <button type="button" class="btn btn-sm" style="padding:2px 8px; font-size:11px; background:#e2e8f0; color:var(--primary);" onclick="preencherSaldoTotalModalBaixa()">Quitar Tudo</button>
                     </div>
-                    <input type="number" step="0.01" min="0.01" id="modal-input-valor" placeholder="0.00" oninput="atualizarPreviewRestanteModalBaixa()" onkeypress="if(event.key === 'Enter') confirmarBaixaDivida()">
-                    <small id="modal-preview-restante" style="font-size:11.5px; color:var(--text-light); font-weight:500;"></small>
+                    <input type="number" step="0.01" min="0.01" id="modal-input-valor" placeholder="0.00" oninput="atualizarPreviewRestanteModalBaixa()">
+                    <small id="modal-preview-restante" style="font-size:11.5px; color:var(--text-light);"></small>
                 </div>
-                <div class="form-group">
-                    <label>Data do Pagamento</label>
-                    <input type="date" id="modal-input-data">
-                </div>
-                <div class="form-group">
-                    <label>Horário do Pagamento</label>
-                    <input type="time" id="modal-input-hora" step="1">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Forma de Pagamento</label>
-                <select id="modal-select-pagamento">
-                    <option value="Dinheiro">Dinheiro</option>
-                    <option value="PIX">PIX</option>
-                    <option value="Cartão de Crédito">Cartão de Crédito</option>
-                    <option value="Cartão de Débito">Cartão de Débito</option>
-                    <option value="Outros">Outros</option>
-                </select>
+                <div class="form-group"><label>Data</label><input type="date" id="modal-input-data"></div>
+                <div class="form-group"><label>Horário</label><input type="time" id="modal-input-hora" step="1"></div>
+                <div class="form-group"><label>Forma</label><select id="modal-select-pagamento"><option>Dinheiro</option><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Outros</option></select></div>
             </div>
             <div class="modal-actions">
                 <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalBaixa()">Cancelar</button>
@@ -353,195 +295,60 @@
         </div>
     </div>
 
-    <!-- Modal para Editar Lançamento Financeiro -->
+    <!-- Modal Editar Financeiro -->
     <div id="modal-editar-financeiro" class="modal-overlay" onmousedown="if(event.target === this) fecharModalEditarFinanceiro()">
         <div class="modal-card" style="max-width: 560px;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
             <h3><i class="fa-solid fa-pen-to-square" style="color: var(--accent);"></i> Editar Lançamento Financeiro</h3>
-            <div id="modal-edit-fin-info" class="modal-summary-box"></div>
-            <div class="form-group" style="margin-bottom: 12px;">
-                <label>Descrição *</label>
-                <input type="text" id="modal-edit-fin-desc" placeholder="Descrição do lançamento" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
-            </div>
+            <div class="form-group" style="margin-bottom: 12px;"><label>Descrição *</label><input type="text" id="modal-edit-fin-desc"></div>
             <div class="form-grid" style="grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; margin-bottom: 12px;">
-                <div class="form-group">
-                    <label>Data *</label>
-                    <input type="date" id="modal-edit-fin-data">
-                </div>
-                <div class="form-group">
-                    <label>Horário do Pagamento *</label>
-                    <input type="time" id="modal-edit-fin-hora" step="1" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
-                </div>
-                <div class="form-group">
-                    <label>Valor (R$) *</label>
-                    <input type="number" step="0.01" min="0.01" id="modal-edit-fin-valor" placeholder="0.00" onkeypress="if(event.key === 'Enter') confirmarEdicaoFinanceiro()">
-                </div>
+                <div class="form-group"><label>Data *</label><input type="date" id="modal-edit-fin-data"></div>
+                <div class="form-group"><label>Horário *</label><input type="time" id="modal-edit-fin-hora" step="1"></div>
+                <div class="form-group"><label>Valor (R$) *</label><input type="number" step="0.01" min="0.01" id="modal-edit-fin-valor"></div>
             </div>
-            <div class="form-group">
-                <label>Forma de Pagamento *</label>
-                <select id="modal-edit-fin-pagamento">
-                    <option value="Dinheiro">Dinheiro</option>
-                    <option value="PIX">PIX</option>
-                    <option value="Cartão de Crédito">Cartão de Crédito</option>
-                    <option value="Cartão de Débito">Cartão de Débito</option>
-                    <option value="Transferência / Boleto">Transferência / Boleto</option>
-                    <option value="Transferência Bancária">Transferência Bancária</option>
-                    <option value="Outros">Outros</option>
-                </select>
-            </div>
-            <small id="modal-edit-fin-sync-hint" style="display:block; margin-top:8px; font-size:11.5px; color:var(--text-light);">Alterações sincronizam com Gestão de Dívidas, DP e Fechamento de Caixa.</small>
+            <div class="form-group"><label>Forma *</label><select id="modal-edit-fin-pagamento"><option>Dinheiro</option><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Transferência / Boleto</option><option>Outros</option></select></div>
             <div class="modal-actions">
                 <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalEditarFinanceiro()">Cancelar</button>
-                <button type="button" class="btn btn-sm btn-success" onclick="confirmarEdicaoFinanceiro()"><i class="fa-solid fa-check"></i> Salvar Alteração</button>
+                <button type="button" class="btn btn-sm btn-success" onclick="confirmarEdicaoFinanceiro()">Salvar</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal para Troca de Quarto -->
-    <div id="modal-troca-quarto" class="modal-overlay" onmousedown="if(event.target === this) fecharModalTrocaQuarto()">
-        <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-            <h3><i class="fa-solid fa-right-left" style="color: var(--accent);"></i> Trocar Hóspede de Quarto</h3>
-            <div id="modal-troca-info" class="modal-summary-box"></div>
-            <div class="form-group" style="margin-bottom: 14px;">
-                <label>Novo Quarto Disponível</label>
-                <select id="modal-troca-novo-quarto" onchange="atualizarTarifaTrocaQuarto()"></select>
-            </div>
-            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px;">
-                <div class="form-group">
-                    <label>Data da Troca (12h)</label>
-                    <input type="date" id="modal-troca-data">
-                </div>
-                <div class="form-group">
-                    <label>Nova Diária (R$)</label>
-                    <input type="number" step="0.01" id="modal-troca-nova-diaria" placeholder="0.00">
-                </div>
-            </div>
-            <div class="form-group">
-                <label>Status do Quarto Anterior após saída</label>
-                <select id="modal-troca-limpeza-anterior">
-                    <option value="Sujo">Marcar como Sujo (Aguardando Limpeza)</option>
-                    <option value="Limpo">Manter como Limpo</option>
-                </select>
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalTrocaQuarto()">Cancelar</button>
-                <button type="button" class="btn btn-sm btn-accent" onclick="confirmarTrocaQuarto()"><i class="fa-solid fa-check"></i> Confirmar Troca</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal para Manutenção de Quarto -->
-    <div id="modal-manutencao-quarto" class="modal-overlay" onmousedown="if(event.target === this) fecharModalManutencaoQuarto()">
-        <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-            <h3><i class="fa-solid fa-screwdriver-wrench" style="color: var(--warning);"></i> Manutenção de Quarto</h3>
-            <div id="modal-manutencao-info" class="modal-summary-box"></div>
-            <div class="form-group" style="margin-bottom: 16px;">
-                <label>O que precisa ser arrumado neste quarto?</label>
-                <input type="text" id="modal-manutencao-desc" placeholder="Ex: Trocar chuveiro, consertar ar-condicionado, vazamento...">
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalManutencaoQuarto()">Cancelar</button>
-                <button type="button" id="btn-liberar-manutencao" class="btn btn-sm btn-success" style="display:none;" onclick="liberarManutencaoQuarto()"><i class="fa-solid fa-check"></i> Concluir & Liberar Quarto</button>
-                <button type="button" class="btn btn-sm btn-accent" onclick="confirmarManutencaoQuarto()"><i class="fa-solid fa-wrench"></i> Salvar Manutenção</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal para Cadastro Rápido de Hóspede -->
-    <div id="modal-rapido-hospede" class="modal-overlay" onmousedown="if(event.target === this) fecharModalRapidoHospede()">
-        <div class="modal-card" style="max-width: 540px;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-            <h3><i class="fa-solid fa-user-plus" style="color: var(--accent);"></i> Cadastro Rápido de Hóspede</h3>
-            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
-                <div class="form-group"><label>Nome Completo *</label><input type="text" id="rap-h-nome" placeholder="Nome completo"></div>
-                <div class="form-group"><label>CPF (Opcional)</label><input type="text" id="rap-h-cpf" placeholder="000.000.000-00" oninput="mascaraCPF(this)" maxlength="14"></div>
-                <div class="form-group"><label>Telefone / WhatsApp</label><input type="text" id="rap-h-tel" placeholder="(35) 99999-9999" oninput="mascaraTelefone(this)" maxlength="15"></div>
-                <div class="form-group"><label>Empresa (Opcional)</label><select id="rap-h-empresa"><option value="">Particular / Sem Empresa</option></select></div>
-                <div class="form-group"><label>CEP</label><input type="text" id="rap-h-cep" placeholder="37410-000" onblur="buscarCEPAutomatico(this.value, 'rap-h')"></div>
-                <div class="form-group"><label>Cidade / UF</label><input type="text" id="rap-h-cidade" placeholder="Cidade - UF"></div>
-            </div>
-            <div class="form-grid" style="grid-template-columns: 2fr 1fr; gap: 12px; margin-bottom: 6px;">
-                <div class="form-group"><label>Logradouro (Rua)</label><input type="text" id="rap-h-rua" placeholder="Rua"></div>
-                <div class="form-group"><label>Número</label><input type="text" id="rap-h-num" placeholder="Nº"></div>
-            </div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalRapidoHospede()">Cancelar</button>
-                <button type="button" class="btn btn-sm btn-success" onclick="salvarHospedeRapidoReserva()"><i class="fa-solid fa-check"></i> Cadastrar & Selecionar</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal de Ações Rápidas do Quarto -->
+    <!-- Modal Ações Rápidas Quarto -->
     <div id="modal-acoes-quarto-recep" class="modal-overlay" onmousedown="if(event.target === this) fecharModalAcoesQuartoRecep()">
         <div class="modal-card" style="max-width: 470px;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
             <h3><i class="fa-solid fa-door-open" style="color: var(--accent);"></i> <span id="modal-acoes-q-titulo">Quarto</span></h3>
             <div id="modal-acoes-q-info" class="modal-summary-box"></div>
             <div id="modal-acoes-q-botoes" style="display:flex; flex-direction:column; gap:10px; margin-top:12px;"></div>
-            <div class="modal-actions">
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalAcoesQuartoRecep()">Fechar</button>
-            </div>
+            <div class="modal-actions"><button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalAcoesQuartoRecep()">Fechar</button></div>
         </div>
     </div>
 
-    <!-- Modal para Detalhe da Dívida do Quarto -->
+    <!-- Modal Detalhe da Dívida -->
     <div id="modal-detalhe-divida" class="modal-overlay" onmousedown="if(event.target === this) fecharModalDetalheDivida()">
         <div class="modal-card" style="max-width: 720px; max-height: 90vh; overflow-y: auto;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-            <h3><i class="fa-solid fa-file-invoice-dollar" style="color: var(--accent);"></i> Conta Corrente & Detalhamento do Quarto</h3>
+            <h3><i class="fa-solid fa-file-invoice-dollar" style="color: var(--accent);"></i> Conta Corrente & Detalhamento</h3>
             <div id="modal-detalhe-divida-conteudo"></div>
             <div class="modal-actions">
                 <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalDetalheDivida()">Fechar</button>
-                <button type="button" class="btn btn-sm btn-accent" onclick="imprimirDividaQuartoIndividual()"><i class="fa-solid fa-print"></i> Imprimir Relatório</button>
+                <button type="button" class="btn btn-sm btn-accent" onclick="document.body.className='print-divida-quarto'; window.print(); document.body.className='';"><i class="fa-solid fa-print"></i> Imprimir</button>
                 <button type="button" id="btn-modal-detalhe-quitar" class="btn btn-sm btn-success"><i class="fa-solid fa-hand-holding-dollar"></i> Abater / Quitar Dívida</button>
             </div>
         </div>
     </div>
 
-    <!-- Modal para Ordem de Pagamento Corporativa -->
-    <div id="modal-ordem-pagamento" class="modal-overlay" onmousedown="if(event.target === this) fecharModalOrdemPagamento()">
-        <div class="modal-card" style="max-width: 820px; max-height: 92vh; overflow-y: auto;" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
-            <h3 class="no-print-op"><i class="fa-solid fa-file-invoice-dollar" style="color: var(--accent);"></i> Ordem de Pagamento Corporativa (Empresa)</h3>
-            <div class="no-print-op" style="background: #f8fafc; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 16px; margin-bottom: 16px;">
-                <div class="form-grid" style="grid-template-columns: 150px 170px 1fr; gap: 12px; margin-bottom: 10px;">
-                    <div class="form-group"><label>Nº Ordem (OP)</label><input type="text" id="op-numero" oninput="atualizarPreviewOrdemPagamento()"></div>
-                    <div class="form-group"><label>Data de Vencimento *</label><input type="date" id="op-vencimento" onchange="atualizarPreviewOrdemPagamento()"></div>
-                    <div class="form-group"><label>Dados Bancários / Chave PIX</label><input type="text" id="op-dados-pix" oninput="salvarConfigDadosPixHotel(); atualizarPreviewOrdemPagamento()"></div>
-                </div>
-                <div class="form-group" style="margin-bottom: 0;"><label>Observação / Referência</label><input type="text" id="op-observacao" oninput="atualizarPreviewOrdemPagamento()"></div>
-            </div>
-            <div id="documento-ordem-pagamento-preview" style="background: #ffffff; border: 1px solid var(--border); border-radius: 10px; padding: 24px 26px;"></div>
-            <div class="modal-actions no-print-op" style="flex-wrap: wrap;">
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalOrdemPagamento()">Fechar</button>
-                <button type="button" class="btn btn-sm" style="background:#15803d;" onclick="copiarResumoOrdemPagamentoWhatsApp()"><i class="fa-brands fa-whatsapp"></i> Copiar Resumo (WhatsApp)</button>
-                <button type="button" class="btn btn-sm btn-accent" onclick="imprimirOrdemPagamento()"><i class="fa-solid fa-print"></i> Imprimir / Salvar PDF</button>
-            </div>
-        </div>
-    </div>
-
     <aside>
-        <div class="sidebar-brand">
-            <h1>CAPRI HOTEL</h1>
-            <p>Gestão Hoteleira</p>
-        </div>
+        <div class="sidebar-brand"><h1>CAPRI HOTEL</h1><p>Gestão Hoteleira</p></div>
         <ul class="sidebar-menu">
             <li class="sidebar-group-title">Operação Diária</li>
             <li><a onclick="switchTab('dashboard', this)" class="active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
-            <li><a onclick="switchTab('reservas', this)" id="menu-reservas"><i class="fa-solid fa-calendar-check"></i> Reservas [F6]</a></li>
             <li><a onclick="switchTab('recepcao', this)" id="menu-recepcao"><i class="fa-solid fa-concierge-bell"></i> Recepção [F8]</a></li>
-            <li><a onclick="switchTab('quartos', this)"><i class="fa-solid fa-bed"></i> Quartos</a></li>
-            <li><a onclick="switchTab('hospedes', this)" id="menu-hospedes"><i class="fa-solid fa-users"></i> Hóspedes [F4]</a></li>
-            <li><a onclick="switchTab('empresas', this)" id="menu-empresas"><i class="fa-solid fa-building"></i> Empresas [F2]</a></li>
-            <li><a onclick="switchTab('estacionamento', this)"><i class="fa-solid fa-car"></i> Estacionamento</a></li>
-
-            <li class="sidebar-group-title">Financeiro & Estoque</li>
+            <li class="sidebar-group-title">Financeiro & Relatórios</li>
             <li><a onclick="switchTab('dividas', this)"><i class="fa-solid fa-file-invoice-dollar"></i> Gestão de Dívidas</a></li>
-            <li><a onclick="switchTab('frigobar', this)"><i class="fa-solid fa-wine-bottle"></i> Gestão de Frigobar</a></li>
-            <li><a onclick="switchTab('financeiro', this)" id="menu-financeiro"><i class="fa-solid fa-wallet"></i> Financeiro & Relatório [F9]</a></li>
+            <li><a onclick="switchTab('financeiro', this)" id="menu-financeiro"><i class="fa-solid fa-wallet"></i> Financeiro [F9]</a></li>
             <li><a onclick="switchTab('relatorios', this)" id="menu-relatorios"><i class="fa-solid fa-chart-line"></i> Relatórios</a></li>
-
-            <li class="sidebar-group-title">Administração</li>
-            <li><a onclick="switchTab('pessoas', this)" id="menu-pessoas"><i class="fa-solid fa-user-tie"></i> Gestão de Pessoas</a></li>
-            <li id="li-menu-usuarios" style="display:none;"><a onclick="switchTab('usuarios', this)" id="menu-usuarios"><i class="fa-solid fa-user-lock"></i> Gestão de Usuários</a></li>
         </ul>
         <div class="backup-section">
-            <div id="status-auto-bkp-dia" style="font-size: 10.5px; color: #86efac; text-align: center; line-height: 1.35; padding: 6px 8px; background: rgba(255,255,255,0.05); border-radius: 6px;" title="Snapshot local + nuvem a cada movimento; arquivo vinculado quando permitido">Auto-BKP Local + Nuvem Ativo</div>
+            <div id="status-auto-bkp-dia" style="font-size: 10.5px; color: #86efac; text-align: center; line-height: 1.35; padding: 6px 8px; background: rgba(255,255,255,0.05); border-radius: 6px;">Auto-BKP Local + Nuvem Ativo</div>
             <button type="button" class="backup-btn" id="btn-vincular-pasta-bkp" onclick="vincularArquivoUnicoBackup()"><i class="fa-solid fa-folder-open"></i> Vincular Arquivo BKP Único</button>
             <button type="button" class="backup-btn" onclick="exportarBackup()"><i class="fa-solid fa-download"></i> Salvar Backup</button>
             <button type="button" class="backup-btn" id="btn-restaurar-bkp" onclick="abrirSeletorRestaurarBackup()"><i class="fa-solid fa-upload"></i> Restaurar Backup</button>
@@ -552,23 +359,18 @@
     <main>
         <header>
             <div style="display:flex; align-items:center; gap:12px;">
-                <button type="button" class="mobile-menu-btn" onclick="alternarMenuMobile()" title="Menu"><i class="fa-solid fa-bars"></i></button>
+                <button type="button" class="mobile-menu-btn" onclick="document.querySelector('aside')?.classList.toggle('mobile-collapsed')"><i class="fa-solid fa-bars"></i></button>
                 <h2 id="page-title">Dashboard Operacional</h2>
             </div>
             <div class="header-right">
-                <div class="global-search-box" id="global-search-wrapper">
-                    <i class="fa-solid fa-search"></i>
-                    <input type="text" id="global-search-input" placeholder="Pesquisar hóspede, quarto, nota..." onkeyup="executarBuscaGlobal(this.value)" onfocus="executarBuscaGlobal(this.value)">
-                    <div id="global-search-results" class="global-search-results"></div>
-                </div>
-                <div id="sync-status-badge" title="Status da sincronização com o Supabase" style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#15803d; background:#e6f7ed; padding:6px 12px; border-radius:999px; border:1px solid #bbf7d0; white-space:nowrap;"><span id="sync-status-dot" style="width:8px; height:8px; border-radius:50%; background:#16a34a; display:inline-block;"></span><span id="sync-status-text">Conectando...</span></div>
-                <div class="user-badge" id="header-user-badge"><i class="fa-solid fa-user-shield"></i><span id="lbl-usuario-logado">Recepção Capri</span></div>
-                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="sairSistemaUsuario()" title="Sair / Trocar Usuário"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+                <div id="sync-status-badge" style="display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:#15803d; background:#e6f7ed; padding:6px 12px; border-radius:999px; border:1px solid #bbf7d0;"><span id="sync-status-dot" style="width:8px; height:8px; border-radius:50%; background:#16a34a;"></span><span id="sync-status-text">Conectando...</span></div>
+                <div class="user-badge"><i class="fa-solid fa-user-shield"></i><span id="lbl-usuario-logado">Recepção Capri</span></div>
+                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="sairSistemaUsuario()"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
             </div>
         </header>
 
         <div class="content-body">
-            <!-- Dashboard Tab -->
+            <!-- Dashboard -->
             <div id="dashboard" class="tab-content active">
                 <div class="cards-grid">
                     <div class="card"><h3>Receitas do Dia</h3><div class="value" id="lbl-fat-dia" style="color:var(--success);">R$ 0,00</div></div>
@@ -579,197 +381,37 @@
                     <div class="card"><h3>Quartos Ocupados</h3><div class="value" id="lbl-ocupados">0</div></div>
                     <div class="card"><h3>Reservas Ativas</h3><div class="value" id="lbl-reservas">0</div></div>
                 </div>
-
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px;">
                     <div class="panel" style="margin-bottom:0;">
-                        <div class="panel-header" style="margin-bottom:12px;">
-                            <h3><i class="fa-solid fa-right-to-bracket" style="color:var(--success);"></i> Check-ins Previstos Hoje</h3>
-                            <span class="badge badge-success" id="dash-badge-checkins">0</span>
-                        </div>
-                        <div id="dash-lista-checkins" style="font-size:13px;"></div>
+                        <div class="panel-header" style="margin-bottom:12px;"><h3>Check-ins Hoje</h3><span class="badge badge-success" id="dash-badge-checkins">0</span></div>
+                        <div id="dash-lista-checkins"></div>
                     </div>
                     <div class="panel" style="margin-bottom:0;">
-                        <div class="panel-header" style="margin-bottom:12px;">
-                            <h3><i class="fa-solid fa-right-from-bracket" style="color:var(--danger);"></i> Check-outs (12h) Hoje</h3>
-                            <span class="badge badge-danger" id="dash-badge-checkouts">0</span>
-                        </div>
-                        <div id="dash-lista-checkouts" style="font-size:13px;"></div>
+                        <div class="panel-header" style="margin-bottom:12px;"><h3>Check-outs Hoje</h3><span class="badge badge-danger" id="dash-badge-checkouts">0</span></div>
+                        <div id="dash-lista-checkouts"></div>
                     </div>
                 </div>
-
                 <div class="panel">
                     <div class="panel-header" style="margin-bottom:10px;">
-                        <h3><i class="fa-solid fa-receipt" style="color:var(--accent);"></i> Movimentações do Dia (Receitas & Despesas)</h3>
-                        <span style="font-size:12px; color:var(--text-light);" id="dash-data-ref">Diária padrão: Check-in 12:00 / Check-out 12:00</span>
+                        <h3>Movimentações do Dia (Receitas & Despesas)</h3>
+                        <span style="font-size:12px; color:var(--text-light);" id="dash-data-ref"></span>
                     </div>
-                    <div id="dash-movimentos-dia" style="margin-bottom:14px;"></div>
-                    <div id="dash-alertas-operacionais" style="font-size:13px; color:var(--text-light);"></div>
+                    <div id="dash-movimentos-dia"></div>
                 </div>
             </div>
 
-            <!-- Demais abas preservadas (quartos, hospedes, empresas, reservas, recepcao, dividas, frigobar, estacionamento, pessoas, financeiro, relatorios, usuarios) -->
-            <div id="quartos" class="tab-content">
-                <div class="panel-header"><h3>Cadastro e Gestão de Quartos</h3></div>
-                <div class="panel">
-                    <h3 style="margin-bottom: 6px; color: var(--primary);"><i class="fa-solid fa-th"></i> Painel Visual de Quartos (Ordem Numérica)</h3>
-                    <div class="rooms-legend">
-                        <span><i class="legend-dot" style="background:#22c55e;"></i> Disponível</span>
-                        <span><i class="legend-dot" style="background:#ef4444;"></i> Ocupado</span>
-                        <span><i class="legend-dot" style="background:#f59e0b;"></i> Reservado</span>
-                        <span><i class="legend-dot" style="background:#a855f7;"></i> Sujo</span>
-                        <span><i class="legend-dot" style="background:#f97316;"></i> Em Manutenção</span>
-                    </div>
-                    <div id="painel-quadradinhos-quartos" class="rooms-grid-visual"></div>
-                </div>
-                <div class="panel" id="panel-form-quarto" style="margin-bottom: 20px;">
-                    <input type="hidden" id="q-edit-id" value="">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Número do Quarto *</label><input type="text" id="q-num" placeholder="Ex: 103"></div>
-                        <div class="form-group"><label>Categoria *</label><input type="text" id="q-cat" list="cat-list" placeholder="Ex: Standard, Luxo..."><datalist id="cat-list"><option value="Standard Casal"><option value="Luxo Master"><option value="Suíte Executiva"><option value="Standard Solteiro"></datalist></div>
-                        <div class="form-group"><label>Capacidade (Pessoas)</label><input type="number" id="q-cap" value="2" min="1"></div>
-                        <div class="form-group"><label>Tarifa Diária (R$) *</label><input type="number" step="0.01" id="q-tarifa" placeholder="250.00"></div>
-                    </div>
-                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                        <button type="button" class="btn btn-accent" id="btn-salvar-quarto" onclick="salvarQuarto()"><i class="fa-solid fa-plus"></i> Adicionar Quarto</button>
-                        <button type="button" class="btn btn-success" id="btn-atualizar-quarto" style="display:none;" onclick="atualizarQuartoCadastro()"><i class="fa-solid fa-arrows-rotate"></i> Atualizar Quarto</button>
-                        <button type="button" class="btn" id="btn-cancelar-edicao-quarto" style="background:#64748b; display:none;" onclick="limparFormQuarto()"><i class="fa-solid fa-xmark"></i> Cancelar</button>
-                    </div>
-                </div>
-                <div class="panel">
-                    <div class="panel-header" style="margin-bottom: 15px;">
-                        <h3>Lista de Quartos do Hotel</h3>
-                        <div>
-                            <button type="button" class="btn btn-sm btn-accent" onclick="document.getElementById('import-quartos-file').click()"><i class="fa-solid fa-file-excel"></i> Importar Planilha (XLSX/CSV)</button>
-                            <input type="file" id="import-quartos-file" accept=".xlsx, .xls, .csv" style="display:none" onchange="importarQuartosPlanilha(event)">
-                        </div>
-                    </div>
-                    <table>
-                        <thead><tr><th>Nº</th><th>Categoria</th><th>Capacidade</th><th>Diária</th><th>Status</th><th>Governança</th><th>Manutenção</th><th>Ações</th></tr></thead>
-                        <tbody id="tabela-quartos"></tbody>
-                    </table>
-                </div>
-            </div>
-
-            <div id="hospedes" class="tab-content">
-                <div class="panel-header"><h3>Cadastro Completo de Hóspedes</h3><span id="modo-edicao-hospede-badge" class="badge badge-warning" style="display:none;"></span></div>
-                <div class="panel" id="panel-form-hospede" style="margin-bottom: 20px;">
-                    <input type="hidden" id="h-edit-id" value="">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Nome Completo *</label><input type="text" id="h-nome"></div>
-                        <div class="form-group"><label>CPF</label><input type="text" id="h-cpf" oninput="mascaraCPF(this)" maxlength="14"></div>
-                        <div class="form-group"><label>Telefone</label><input type="text" id="h-tel" oninput="mascaraTelefone(this)" maxlength="15"></div>
-                        <div class="form-group"><label>Empresa</label><select id="h-empresa"><option value="">Particular / Sem Empresa</option></select></div>
-                        <div class="form-group"><label>CEP</label><input type="text" id="h-cep" onblur="buscarCEPAutomatico(this.value, 'h')"></div>
-                        <div class="form-group"><label>Rua</label><input type="text" id="h-rua"></div>
-                        <div class="form-group"><label>Número</label><input type="text" id="h-num"></div>
-                        <div class="form-group"><label>Complemento</label><input type="text" id="h-comp"></div>
-                        <div class="form-group"><label>Bairro</label><input type="text" id="h-bairro"></div>
-                        <div class="form-group"><label>Cidade / UF</label><input type="text" id="h-cidade"></div>
-                        <div class="form-group"><label>Quarto (Check-in Direto)</label><select id="h-checkin-quarto" onchange="aoSelecionarQuartoCheckinDireto()"><option value="">Não fazer check-in agora</option></select></div>
-                        <div class="form-group"><label>Diária (R$)</label><input type="number" step="0.01" id="h-checkin-valor"></div>
-                        <div class="form-group"><label>Data Check-in</label><input type="date" id="h-checkin-data"></div>
-                        <div class="form-group"><label><input type="checkbox" id="h-checkin-auto"> Check-in automático</label></div>
-                    </div>
-                    <button type="button" class="btn btn-accent" id="btn-salvar-hospede" onclick="salvarHospede()"><i class="fa-solid fa-save"></i> Salvar Hóspede</button>
-                    <button type="button" class="btn btn-success" id="btn-atualizar-hospede" style="display:none;" onclick="atualizarHospedeCadastro()"><i class="fa-solid fa-arrows-rotate"></i> Atualizar Cadastro</button>
-                    <button type="button" class="btn" id="btn-cancelar-edicao-hospede" style="background:#64748b; display:none;" onclick="limparFormHospede()">Cancelar</button>
-                </div>
-                <div class="panel">
-                    <input type="text" id="busca-hospede-input" placeholder="Buscar nome ou CPF..." oninput="aplicarMascaraBuscaCPF(this)" onkeyup="paginacaoEstado.hospedes=1; carregarHospedes()" style="padding:9px 12px; width:320px; border:1px solid var(--border); border-radius:8px; margin-bottom:12px;">
-                    <span id="hosp-selecionado-badge"></span>
-                    <table><thead><tr><th>Nome</th><th>CPF</th><th>Empresa</th><th>Telefone</th><th>Endereço</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabela-hospedes"></tbody></table>
-                    <div id="paginacao-hospedes" class="pagination-bar"></div>
-                </div>
-            </div>
-
-            <div id="empresas" class="tab-content">
-                <div class="panel-header"><h3>Empresas Conveniadas</h3></div>
-                <div class="panel" id="panel-form-empresa">
-                    <input type="hidden" id="emp-edit-id" value="">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Nome *</label><input type="text" id="emp-nome"></div>
-                        <div class="form-group"><label>CNPJ</label><input type="text" id="emp-cnpj" oninput="mascaraCNPJ(this)" maxlength="18"></div>
-                        <div class="form-group"><label>Telefone</label><input type="text" id="emp-tel" oninput="mascaraTelefone(this)" maxlength="15"></div>
-                        <div class="form-group"><label>Responsável</label><input type="text" id="emp-resp"></div>
-                        <div class="form-group"><label>CEP</label><input type="text" id="emp-cep" onblur="buscarCEPAutomatico(this.value, 'emp')"></div>
-                        <div class="form-group"><label>Rua</label><input type="text" id="emp-rua"></div>
-                        <div class="form-group"><label>Número</label><input type="text" id="emp-num"></div>
-                        <div class="form-group"><label>Complemento</label><input type="text" id="emp-comp"></div>
-                        <div class="form-group"><label>Bairro</label><input type="text" id="emp-bairro"></div>
-                        <div class="form-group"><label>Cidade / UF</label><input type="text" id="emp-cidade"></div>
-                    </div>
-                    <button type="button" class="btn btn-accent" id="btn-salvar-empresa" onclick="salvarEmpresa()">Salvar Empresa</button>
-                    <button type="button" class="btn btn-success" id="btn-atualizar-empresa" style="display:none;" onclick="atualizarEmpresaCadastro()">Atualizar</button>
-                    <button type="button" class="btn" id="btn-cancelar-edicao-empresa" style="background:#64748b; display:none;" onclick="limparFormEmpresa()">Cancelar</button>
-                </div>
-                <div class="panel">
-                    <input type="text" id="busca-empresa-input" placeholder="Buscar empresa..." onkeyup="carregarEmpresas()" style="padding:9px 12px; width:320px; border:1px solid var(--border); border-radius:8px; margin-bottom:12px;">
-                    <table><thead><tr><th>Empresa</th><th>CNPJ</th><th>Contato</th><th>Endereço</th><th>Hóspedes</th><th>Ações</th></tr></thead><tbody id="tabela-empresas"></tbody></table>
-                </div>
-            </div>
-
-            <div id="reservas" class="tab-content">
-                <div class="panel-header"><h3>Reservas & Relatório de Hóspedes</h3></div>
-                <div class="panel" style="border-top:3.5px solid var(--accent);">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Nº Nota</label><input type="text" id="res-nota"></div>
-                        <div class="form-group">
-                            <label>Empresa</label>
-                            <input type="text" id="res-busca-emp" onkeyup="filtrarEmpresasReserva()">
-                            <select id="res-empresa" size="3" style="display:none;" onchange="aoSelecionarEmpresaReserva()"></select>
-                            <small id="res-emp-info" style="display:none;"></small>
-                            <button type="button" id="btn-limpar-emp-res" class="btn btn-sm" style="display:none;" onclick="limparEmpresaReserva()">Limpar</button>
-                        </div>
-                        <div class="form-group">
-                            <label>Hóspede Principal * <button type="button" class="btn btn-sm btn-success" onclick="abrirModalRapidoHospede('principal')">+ Novo</button></label>
-                            <input type="text" id="res-busca-hosp" oninput="aplicarMascaraBuscaCPF(this)" onkeyup="filtrarHospedesReserva()">
-                            <select id="res-hospede" size="3" style="display:none;" onchange="selecionarHospedeReserva()"></select>
-                            <small id="res-hosp-selecionado-info" style="display:none;"></small>
-                        </div>
-                        <div class="form-group"><label>Quarto *</label><select id="res-quarto" onchange="verificarCapacidadeQuartoReserva()"></select></div>
-                        <div class="form-group"><label>Diária (R$)</label><input type="number" step="0.01" id="res-diaria-valor" onkeyup="calcularValorReserva()" onchange="calcularValorReserva()"></div>
-                        <div class="form-group"><label>Entrada *</label><input type="date" id="res-entrada" onchange="aoAlterarEntradaReserva()"></div>
-                        <div class="form-group"><label>Saída *</label><input type="date" id="res-saida" onchange="calcularValorReserva()"></div>
-                        <div class="form-group"><label>Veículo</label><input type="text" id="res-veiculo"></div>
-                        <div class="form-group"><label>Placa</label><input type="text" id="res-placa"></div>
-                        <div class="form-group"><label>Toalha</label><select id="res-tem-toalha"><option value="Sim">Sim</option><option value="Não">Não</option></select></div>
-                        <div class="form-group"><label>Qtd Toalhas</label><input type="number" id="res-qtd-toalha" value="2" min="0"></div>
-                        <div class="form-group"><label>Pagamento</label><select id="res-pag"><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Dinheiro</option></select></div>
-                        <div class="form-group"><label>Valor Total *</label><input type="number" step="0.01" id="res-valor"></div>
-                        <div class="form-group"><label>Sinal (R$)</label><input type="number" step="0.01" id="res-entrada-valor"></div>
-                        <div class="form-group"><label>Data Sinal</label><input type="date" id="res-pagamento-data"></div>
-                    </div>
-                    <div id="container-acompanhantes" style="display:none; margin-bottom:14px;">
-                        <div id="lista-acompanhantes-inputs"></div>
-                        <button type="button" class="btn btn-sm" onclick="adicionarCampoAcompanhante()">+ Acompanhante</button>
-                    </div>
-                    <button type="button" class="btn btn-accent" onclick="salvarReserva()">Confirmar Reserva</button>
-                </div>
-                <div class="panel" id="panel-relatorio-hospedes">
-                    <div class="panel-header"><h3>Relatório de Hóspedes</h3><button type="button" class="btn btn-accent" onclick="imprimirRelatorioHospedes()"><i class="fa-solid fa-print"></i> Imprimir</button></div>
-                    <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-                        <input type="date" id="rel-hosp-inicio"><input type="date" id="rel-hosp-fim">
-                        <button type="button" class="btn" onclick="filtrarRelatorioHospedes()">Filtrar</button>
-                        <button type="button" class="btn" style="background:#64748b;" onclick="definirPeriodo30DiasHosp()">30 Dias</button>
-                    </div>
-                    <table><thead><tr><th>Hóspedes</th><th>Quarto</th><th>Período</th><th>Veículo</th><th>Toalhas</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabela-relatorio-hospedes"></tbody></table>
-                </div>
-            </div>
-
+            <!-- Recepção -->
             <div id="recepcao" class="tab-content">
                 <div class="panel-header">
-                    <h3>Recepção, Check-in, Check-out & Governança</h3>
-                    <div style="position:relative; width:310px;">
-                        <input type="text" id="recep-busca-quarto-nome" placeholder="Procurar hóspede ou quarto..." oninput="renderizarQuadradosRecepcao()" style="width:100%; padding:9px 34px 9px 14px; border:1px solid var(--border); border-radius:999px;">
-                        <button type="button" id="btn-limpar-busca-recep" onclick="limparBuscaRecepcao()" style="display:none; position:absolute; right:10px; top:8px; background:none; border:none; cursor:pointer;"><i class="fa-solid fa-xmark"></i></button>
-                    </div>
+                    <h3>Recepção & Governança</h3>
+                    <input type="text" id="recep-busca-quarto-nome" placeholder="Procurar hóspede ou quarto..." oninput="renderizarQuadradosRecepcao()" style="padding:9px 14px; border:1px solid var(--border); border-radius:999px; width:280px;">
                 </div>
                 <div class="recep-subtabs">
-                    <button type="button" class="recep-subtab-btn active" id="btn-seg-quad-checkin" onclick="selecionarSegmentoRecepcao('checkin')"><span class="subtab-left"><i class="fa-solid fa-right-to-bracket"></i> Check-in</span><span class="subtab-count" id="count-quad-checkin">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-checkout" onclick="selecionarSegmentoRecepcao('checkout')"><span class="subtab-left"><i class="fa-solid fa-right-from-bracket"></i> Check-out</span><span class="subtab-count" id="count-quad-checkout">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-sujos" onclick="selecionarSegmentoRecepcao('sujos')"><span class="subtab-left"><i class="fa-solid fa-broom"></i> Quartos Sujos</span><span class="subtab-count" id="count-quad-sujos">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-vazios" onclick="selecionarSegmentoRecepcao('vazios')"><span class="subtab-left"><i class="fa-solid fa-door-open"></i> Vazios</span><span class="subtab-count" id="count-quad-vazios">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-manutencao" onclick="selecionarSegmentoRecepcao('manutencao')"><span class="subtab-left"><i class="fa-solid fa-screwdriver-wrench"></i> Manutenção</span><span class="subtab-count" id="count-quad-manutencao">0</span></button>
+                    <button type="button" class="recep-subtab-btn active" id="btn-seg-quad-checkin" onclick="selecionarSegmentoRecepcao('checkin')"><span class="subtab-left">Check-in</span><span class="subtab-count" id="count-quad-checkin">0</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-checkout" onclick="selecionarSegmentoRecepcao('checkout')"><span class="subtab-left">Check-out</span><span class="subtab-count" id="count-quad-checkout">0</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-sujos" onclick="selecionarSegmentoRecepcao('sujos')"><span class="subtab-left">Sujos</span><span class="subtab-count" id="count-quad-sujos">0</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-vazios" onclick="selecionarSegmentoRecepcao('vazios')"><span class="subtab-left">Vazios</span><span class="subtab-count" id="count-quad-vazios">0</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-seg-quad-manutencao" onclick="selecionarSegmentoRecepcao('manutencao')"><span class="subtab-left">Manutenção</span><span class="subtab-count" id="count-quad-manutencao">0</span></button>
                 </div>
                 <div id="recep-pane-quad-checkin" class="recep-pane active"><div class="panel"><div id="grid-quad-checkin" class="rooms-grid-visual"></div></div></div>
                 <div id="recep-pane-quad-checkout" class="recep-pane"><div class="panel"><div id="grid-quad-checkout" class="rooms-grid-visual"></div></div></div>
@@ -778,17 +420,18 @@
                 <div id="recep-pane-quad-manutencao" class="recep-pane"><div class="panel"><div id="grid-quad-manutencao" class="rooms-grid-visual"></div></div></div>
             </div>
 
+            <!-- Gestão de Dívidas -->
             <div id="dividas" class="tab-content">
                 <div class="panel-header"><h3>Gestão de Dívidas</h3></div>
                 <div class="recep-subtabs">
                     <button type="button" class="recep-subtab-btn active" id="btn-divida-tab-ativos" onclick="switchDividaSubtab('ativos')"><span class="subtab-left">Ativos</span><span class="subtab-count" id="count-divida-ativos">0</span></button>
                     <button type="button" class="recep-subtab-btn" id="btn-divida-tab-pos" onclick="switchDividaSubtab('pos')"><span class="subtab-left">Pós-Check-out</span><span class="subtab-count" id="count-divida-pos">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-divida-tab-nf" onclick="switchDividaSubtab('nf')"><span class="subtab-left">Nota Fiscal</span><span class="subtab-count" id="count-divida-nf">0</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-divida-tab-nf" onclick="switchDividaSubtab('nf')"><span class="subtab-left">Baixa por NF</span><span class="subtab-count" id="count-divida-nf">0</span></button>
                 </div>
                 <div class="panel" id="panel-relatorio-dividas">
                     <div style="display:flex; gap:12px; flex-wrap:wrap; margin-bottom:12px;">
-                        <input type="text" id="filtro-divida-busca" placeholder="Quarto, nome ou empresa..." onkeyup="atualizarSistema()">
-                        <select id="filtro-divida-hospede" onchange="atualizarSistema()"><option value="">Todos</option></select>
+                        <input type="text" id="filtro-divida-busca" placeholder="Quarto, nome ou empresa..." onkeyup="renderizarGestaoDividas(getDB(), getDataLocalISO())" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; width:260px;">
+                        <select id="filtro-divida-hospede" onchange="renderizarGestaoDividas(getDB(), getDataLocalISO())" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;"><option value="">Todos os Hóspedes</option></select>
                     </div>
                     <div id="divida-pane-ativos" class="subtab-pane active"><div id="grid-quadradinhos-dividas-ativos" class="debt-cards-grid"></div></div>
                     <div id="divida-pane-pos" class="subtab-pane"><div id="grid-quadradinhos-dividas-pos" class="debt-cards-grid"></div></div>
@@ -799,113 +442,18 @@
                             <div class="form-group"><label>Data</label><input type="date" id="nf-baixa-data"></div>
                             <div class="form-group"><label>Forma</label><select id="nf-baixa-pagamento"><option>PIX</option><option>Transferência / Boleto</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Dinheiro</option></select></div>
                         </div>
-                        <div id="nf-baixa-lista-estadias"></div>
-                        <input type="text" id="nf-baixa-total-selecionado" readonly value="R$ 0,00">
-                        <input type="number" step="0.01" id="nf-baixa-valor">
-                        <button type="button" class="btn btn-accent" onclick="abrirModalOrdemPagamentoDaAbaNF()">Ordem de Pagamento</button>
-                        <button type="button" class="btn btn-success" onclick="confirmarBaixaNotaFiscalEmpresa()">Confirmar Baixa NF</button>
+                        <div id="nf-baixa-lista-estadias" style="margin-bottom:12px;"></div>
+                        <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-bottom:16px;">
+                            <input type="text" id="nf-baixa-total-selecionado" readonly value="R$ 0,00" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; background:#f8fafc; font-weight:700;">
+                            <input type="number" step="0.01" id="nf-baixa-valor" placeholder="Valor a baixar" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; font-weight:700;">
+                            <button type="button" class="btn btn-success" onclick="confirmarBaixaNotaFiscalEmpresa()">Confirmar Baixa NF</button>
+                        </div>
                         <table><thead><tr><th>Data</th><th>NF</th><th>Empresa</th><th>Quartos</th><th>Forma</th><th>Valor</th></tr></thead><tbody id="tabela-historico-baixas-nf"></tbody></table>
                     </div>
                 </div>
             </div>
 
-            <div id="frigobar" class="tab-content">
-                <div class="panel-header"><h3>Gestão de Frigobar</h3></div>
-                <div class="recep-subtabs">
-                    <button type="button" class="recep-subtab-btn active" id="btn-frig-tab-venda" onclick="switchFrigobarSubtab('venda')"><span class="subtab-left">1. Venda</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-frig-tab-estoque" onclick="switchFrigobarSubtab('estoque')"><span class="subtab-left">2. Estoque</span><span class="subtab-count" id="count-frig-itens">0</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-frig-tab-caixa" onclick="switchFrigobarSubtab('caixa')"><span class="subtab-left">3. Caixa</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-frig-tab-historico" onclick="switchFrigobarSubtab('historico')"><span class="subtab-left">4. Histórico</span><span class="subtab-count" id="count-frig-vendas">0</span></button>
-                </div>
-                <div id="frig-pane-venda" class="subtab-pane active">
-                    <div class="panel">
-                        <span id="venda-frig-preview" class="badge badge-success">Total: R$ 0,00</span>
-                        <div class="form-grid" style="margin-top:10px;">
-                            <div class="form-group"><label>Produto</label><select id="venda-frig-item" onchange="atualizarPreviewVendaFrigobar()"></select><small id="venda-frig-estoque-info"></small></div>
-                            <div class="form-group"><label>Qtd</label><input type="number" id="venda-frig-qtd" value="1" min="1" oninput="atualizarPreviewVendaFrigobar()"></div>
-                            <div class="form-group"><label>Quarto</label><select id="venda-frig-quarto"></select></div>
-                            <div class="form-group"><label>Data</label><input type="date" id="venda-frig-data"></div>
-                            <div class="form-group"><label>Pagamento</label><select id="venda-frig-pag"><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Dinheiro</option><option value="Conta do Quarto">Conta do Quarto</option></select></div>
-                        </div>
-                        <button type="button" class="btn btn-success" onclick="registrarVendaFrigobar()">Confirmar Venda</button>
-                    </div>
-                </div>
-                <div id="frig-pane-estoque" class="subtab-pane">
-                    <div class="panel">
-                        <div class="form-grid">
-                            <div class="form-group"><label>Produto</label><input type="text" id="frig-nome"></div>
-                            <div class="form-group"><label>Estoque</label><input type="number" id="frig-estoque" value="0" min="0"></div>
-                            <div class="form-group"><label>Custo</label><input type="number" step="0.01" id="frig-custo"></div>
-                            <div class="form-group"><label>Venda</label><input type="number" step="0.01" id="frig-valor"></div>
-                        </div>
-                        <button type="button" class="btn btn-accent" onclick="salvarItemFrigobar()">Cadastrar</button>
-                    </div>
-                    <div class="panel" id="panel-relatorio-frigobar-estoque">
-                        <button type="button" class="btn btn-accent print-btn" onclick="imprimirRelatorioFrigobarEstoque()">Imprimir</button>
-                        <table><thead><tr><th>Produto</th><th>Estoque</th><th>Custo</th><th>Total Custo</th><th>Venda</th><th>Total Venda</th><th class="print-btn">Ações</th></tr></thead><tbody id="tabela-frigobar-itens"></tbody><tfoot id="tfoot-frigobar-estoque"></tfoot></table>
-                    </div>
-                </div>
-                <div id="frig-pane-caixa" class="subtab-pane">
-                    <div class="panel" id="panel-relatorio-frigobar-caixa">
-                        <button type="button" class="btn btn-accent print-btn" onclick="imprimirRelatorioFrigobarCaixa()">Imprimir</button>
-                        <input type="date" id="frig-caixa-inicio" onchange="atualizarCaixaFrigobar()"><input type="date" id="frig-caixa-fim" onchange="atualizarCaixaFrigobar()">
-                        <button type="button" class="btn" onclick="definirHojeCaixaFrigobar()">Hoje</button>
-                        <div id="resumo-caixa-frigobar"></div>
-                        <table><thead><tr><th>Data</th><th>Dinheiro</th><th>PIX</th><th>Cartão</th><th>Fiado</th><th>Total</th></tr></thead><tbody id="tabela-frigobar-caixa-diario"></tbody><tfoot id="tfoot-frigobar-caixa-diario"></tfoot></table>
-                    </div>
-                </div>
-                <div id="frig-pane-historico" class="subtab-pane">
-                    <div class="panel"><table><thead><tr><th>Data/Hora</th><th>Item</th><th>Qtd</th><th>Quarto</th><th>Total</th><th>Pagamento</th><th>Ações</th></tr></thead><tbody id="tabela-frigobar-vendas"></tbody></table></div>
-                </div>
-            </div>
-
-            <div id="estacionamento" class="tab-content">
-                <div class="panel-header"><h3>Estacionamento</h3></div>
-                <div class="panel">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Dono</label><input type="text" id="est-dono"></div>
-                        <div class="form-group"><label>CPF</label><input type="text" id="est-cpf" oninput="mascaraCPF(this)" maxlength="14"></div>
-                        <div class="form-group"><label>Veículo</label><input type="text" id="est-veiculo"></div>
-                        <div class="form-group"><label>Placa</label><input type="text" id="est-placa"></div>
-                        <div class="form-group"><label>Entrada</label><input type="date" id="est-entrada"></div>
-                        <div class="form-group"><label>Saída</label><input type="date" id="est-saida"></div>
-                        <div class="form-group"><label>Data Pagamento</label><input type="date" id="est-pagamento-data"></div>
-                        <div class="form-group"><label>Valor</label><input type="number" step="0.01" id="est-valor"></div>
-                        <div class="form-group"><label>Pagamento</label><select id="est-pag"><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Dinheiro</option></select></div>
-                    </div>
-                    <button type="button" class="btn btn-accent" onclick="salvarEstacionamento()">Registrar</button>
-                </div>
-                <div class="panel" id="panel-relatorio-estacionamento">
-                    <button type="button" class="btn btn-accent print-btn" onclick="imprimirRelatorioEstacionamento()">Imprimir</button>
-                    <input type="date" id="rel-est-inicio"><input type="date" id="rel-est-fim">
-                    <button type="button" class="btn" onclick="atualizarSistema()">Filtrar</button>
-                    <button type="button" class="btn" onclick="definirPeriodo30DiasEst()">30 Dias</button>
-                    <table><thead><tr><th>Período</th><th>Dono</th><th>Veículo</th><th>Valor</th><th>Pagamento</th><th>Ações</th></tr></thead><tbody id="tabela-estacionamento"></tbody></table>
-                </div>
-            </div>
-
-            <div id="pessoas" class="tab-content">
-                <div class="panel-header"><h3>Gestão de Pessoas</h3></div>
-                <div class="panel">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Colaborador *</label><input type="text" id="pes-colaborador" list="lista-colaboradores-sugestao"><datalist id="lista-colaboradores-sugestao"></datalist></div>
-                        <div class="form-group"><label>Cargo</label><input type="text" id="pes-cargo"></div>
-                        <div class="form-group"><label>Valor *</label><input type="number" step="0.01" id="pes-valor"></div>
-                        <div class="form-group"><label>Data *</label><input type="date" id="pes-data"></div>
-                        <div class="form-group"><label>Pagamento</label><select id="pes-pag"><option>PIX</option><option>Dinheiro</option><option>Transferência Bancária</option><option>Cartão de Débito</option></select></div>
-                        <div class="form-group"><label>Obs</label><input type="text" id="pes-obs"></div>
-                    </div>
-                    <button type="button" class="btn btn-accent" onclick="salvarAdiantamentoPessoa()">Registrar</button>
-                </div>
-                <div class="panel" id="panel-relatorio-pessoas-dp">
-                    <button type="button" class="btn btn-accent print-btn" onclick="imprimirRelatorioPessoasDP()">Imprimir DP</button>
-                    <input type="date" id="rel-pes-inicio" onchange="carregarPessoas()"><input type="date" id="rel-pes-fim" onchange="carregarPessoas()">
-                    <input type="text" id="rel-pes-busca" onkeyup="carregarPessoas()">
-                    <button type="button" class="btn" onclick="definirMesAtualPessoas()">Mês Atual</button>
-                    <table><thead><tr><th>Data</th><th>Colaborador</th><th>Cargo</th><th>Pagamento</th><th>Obs</th><th>Valor</th><th class="print-btn">Ações</th></tr></thead><tbody id="tabela-pessoas-adiantamentos"></tbody><tfoot id="tfoot-pessoas-adiantamentos"></tfoot></table>
-                </div>
-            </div>
-
+            <!-- Financeiro -->
             <div id="financeiro" class="tab-content">
                 <div class="panel-header"><h3>Controle Financeiro</h3></div>
                 <div class="cards-grid">
@@ -921,1063 +469,553 @@
                         <div class="form-group"><label>Data *</label><input type="date" id="fin-data"></div>
                         <div class="form-group"><label>Hora *</label><input type="time" id="fin-hora" step="1"></div>
                         <div class="form-group"><label>Pagamento</label><select id="fin-pag"><option>Dinheiro</option><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Outros</option></select></div>
-                        <div class="form-group"><label><input type="checkbox" id="fin-is-extra"> Extra</label></div>
+                        <div class="form-group"><label><input type="checkbox" id="fin-is-extra"> Lançamento Extra</label></div>
                     </div>
                     <button type="button" class="btn btn-accent" onclick="salvarFinanceiro()">Salvar Lançamento</button>
                 </div>
                 <div class="panel" id="panel-relatorio-financeiro">
-                    <button type="button" class="btn btn-accent" onclick="imprimirRelatorioFinanceiro()">Imprimir</button>
-                    <input type="date" id="rel-fin-inicio"><input type="date" id="rel-fin-fim">
-                    <select id="rel-fin-hospede"><option value="">Todos</option></select>
-                    <select id="rel-fin-pagamento"><option value="">Todas</option><option>Dinheiro</option><option>PIX</option><option>Cartão de Crédito</option><option>Cartão de Débito</option><option>Outros</option></select>
-                    <button type="button" class="btn" onclick="paginacaoEstado.financeiro=1; atualizarSistema()">Filtrar</button>
-                    <button type="button" class="btn" onclick="definirPeriodo30DiasFin()">30 Dias</button>
+                    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                        <input type="date" id="rel-fin-inicio"><input type="date" id="rel-fin-fim">
+                        <button type="button" class="btn" onclick="atualizarSistema()">Filtrar</button>
+                        <button type="button" class="btn" style="background:#64748b;" onclick="definirPeriodo30DiasFin()">30 Dias</button>
+                        <button type="button" class="btn btn-accent" onclick="document.body.className='print-financeiro'; window.print(); document.body.className='';">Imprimir</button>
+                    </div>
                     <table><thead><tr><th>Data/Hora</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th><th>Ações</th></tr></thead><tbody id="tabela-financeiro"></tbody></table>
-                    <div id="paginacao-financeiro" class="pagination-bar"></div>
                 </div>
             </div>
 
+            <!-- Relatórios -->
             <div id="relatorios" class="tab-content">
                 <div class="panel-header"><h3>Relatórios & Fechamentos</h3></div>
                 <div class="recep-subtabs">
-                    <button type="button" class="recep-subtab-btn active" id="btn-rel-tab-extrato" onclick="switchRelatorioSubtab('extrato')"><span class="subtab-left">1. Extrato</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-rel-tab-diario" onclick="switchRelatorioSubtab('diario')"><span class="subtab-left">2. Diário</span></button>
-                    <button type="button" class="recep-subtab-btn" id="btn-rel-tab-caixa" onclick="switchRelatorioSubtab('caixa')"><span class="subtab-left">3. Caixa</span></button>
+                    <button type="button" class="recep-subtab-btn active" id="btn-rel-tab-extrato" onclick="switchRelatorioSubtab('extrato')"><span class="subtab-left">1. Extrato Individual</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-rel-tab-diario" onclick="switchRelatorioSubtab('diario')"><span class="subtab-left">2. Relatório Diário</span></button>
+                    <button type="button" class="recep-subtab-btn" id="btn-rel-tab-caixa" onclick="switchRelatorioSubtab('caixa')"><span class="subtab-left">3. Fechamento de Caixa</span></button>
                     <button type="button" class="recep-subtab-btn" id="btn-rel-tab-historico" onclick="switchRelatorioSubtab('historico')"><span class="subtab-left">4. Histórico</span></button>
                 </div>
                 <div id="rel-pane-extrato" class="subtab-pane active">
                     <div class="panel" id="panel-bloco-extrato">
-                        <input type="text" id="rel-ind-busca" oninput="aplicarMascaraBuscaCPF(this, true)" onkeyup="filtrarExtratoIndividualSelect()">
-                        <select id="rel-ind-hospede"></select>
-                        <button type="button" class="btn btn-accent" onclick="gerarExtratoIndividual()">Visualizar</button>
-                        <div id="container-extrato-individual" style="display:none;"><div id="conteudo-nota-individual"></div><button type="button" class="btn btn-sm print-btn" onclick="imprimirExtratoIndividual()">Imprimir</button></div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                            <input type="text" id="rel-ind-busca" placeholder="Buscar quarto, nome ou CPF..." onkeyup="filtrarExtratoIndividualSelect()" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; width:260px;">
+                            <select id="rel-ind-hospede" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; min-width:260px;"></select>
+                            <button type="button" class="btn btn-accent" onclick="gerarExtratoIndividual()">Visualizar</button>
+                            <button type="button" class="btn btn-sm print-btn" onclick="document.body.className='print-extrato'; window.print(); document.body.className='';">Imprimir</button>
+                        </div>
+                        <div id="container-extrato-individual" style="display:none; background:#f8fafc; padding:18px; border-radius:8px; border:1px solid var(--border);"><div id="conteudo-nota-individual"></div></div>
                     </div>
                 </div>
                 <div id="rel-pane-diario" class="subtab-pane">
                     <div class="panel" id="panel-bloco-diario">
-                        <button type="button" class="btn btn-accent print-btn" onclick="imprimirRelatorioDiarioEspecifico()">Imprimir</button>
-                        <input type="date" id="rel-diario-data" onchange="atualizarRelatorioDiario()">
+                        <div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
+                            <input type="date" id="rel-diario-data" onchange="atualizarRelatorioDiario()" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;">
+                            <button type="button" class="btn btn-accent print-btn" onclick="document.body.className='print-diario'; window.print(); document.body.className='';">Imprimir</button>
+                        </div>
                         <div id="conteudo-relatorio-diario"></div>
                     </div>
                 </div>
                 <div id="rel-pane-caixa" class="subtab-pane">
                     <div class="panel" id="panel-bloco-caixa">
-                        <button type="button" class="btn btn-accent print-btn" onclick="imprimirFechamentoEspecifico()">Imprimir</button>
-                        <input type="text" id="fechamento-operador" value="Turno Manhã">
-                        <input type="datetime-local" id="fechamento-inicio">
-                        <input type="datetime-local" id="fechamento-fim">
-                        <button type="button" class="btn" onclick="calcularFechamentoCaixa()">Calcular</button>
-                        <div id="resultado-fechamento-caixa"></div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                            <input type="text" id="fechamento-operador" value="Turno Manhã" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;">
+                            <input type="datetime-local" id="fechamento-inicio" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;">
+                            <input type="datetime-local" id="fechamento-fim" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;">
+                            <button type="button" class="btn" onclick="calcularFechamentoCaixa()">Calcular</button>
+                            <button type="button" class="btn btn-accent print-btn" onclick="document.body.className='print-caixa'; window.print(); document.body.className='';">Imprimir</button>
+                        </div>
+                        <div id="resultado-fechamento-caixa" style="background:#f8fafc; padding:18px; border-radius:8px; border:1px solid var(--border);"></div>
                     </div>
                 </div>
                 <div id="rel-pane-historico" class="subtab-pane">
                     <div class="panel" id="panel-bloco-historico">
-                        <button type="button" class="btn btn-accent print-btn" onclick="imprimirHistoricoHospedesEmpresas()">Imprimir</button>
-                        <input type="text" id="rel-hist-busca" onkeyup="paginacaoEstado.historico=1; atualizarHistoricoHospedesEmpresas()">
-                        <select id="rel-hist-hospede-select" onchange="aoSelecionarHospedeHistorico()"></select>
-                        <select id="rel-hist-status" onchange="paginacaoEstado.historico=1; atualizarHistoricoHospedesEmpresas()"><option value="">Todos</option><option value="Finalizada">Finalizada</option><option value="Hospedado">Hospedado</option><option value="Confirmada">Confirmada</option></select>
-                        <button type="button" class="btn" onclick="limparFiltroHistorico()">Limpar</button>
-                        <div id="ficha-detalhada-hospede-historico" style="display:none;"></div>
-                        <div id="resumo-historico-hospedes"></div>
-                        <table><thead><tr><th>Nota</th><th>Hóspedes</th><th>Empresa</th><th>Quarto</th><th>Período</th><th>Veículo</th><th>Consumo</th><th>Status</th></tr></thead><tbody id="tabela-historico-hospedes-empresas"></tbody></table>
-                        <div id="paginacao-historico" class="pagination-bar"></div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px;">
+                            <input type="text" id="rel-hist-busca" placeholder="Nome, CPF, quarto ou nota..." onkeyup="atualizarHistoricoHospedesEmpresas()" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; width:260px;">
+                            <select id="rel-hist-status" onchange="atualizarHistoricoHospedesEmpresas()" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px;">
+                                <option value="">Todos os Status</option><option value="Finalizada">Finalizada</option><option value="Hospedado">Hospedado</option><option value="Confirmada">Confirmada</option>
+                            </select>
+                            <button type="button" class="btn btn-accent print-btn" onclick="document.body.className='print-historico'; window.print(); document.body.className='';">Imprimir</button>
+                        </div>
+                        <table><thead><tr><th>Nota</th><th>Hóspede</th><th>Empresa</th><th>Quarto</th><th>Período</th><th>Placa</th><th>Total</th><th>Status</th></tr></thead><tbody id="tabela-historico-hospedes-empresas"></tbody></table>
                     </div>
                 </div>
-            </div>
-
-            <div id="usuarios" class="tab-content">
-                <div class="panel-header"><h3>Gestão de Usuários</h3></div>
-                <div class="panel">
-                    <input type="hidden" id="usr-edit-id" value="">
-                    <div class="form-grid">
-                        <div class="form-group"><label>Nome *</label><input type="text" id="usr-nome"></div>
-                        <div class="form-group"><label>Login *</label><input type="text" id="usr-login"></div>
-                        <div class="form-group"><label>Senha *</label><input type="text" id="usr-senha"></div>
-                        <div class="form-group"><label>Perfil</label><select id="usr-perfil" onchange="alternarPermissoesFormUsuario()"><option value="Operador">Operador</option><option value="Master">Master</option></select></div>
-                        <div class="form-group"><label>Status</label><select id="usr-ativo"><option value="true">Ativo</option><option value="false">Inativo</option></select></div>
-                    </div>
-                    <div id="box-permissoes-usuario">
-                        <label><input type="checkbox" class="usr-perm-chk" value="dashboard" checked> Dashboard</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="quartos" checked> Quartos</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="empresas" checked> Empresas</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="hospedes" checked> Hóspedes</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="reservas" checked> Reservas</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="recepcao" checked> Recepção</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="dividas" checked> Dívidas</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="frigobar" checked> Frigobar</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="estacionamento" checked> Estacionamento</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="pessoas"> Pessoas</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="financeiro"> Financeiro</label>
-                        <label><input type="checkbox" class="usr-perm-chk" value="relatorios" checked> Relatórios</label>
-                    </div>
-                    <button type="button" class="btn btn-accent" onclick="salvarUsuarioSistema()">Salvar</button>
-                    <button type="button" id="btn-cancelar-edicao-usr" class="btn" style="display:none;" onclick="limparFormUsuario()">Cancelar</button>
-                </div>
-                <div class="panel"><table><thead><tr><th>Nome</th><th>Login</th><th>Senha</th><th>Perfil</th><th>Módulos</th><th>Status</th><th>Ações</th></tr></thead><tbody id="tabela-usuarios-sistema"></tbody></table></div>
             </div>
         </div>
     </main>
 
     <script>
-        // ============================================================
-        // SUPABASE REALTIME + BACKUP LOCAL / ARQUIVO VINCULADO
-        // ============================================================
         const SUPABASE_URL = "https://anainictwoqmoibvsfek.supabase.co";
         const SUPABASE_KEY = "sb_publishable_OuWHBwtzdlE4tfOB2OGqyw_gfvRHPz_";
         const SUPABASE_TABLE = "capri_hotel_state";
         const SUPABASE_ROW_ID = "principal";
-
-        let supabaseClient = null;
-        let supabaseChannel = null;
-        let ultimoUpdatedAtLocal = null;
-        let ultimaGravacaoMs = 0;
-        let syncPendenteTimer = null;
-        let syncInicialConcluido = false;
-
-        let idSeqCounter = 1;
-        function gerarIdUnico(offset = 0) {
-            idSeqCounter = (idSeqCounter + 1) % 1000;
-            return (Date.now() * 1000) + idSeqCounter + offset;
-        }
-
-        function atualizarBadgeSync(texto, corTexto = '#15803d', corFundo = '#e6f7ed', corBorda = '#bbf7d0', corPonto = '#16a34a') {
-            const badge = document.getElementById('sync-status-badge');
-            const dot = document.getElementById('sync-status-dot');
-            const txt = document.getElementById('sync-status-text');
-            if (!badge || !dot || !txt) return;
-            badge.style.color = corTexto;
-            badge.style.background = corFundo;
-            badge.style.borderColor = corBorda;
-            dot.style.background = corPonto;
-            txt.innerText = texto;
-        }
-
-        function inicializarClienteSupabase() {
-            if (!window.supabase || !window.supabase.createClient) {
-                atualizarBadgeSync('Offline (local)', '#b45309', '#fef5e0', '#fde68a', '#d97706');
-                return null;
-            }
-            if (!supabaseClient) {
-                try {
-                    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-                } catch (e) {
-                    atualizarBadgeSync('Erro conexão', '#b91c1c', '#fee8e8', '#fecaca', '#dc2626');
-                    return null;
-                }
-            }
-            return supabaseClient;
-        }
-
-        function aplicarPayloadRemoto(payload, updatedAt) {
-            if (!payload || typeof payload !== 'object') return;
-            if (!Array.isArray(payload.quartos) || !Array.isArray(payload.hospedes)) return;
-            payload.empresas = Array.isArray(payload.empresas) ? payload.empresas : [];
-            payload.adiantamentos_salarios = Array.isArray(payload.adiantamentos_salarios) ? payload.adiantamentos_salarios : [];
-            payload.reservas = Array.isArray(payload.reservas) ? payload.reservas : [];
-            payload.financeiro = Array.isArray(payload.financeiro) ? payload.financeiro : [];
-            payload.estacionamento = Array.isArray(payload.estacionamento) ? payload.estacionamento : [];
-            payload.frigobar_itens = Array.isArray(payload.frigobar_itens) ? payload.frigobar_itens : [];
-            payload.frigobar_vendas = Array.isArray(payload.frigobar_vendas) ? payload.frigobar_vendas : [];
-            garantirUsuarioMasterNoDB(payload);
-            ultimoUpdatedAtLocal = updatedAt || new Date().toISOString();
-            localStorage.setItem('capri_db_master', JSON.stringify(payload));
-            atualizarSistema();
-        }
-
-        async function enviarEstadoParaSupabase(db) {
-            const client = inicializarClienteSupabase();
-            if (!client) return;
-            const nowIso = new Date().toISOString();
-            ultimoUpdatedAtLocal = nowIso;
-            ultimaGravacaoMs = Date.now();
-            atualizarBadgeSync('Salvando...', '#1d4ed8', '#e6f0ff', '#bfdbfe', '#2563eb');
-            try {
-                const { error } = await client
-                    .from(SUPABASE_TABLE)
-                    .upsert({ id: SUPABASE_ROW_ID, payload: db, updated_at: nowIso }, { onConflict: 'id' });
-                if (error) {
-                    atualizarBadgeSync('Erro ao salvar', '#b91c1c', '#fee8e8', '#fecaca', '#dc2626');
-                    return;
-                }
-                const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                atualizarBadgeSync(`Online • ${hora}`, '#15803d', '#e6f7ed', '#bbf7d0', '#16a34a');
-            } catch (err) {
-                atualizarBadgeSync('Offline (cache)', '#b45309', '#fef5e0', '#fde68a', '#d97706');
-            }
-        }
-
-        function agendarEnvioSupabase(db) {
-            if (!syncInicialConcluido) return;
-            if (syncPendenteTimer) clearTimeout(syncPendenteTimer);
-            syncPendenteTimer = setTimeout(() => enviarEstadoParaSupabase(db), 250);
-        }
-
-        async function carregarEstadoInicialSupabase() {
-            const client = inicializarClienteSupabase();
-            if (!client) return;
-            atualizarBadgeSync('Sincronizando...', '#1d4ed8', '#e6f0ff', '#bfdbfe', '#2563eb');
-            try {
-                const { data, error } = await client
-                    .from(SUPABASE_TABLE)
-                    .select('payload, updated_at')
-                    .eq('id', SUPABASE_ROW_ID)
-                    .maybeSingle();
-                if (error) {
-                    atualizarBadgeSync('Erro leitura', '#b91c1c', '#fee8e8', '#fecaca', '#dc2626');
-                    syncInicialConcluido = true;
-                    return;
-                }
-                if (data && data.payload) {
-                    aplicarPayloadRemoto(data.payload, data.updated_at);
-                    const hora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
-                    atualizarBadgeSync(`Online • ${hora}`, '#15803d', '#e6f7ed', '#bbf7d0', '#16a34a');
-                } else {
-                    syncInicialConcluido = true;
-                    await enviarEstadoParaSupabase(getDB());
-                }
-            } catch (err) {
-                atualizarBadgeSync('Offline (cache)', '#b45309', '#fef5e0', '#fde68a', '#d97706');
-            } finally {
-                syncInicialConcluido = true;
-            }
-            iniciarRealtimeSupabase();
-        }
-
-        function iniciarRealtimeSupabase() {
-            const client = inicializarClienteSupabase();
-            if (!client || supabaseChannel) return;
-            try {
-                supabaseChannel = client
-                    .channel('capri-hotel-realtime')
-                    .on('postgres_changes', {
-                        event: '*',
-                        schema: 'public',
-                        table: SUPABASE_TABLE,
-                        filter: `id=eq.${SUPABASE_ROW_ID}`
-                    }, (event) => {
-                        const row = event.new;
-                        if (!row || !row.payload) return;
-                        if (row.updated_at && row.updated_at === ultimoUpdatedAtLocal) return;
-                        if (Date.now() - ultimaGravacaoMs < 800 && row.updated_at === ultimoUpdatedAtLocal) return;
-                        aplicarPayloadRemoto(row.payload, row.updated_at);
-                        mostrarToast('Dados atualizados por outro usuário em tempo real!');
-                    })
-                    .subscribe();
-            } catch (e) {}
-        }
-
         const SENHA_MESTRE = "capri2026";
-        const SENHA_ADMIN_ESTOQUE = "admin2026";
-        let estoqueAdminLiberado = false;
-        let usuarioLogadoAtual = null;
-        let paginacaoEstado = { hospedes: 1, financeiro: 1, historico: 1 };
-        const ITENS_POR_PAGINA = 15;
-        let alvoCadastroRapidoHosp = 'principal';
+        const NOME_ARQUIVO_BKP_UNICO = "capri_hotel_auto_bkp_unico.json";
 
-        const TODOS_MODULOS_SISTEMA = ['dashboard', 'quartos', 'empresas', 'hospedes', 'reservas', 'recepcao', 'dividas', 'frigobar', 'estacionamento', 'pessoas', 'financeiro', 'relatorios'];
-        const NOMES_MODULOS_SISTEMA = {
-            dashboard: 'Dashboard', quartos: 'Quartos', empresas: 'Empresas', hospedes: 'Hóspedes',
-            reservas: 'Reservas', recepcao: 'Recepção', dividas: 'Dívidas', frigobar: 'Frigobar',
-            estacionamento: 'Estacionamento', pessoas: 'Pessoas', financeiro: 'Financeiro', relatorios: 'Relatórios'
-        };
+        let supabaseClient = null, supabaseChannel = null, ultimoUpdatedAtLocal = null, ultimaGravacaoMs = 0, syncPendenteTimer = null, syncInicialConcluido = false;
+        let autoBackupFileHandle = null, autoBackupPermissaoPendente = false;
+        let usuarioLogadoAtual = null, idSeqCounter = 1;
+        let reservaIdCheckoutAtual = null, reservaIdParaBaixaAtual = null, saldoAtualAlvoBaixa = 0;
 
-        function escapeHtml(str) {
-            if (str === null || str === undefined) return '';
-            return String(str)
-                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-        }
-
-        function getDataLocalISO(dateObj = new Date()) {
-            return `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
-        }
-
-        function getHoraLocalHMS(dateObj = new Date()) {
-            return `${String(dateObj.getHours()).padStart(2, '0')}:${String(dateObj.getMinutes()).padStart(2, '0')}:${String(dateObj.getSeconds()).padStart(2, '0')}`;
-        }
-
-        function normalizarHoraHMS(horaStr) {
-            let h = (horaStr || '00:00:00').trim();
-            if (/^\d{2}:\d{2}$/.test(h)) h = `${h}:00`;
-            if (!/^\d{2}:\d{2}:\d{2}$/.test(h)) h = '00:00:00';
-            return h;
-        }
-
-        function normalizarDataHoraISO(dataStr, horaStr) {
-            return `${(dataStr || getDataLocalISO()).trim()}T${normalizarHoraHMS(horaStr)}`;
-        }
-
-        function parseDataHoraParaTimestamp(dataStr, horaStr, dataHoraStr) {
-            let raw = (dataHoraStr || '').trim();
-            let d = (dataStr || '').trim();
-            let h = (horaStr || '').trim();
-            if (raw.includes('T') || raw.includes(' ')) {
-                const sep = raw.includes('T') ? 'T' : ' ';
-                const parts = raw.split(sep);
-                d = parts[0] || d;
-                h = parts[1] || h;
-            }
+        function gerarIdUnico(offset = 0) { idSeqCounter = (idSeqCounter + 1) % 1000; return (Date.now() * 1000) + idSeqCounter + offset; }
+        function escapeHtml(s) { return s == null ? '' : String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+        function getDataLocalISO(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+        function getHoraLocalHMS(d = new Date()) { return `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}:${String(d.getSeconds()).padStart(2,'0')}`; }
+        function normalizarHoraHMS(h) { h = (h || '00:00:00').trim(); if (/^\d{2}:\d{2}$/.test(h)) h += ':00'; return /^\d{2}:\d{2}:\d{2}$/.test(h) ? h : '00:00:00'; }
+        function normalizarDataHoraISO(d, h) { return `${(d || getDataLocalISO()).trim()}T${normalizarHoraHMS(h)}`; }
+        function formatarDataBR(iso) { if (!iso) return '-'; const p = String(iso).split('-'); return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso; }
+        function calcularDiariasExatas(e, s) { if (!e || !s) return 1; const d = Math.round((new Date(`${s}T12:00:00`) - new Date(`${e}T12:00:00`)) / 86400000); return d > 0 ? d : 1; }
+        function parseDataHoraParaTimestamp(d, h, dh) {
+            let raw = (dh || '').trim();
+            if (raw.includes('T') || raw.includes(' ')) { const p = raw.split(raw.includes('T') ? 'T' : ' '); d = p[0] || d; h = p[1] || h; }
             if (!d) return null;
             const dt = new Date(`${d}T${normalizarHoraHMS(h)}`);
             return isNaN(dt.getTime()) ? null : dt.getTime();
         }
-
-        function parseInputDatetimeLocalParaTimestamp(val, isFim = false) {
-            if (!val) return null;
-            let s = String(val).trim().replace(' ', 'T');
+        function parseInputDatetimeLocalParaTimestamp(v, isFim = false) {
+            if (!v) return null;
+            let s = String(v).trim().replace(' ', 'T');
             if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) s += isFim ? ':59' : ':00';
             const dt = new Date(s);
             return isNaN(dt.getTime()) ? null : dt.getTime();
         }
-
-        function formatarDataBR(dataIso) {
-            if (!dataIso) return '-';
-            const p = String(dataIso).split('-');
-            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dataIso;
+        function mostrarToast(msg, tipo = 'success') {
+            const c = document.getElementById('toast-container');
+            const t = document.createElement('div');
+            t.className = `toast ${tipo}`;
+            t.innerHTML = `<i class="fa-solid ${tipo==='success'?'fa-circle-check':'fa-circle-exclamation'}"></i> <span>${escapeHtml(msg)}</span>`;
+            c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3000);
         }
-
-        function mostrarToast(mensagem, tipo = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${tipo}`;
-            const icone = tipo === 'success' ? '<i class="fa-solid fa-circle-check" style="color:var(--success)"></i>' : '<i class="fa-solid fa-circle-exclamation" style="color:var(--danger)"></i>';
-            toast.innerHTML = `${icone} <span>${escapeHtml(mensagem)}</span>`;
-            container.appendChild(toast);
-            setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = '0.3s'; setTimeout(() => toast.remove(), 300); }, 3000);
-        }
-
-        function calcularDiariasExatas(dataEntrada, dataSaida) {
-            if (!dataEntrada || !dataSaida) return 1;
-            const diffDays = Math.round((new Date(`${dataSaida}T12:00:00`) - new Date(`${dataEntrada}T12:00:00`)) / 86400000);
-            return diffDays > 0 ? diffDays : 1;
-        }
-
-        function ehUsuarioMaster() {
-            return !!(usuarioLogadoAtual && usuarioLogadoAtual.perfil === 'Master');
-        }
-
-        function exigirMasterParaDeletar(acao = 'excluir este registro') {
-            if (!ehUsuarioMaster()) {
-                mostrarToast(`Acesso negado: apenas o usuário Master pode ${acao}.`, 'error');
-                return false;
-            }
-            return true;
-        }
-
+        function ehUsuarioMaster() { return !!(usuarioLogadoAtual && usuarioLogadoAtual.perfil === 'Master'); }
+        function exigirMasterParaDeletar(acao = 'excluir') { if (!ehUsuarioMaster()) { mostrarToast(`Apenas Master pode ${acao}.`, 'error'); return false; } return true; }
         function garantirUsuarioMasterNoDB(db) {
             if (!Array.isArray(db.usuarios)) db.usuarios = [];
             if (!db.usuarios.some(u => u.perfil === 'Master')) {
-                db.usuarios.unshift({
-                    id: 1, nome: 'Administrador Master', login: 'admin', senha: SENHA_MESTRE,
-                    perfil: 'Master', ativo: true, permissoes: [...TODOS_MODULOS_SISTEMA]
-                });
+                db.usuarios.unshift({ id: 1, nome: 'Administrador Master', login: 'admin', senha: SENHA_MESTRE, perfil: 'Master', ativo: true, permissoes: ['dashboard','recepcao','dividas','financeiro','relatorios'] });
             }
             return db;
         }
-
         function getDB() {
-            const activeKey = 'capri_db_master';
-            let data = localStorage.getItem(activeKey);
-            if (!data) {
-                const initial = {
-                    quartos: [
-                        { id: 1, numero: '101', categoria: 'Standard Casal', capacidade: 2, tarifa: 220.0, status: 'Disponível', limpeza: 'Limpo' },
-                        { id: 2, numero: '102', categoria: 'Luxo Master', capacidade: 3, tarifa: 380.0, status: 'Disponível', limpeza: 'Limpo' },
-                        { id: 3, numero: '201', categoria: 'Suíte Executiva', capacidade: 2, tarifa: 550.0, status: 'Disponível', limpeza: 'Limpo' }
-                    ],
-                    hospedes: [], empresas: [], adiantamentos_salarios: [], reservas: [], financeiro: [], estacionamento: [],
-                    frigobar_itens: [
-                        { id: 1, nome: 'Água Mineral', custo: 1.50, valor: 5.00, estoque: 20 },
-                        { id: 2, nome: 'Refrigerante Lata', custo: 3.00, valor: 7.00, estoque: 20 },
-                        { id: 3, nome: 'Cerveja Long Neck', custo: 5.50, valor: 12.00, estoque: 20 }
-                    ],
-                    frigobar_vendas: [], usuarios: []
-                };
-                garantirUsuarioMasterNoDB(initial);
-                localStorage.setItem(activeKey, JSON.stringify(initial));
-                return initial;
+            const raw = localStorage.getItem('capri_db_master');
+            if (!raw) {
+                const init = { quartos: [], hospedes: [], empresas: [], reservas: [], financeiro: [], estacionamento: [], frigobar_itens: [], frigobar_vendas: [], adiantamentos_salarios: [], usuarios: [] };
+                garantirUsuarioMasterNoDB(init);
+                localStorage.setItem('capri_db_master', JSON.stringify(init));
+                return init;
             }
-            const db = JSON.parse(data);
-            db.empresas = Array.isArray(db.empresas) ? db.empresas : [];
-            db.adiantamentos_salarios = Array.isArray(db.adiantamentos_salarios) ? db.adiantamentos_salarios : [];
-            db.estacionamento = Array.isArray(db.estacionamento) ? db.estacionamento : [];
-            db.frigobar_itens = Array.isArray(db.frigobar_itens) ? db.frigobar_itens : [];
-            db.frigobar_vendas = Array.isArray(db.frigobar_vendas) ? db.frigobar_vendas : [];
-            db.reservas = Array.isArray(db.reservas) ? db.reservas : [];
-            db.financeiro = Array.isArray(db.financeiro) ? db.financeiro : [];
-            garantirUsuarioMasterNoDB(db);
-            return db;
+            const db = JSON.parse(raw);
+            ['quartos','hospedes','empresas','reservas','financeiro','estacionamento','frigobar_itens','frigobar_vendas','adiantamentos_salarios'].forEach(k => { if (!Array.isArray(db[k])) db[k] = []; });
+            return garantirUsuarioMasterNoDB(db);
         }
-
-        // ============================================================
-        // BACKUP AUTOMÁTICO LOCAL (IDB + OPFS + ARQUIVO VINCULADO)
-        // ============================================================
-        let autoBackupFileHandle = null;
-        let autoBackupPermissaoPendente = false;
-        const NOME_ARQUIVO_BKP_UNICO = 'capri_hotel_auto_bkp_unico.json';
-
+        function atualizarBadgeSync(txt, cor='#15803d', bg='#e6f7ed', bd='#bbf7d0', pt='#16a34a') {
+            const b = document.getElementById('sync-status-badge'), d = document.getElementById('sync-status-dot'), t = document.getElementById('sync-status-text');
+            if (!b || !d || !t) return;
+            b.style.color = cor; b.style.background = bg; b.style.borderColor = bd; d.style.background = pt; t.innerText = txt;
+        }
+        function inicializarClienteSupabase() {
+            if (!window.supabase?.createClient) { atualizarBadgeSync('Offline (local)', '#b45309', '#fef5e0', '#fde68a', '#d97706'); return null; }
+            if (!supabaseClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+            return supabaseClient;
+        }
+        async function enviarEstadoParaSupabase(db) {
+            const client = inicializarClienteSupabase(); if (!client) return;
+            const nowIso = new Date().toISOString(); ultimoUpdatedAtLocal = nowIso; ultimaGravacaoMs = Date.now();
+            atualizarBadgeSync('Salvando...', '#1d4ed8', '#e6f0ff', '#bfdbfe', '#2563eb');
+            try {
+                const { error } = await client.from(SUPABASE_TABLE).upsert({ id: SUPABASE_ROW_ID, payload: db, updated_at: nowIso }, { onConflict: 'id' });
+                if (error) { atualizarBadgeSync('Erro ao salvar', '#b91c1c', '#fee8e8', '#fecaca', '#dc2626'); return; }
+                atualizarBadgeSync(`Online • ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`);
+            } catch (e) { atualizarBadgeSync('Offline (cache)', '#b45309', '#fef5e0', '#fde68a', '#d97706'); }
+        }
+        function agendarEnvioSupabase(db) { if (!syncInicialConcluido) return; clearTimeout(syncPendenteTimer); syncPendenteTimer = setTimeout(() => enviarEstadoParaSupabase(db), 250); }
+        async function carregarEstadoInicialSupabase() {
+            const client = inicializarClienteSupabase(); if (!client) return;
+            try {
+                const { data } = await client.from(SUPABASE_TABLE).select('payload, updated_at').eq('id', SUPABASE_ROW_ID).maybeSingle();
+                if (data?.payload) {
+                    ultimoUpdatedAtLocal = data.updated_at || new Date().toISOString();
+                    localStorage.setItem('capri_db_master', JSON.stringify(garantirUsuarioMasterNoDB(data.payload)));
+                    atualizarSistema();
+                    atualizarBadgeSync(`Online • ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}`);
+                } else { syncInicialConcluido = true; await enviarEstadoParaSupabase(getDB()); }
+            } catch (e) { atualizarBadgeSync('Offline (cache)', '#b45309', '#fef5e0', '#fde68a', '#d97706'); }
+            finally { syncInicialConcluido = true; }
+            if (client && !supabaseChannel) {
+                supabaseChannel = client.channel('capri-hotel-realtime').on('postgres_changes', { event: '*', schema: 'public', table: SUPABASE_TABLE, filter: `id=eq.${SUPABASE_ROW_ID}` }, (ev) => {
+                    const row = ev.new; if (!row?.payload || row.updated_at === ultimoUpdatedAtLocal) return;
+                    ultimoUpdatedAtLocal = row.updated_at;
+                    localStorage.setItem('capri_db_master', JSON.stringify(garantirUsuarioMasterNoDB(row.payload)));
+                    atualizarSistema();
+                }).subscribe();
+            }
+        }
         function abrirDBHandlesBkp() {
-            return new Promise((resolve) => {
-                if (!window.indexedDB) { resolve(null); return; }
+            return new Promise((res) => {
+                if (!window.indexedDB) return res(null);
                 const req = indexedDB.open('capri_bkp_handles_db', 2);
-                req.onupgradeneeded = () => {
-                    if (!req.result.objectStoreNames.contains('handles')) req.result.createObjectStore('handles');
-                    if (!req.result.objectStoreNames.contains('snapshots')) req.result.createObjectStore('snapshots');
-                };
-                req.onsuccess = () => resolve(req.result);
-                req.onerror = () => resolve(null);
+                req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains('handles')) req.result.createObjectStore('handles'); if (!req.result.objectStoreNames.contains('snapshots')) req.result.createObjectStore('snapshots'); };
+                req.onsuccess = () => res(req.result); req.onerror = () => res(null);
             });
         }
-
-        async function salvarSnapshotBkpNoIndexedDB(dbContent) {
+        async function fazerBackupAutomatico(db) {
+            const content = JSON.stringify(db);
+            localStorage.setItem('capri_auto_bkp_unico_snapshot', content);
+            try { const idb = await abrirDBHandlesBkp(); if (idb) idb.transaction('snapshots','readwrite').objectStore('snapshots').put({ atualizadoEm: new Date().toISOString(), content }, NOME_ARQUIVO_BKP_UNICO); } catch (e) {}
+            try { if (navigator.storage?.getDirectory) { const root = await navigator.storage.getDirectory(); const fh = await root.getFileHandle(NOME_ARQUIVO_BKP_UNICO, { create: true }); const w = await fh.createWritable(); await w.write(content); await w.close(); } } catch (e) {}
+            let gravou = false;
             try {
-                const idb = await abrirDBHandlesBkp();
-                if (!idb) return;
-                const tx = idb.transaction('snapshots', 'readwrite');
-                tx.objectStore('snapshots').put({ atualizadoEm: new Date().toISOString(), content: dbContent }, NOME_ARQUIVO_BKP_UNICO);
-            } catch (e) {}
-        }
-
-        async function salvarNoOPFSAutomatico(dbContent) {
-            try {
-                if (!navigator.storage || !navigator.storage.getDirectory) return false;
-                const root = await navigator.storage.getDirectory();
-                const fileHandle = await root.getFileHandle(NOME_ARQUIVO_BKP_UNICO, { create: true });
-                const writable = await fileHandle.createWritable();
-                await writable.write(dbContent);
-                await writable.close();
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function atualizarIndicadorAutoBackup(texto, cor = '#86efac') {
-            const el = document.getElementById('status-auto-bkp-dia');
-            if (el) { el.innerText = texto; el.style.color = cor; }
-        }
-
-        async function salvarHandleArquivoUnicoIDB(handle) {
-            try {
-                const idb = await abrirDBHandlesBkp();
-                if (!idb) return;
-                const tx = idb.transaction('handles', 'readwrite');
-                tx.objectStore('handles').put(handle, 'arquivo_unico_bkp');
-            } catch (e) {}
-        }
-
-        async function lerHandleArquivoUnicoIDB() {
-            try {
-                const idb = await abrirDBHandlesBkp();
-                if (!idb) return null;
-                return await new Promise((resolve) => {
-                    const tx = idb.transaction('handles', 'readonly');
-                    const req = tx.objectStore('handles').get('arquivo_unico_bkp');
-                    req.onsuccess = () => resolve(req.result || null);
-                    req.onerror = () => resolve(null);
-                });
-            } catch (e) { return null; }
-        }
-
-        async function gravarNoArquivoUnicoVinculado(dbContent, pedirPermissaoSeNecessario = false) {
-            try {
-                if (!autoBackupFileHandle) autoBackupFileHandle = await lerHandleArquivoUnicoIDB();
-                if (!autoBackupFileHandle) return false;
-
-                if (autoBackupFileHandle.queryPermission) {
-                    let perm = await autoBackupFileHandle.queryPermission({ mode: 'readwrite' });
-                    if (perm !== 'granted' && pedirPermissaoSeNecessario && autoBackupFileHandle.requestPermission) {
-                        perm = await autoBackupFileHandle.requestPermission({ mode: 'readwrite' });
-                    }
-                    if (perm !== 'granted') {
-                        autoBackupPermissaoPendente = true;
-                        return false;
-                    }
+                if (autoBackupFileHandle) {
+                    if (autoBackupFileHandle.queryPermission) { const p = await autoBackupFileHandle.queryPermission({ mode: 'readwrite' }); if (p !== 'granted') { autoBackupPermissaoPendente = true; } else { autoBackupPermissaoPendente = false; const w = await autoBackupFileHandle.createWritable(); await w.write(content); await w.close(); gravou = true; } }
                 }
-                autoBackupPermissaoPendente = false;
-                const writable = await autoBackupFileHandle.createWritable();
-                await writable.write(dbContent);
-                await writable.close();
-                return true;
-            } catch (e) {
-                return false;
-            }
+            } catch (e) {}
+            const el = document.getElementById('status-auto-bkp-dia');
+            if (el) { const h = new Date().toLocaleTimeString('pt-BR'); el.innerText = gravou ? `BKP Arquivo • ${h}` : (autoBackupPermissaoPendente ? `IDB/OPFS OK • Reative arquivo` : `IDB/OPFS + Nuvem • ${h}`); el.style.color = gravou ? '#86efac' : '#fde047'; }
         }
-
         async function vincularArquivoUnicoBackup() {
-            if (!exigirMasterParaDeletar('vincular arquivo de backup')) return;
+            if (!exigirMasterParaDeletar('vincular backup')) return;
             try {
-                if (autoBackupFileHandle && autoBackupPermissaoPendente) {
-                    const ok = await gravarNoArquivoUnicoVinculado(JSON.stringify(getDB()), true);
-                    if (ok) {
-                        mostrarToast(`Permissão reativada para "${autoBackupFileHandle.name}"!`);
-                        return;
-                    }
+                if (autoBackupFileHandle && autoBackupPermissaoPendente && autoBackupFileHandle.requestPermission) {
+                    const p = await autoBackupFileHandle.requestPermission({ mode: 'readwrite' });
+                    if (p === 'granted') { autoBackupPermissaoPendente = false; await fazerBackupAutomatico(getDB()); mostrarToast('Backup reativado!'); return; }
                 }
                 if (window.showSaveFilePicker) {
-                    const handle = await window.showSaveFilePicker({
-                        suggestedName: NOME_ARQUIVO_BKP_UNICO,
-                        types: [{ description: 'Arquivo Único de Backup Capri Hotel (JSON)', accept: { 'application/json': ['.json'] } }]
-                    });
-                    autoBackupFileHandle = handle;
-                    await salvarHandleArquivoUnicoIDB(handle);
-                    const dbContent = JSON.stringify(getDB());
-                    await gravarNoArquivoUnicoVinculado(dbContent, true);
-                    const horaAgora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                    atualizarIndicadorAutoBackup(`BKP Único (${handle.name}) • ${horaAgora}`, '#86efac');
-                    mostrarToast(`Arquivo "${handle.name}" vinculado para gravação automática!`);
-                    return;
-                }
-                mostrarToast('Este navegador não suporta gravação direta em pasta local. O BKP local (IDB/OPFS) e nuvem continuam ativos.', 'error');
-            } catch (err) {
-                if (err && err.name !== 'AbortError') mostrarToast('Não foi possível vincular o arquivo de backup.', 'error');
-            }
-        }
-
-        async function inicializarAutoBackupHandle() {
-            autoBackupFileHandle = await lerHandleArquivoUnicoIDB();
-            if (autoBackupFileHandle) {
-                let permOk = true;
-                if (autoBackupFileHandle.queryPermission) {
-                    const perm = await autoBackupFileHandle.queryPermission({ mode: 'readwrite' });
-                    permOk = (perm === 'granted');
-                }
-                autoBackupPermissaoPendente = !permOk;
-                atualizarIndicadorAutoBackup(
-                    permOk ? `BKP Único: ${autoBackupFileHandle.name} (Ativo)` : `Clique p/ reativar BKP (${autoBackupFileHandle.name})`,
-                    permOk ? '#86efac' : '#fde047'
-                );
-            } else {
-                atualizarIndicadorAutoBackup('BKP Local (IDB/OPFS) + Nuvem Ativo', '#86efac');
-            }
-        }
-
-        async function fazerBackupAutomatico(db) {
-            try {
-                const dbContent = JSON.stringify(db);
-                localStorage.setItem('capri_auto_bkp_unico_snapshot', dbContent);
-                await salvarSnapshotBkpNoIndexedDB(dbContent);
-                await salvarNoOPFSAutomatico(dbContent);
-
-                const gravouArquivo = await gravarNoArquivoUnicoVinculado(dbContent, false);
-                const horaAgora = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-                if (gravouArquivo && autoBackupFileHandle) {
-                    atualizarIndicadorAutoBackup(`BKP Arquivo (${autoBackupFileHandle.name}) • ${horaAgora}`, '#86efac');
-                } else if (autoBackupFileHandle && autoBackupPermissaoPendente) {
-                    atualizarIndicadorAutoBackup(`IDB/OPFS OK • Reative arquivo (${horaAgora})`, '#fde047');
-                } else {
-                    atualizarIndicadorAutoBackup(`IDB/OPFS + Nuvem • ${horaAgora}`, '#86efac');
+                    autoBackupFileHandle = await window.showSaveFilePicker({ suggestedName: NOME_ARQUIVO_BKP_UNICO, types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }] });
+                    const idb = await abrirDBHandlesBkp(); if (idb) idb.transaction('handles','readwrite').objectStore('handles').put(autoBackupFileHandle, 'arquivo_unico_bkp');
+                    await fazerBackupAutomatico(getDB());
+                    mostrarToast('Arquivo de backup vinculado!');
                 }
             } catch (e) {}
         }
-
-        function saveDB(db) {
-            localStorage.setItem('capri_db_master', JSON.stringify(db));
-            agendarEnvioSupabase(db);
-            fazerBackupAutomatico(db);
-            atualizarSistema();
+        function saveDB(db) { localStorage.setItem('capri_db_master', JSON.stringify(db)); agendarEnvioSupabase(db); fazerBackupAutomatico(db); atualizarSistema(); }
+        function exportarBackup() {
+            const blob = new Blob([localStorage.getItem('capri_db_master') || '{}'], { type: 'application/json' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = `capri_hotel_backup_${getDataLocalISO()}.json`; a.click(); URL.revokeObjectURL(url);
         }
-
-        async function exportarBackup() {
-            const dbContent = localStorage.getItem('capri_db_master');
-            const fileName = `capri_hotel_backup_${getDataLocalISO()}.json`;
-            if (window.showSaveFilePicker) {
-                try {
-                    const handle = await window.showSaveFilePicker({
-                        suggestedName: fileName,
-                        types: [{ description: 'Arquivo JSON de Backup', accept: { 'application/json': ['.json'] } }]
-                    });
-                    const writable = await handle.createWritable();
-                    await writable.write(dbContent);
-                    await writable.close();
-                    mostrarToast('Backup salvo com sucesso!');
-                    return;
-                } catch (err) {
-                    if (err.name === 'AbortError') return;
-                }
-            }
-            const blob = new Blob([dbContent], { type: 'application/json;charset=utf-8' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url; a.download = fileName;
-            document.body.appendChild(a); a.click(); a.remove();
-            URL.revokeObjectURL(url);
-            mostrarToast('Backup exportado!');
-        }
-
-        function abrirSeletorRestaurarBackup() {
-            if (!exigirMasterParaDeletar('restaurar backup')) return;
-            document.getElementById('import-file')?.click();
-        }
-
-        function importarBackup(event) {
-            if (!exigirMasterParaDeletar('restaurar backup')) { event.target.value = ''; return; }
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const imported = JSON.parse((e.target.result || '').replace(/^\uFEFF/, '').trim());
-                    if (imported && Array.isArray(imported.quartos) && Array.isArray(imported.hospedes)) {
-                        garantirUsuarioMasterNoDB(imported);
-                        saveDB(imported);
-                        mostrarToast('Backup restaurado com sucesso!');
-                    } else {
-                        mostrarToast('Arquivo de backup inválido.', 'error');
-                    }
-                } catch (err) {
-                    mostrarToast('Erro ao ler backup.', 'error');
-                } finally {
-                    event.target.value = '';
-                }
-            };
-            reader.readAsText(file, 'UTF-8');
-        }
-
-        // ============================================================
-        // CHECK-OUT COM DATA E HORA RETROATIVAS / EDITÁVEIS
-        // ============================================================
-        let reservaIdCheckoutAtual = null;
-
-        function fazerCheckout(reservaId) {
-            const db = getDB();
-            const res = (db.reservas || []).find(r => String(r.id) === String(reservaId));
-            if (!res) { mostrarToast('Estadia não encontrada.', 'error'); return; }
-            const q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id));
-            const h = (db.hospedes || []).find(item => String(item.id) === String(res.hospede_id)) || { nome: 'Hóspede' };
-            const hojeStr = getDataLocalISO();
-            const resumo = calcularResumoContaReserva(res, q, db, hojeStr);
-
-            reservaIdCheckoutAtual = reservaId;
-            document.getElementById('modal-checkout-info').innerHTML = `
-                <b>Quarto ${escapeHtml(q ? q.numero : '?')}</b> — <b>${escapeHtml(h.nome)}</b><br>
-                <b>Check-in:</b> ${formatarDataBR(res.entrada)} &nbsp;|&nbsp; <b>Saída Prevista:</b> ${formatarDataBR(res.saida)}
-            `;
-            document.getElementById('modal-checkout-data').value = hojeStr;
-            document.getElementById('modal-checkout-hora').value = getHoraLocalHMS();
-
-            const alerta = document.getElementById('modal-checkout-divida-alerta');
-            if (resumo.dividaTotal > 0) {
-                alerta.style.display = 'block';
-                alerta.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Atenção: há saldo devedor de <b>R$ ${resumo.dividaTotal.toFixed(2)}</b>. Ao confirmar, a dívida ficará registrada em Gestão de Dívidas (Pós-Check-out).`;
-            } else {
-                alerta.style.display = 'none';
-                alerta.innerHTML = '';
-            }
-            document.getElementById('modal-checkout-data-hora').style.display = 'flex';
-        }
-
-        function fecharModalCheckout() {
-            document.getElementById('modal-checkout-data-hora').style.display = 'none';
-            reservaIdCheckoutAtual = null;
-        }
-
-        function confirmarCheckoutComDataHora() {
-            if (!reservaIdCheckoutAtual) return;
-            const dataCheckout = (document.getElementById('modal-checkout-data')?.value || getDataLocalISO()).trim();
-            const horaCheckout = normalizarHoraHMS(document.getElementById('modal-checkout-hora')?.value || getHoraLocalHMS());
-
-            const db = getDB();
-            const res = (db.reservas || []).find(r => String(r.id) === String(reservaIdCheckoutAtual));
-            if (!res) return;
-            const q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id));
-
-            if (dataCheckout < res.entrada) {
-                mostrarToast('A data do check-out não pode ser anterior ao check-in.', 'error');
-                return;
-            }
-
-            const resumo = calcularResumoContaReserva(res, q, db, dataCheckout);
-            res.status = 'Finalizada';
-            res.dataCheckoutReal = dataCheckout;
-            res.horaCheckoutReal = horaCheckout;
-            res.dataHoraCheckoutReal = normalizarDataHoraISO(dataCheckout, horaCheckout);
-            res.dividaPendente = resumo.dividaTotal > 0;
-
-            if (Array.isArray(res.trechosQuarto) && res.trechosQuarto.length > 0) {
-                res.trechosQuarto[res.trechosQuarto.length - 1].saida = dataCheckout;
-            }
-            if (Array.isArray(res.acompanhantes)) {
-                res.acompanhantes.forEach(ac => { if (!ac.checkoutFeito) ac.checkoutFeito = true; });
-            }
-            if (q) {
-                q.status = 'Disponível';
-                q.limpeza = 'Sujo';
-                q.manutencaoMotivo = '';
-            }
-
-            saveDB(db);
-            fecharModalCheckout();
-            mostrarToast(`Check-out registrado em ${formatarDataBR(dataCheckout)} às ${horaCheckout}!`);
-        }
-
-        // ============================================================
-        // DASHBOARD DO DIA (RECEITAS, DESPESAS E SALDO DO DIA)
-        // ============================================================
-        function atualizarDashboardAcionavel(db, hojeStr) {
-            const lancHoje = (db.financeiro || []).filter(f => f.data === hojeStr);
-            const recDia = lancHoje.filter(f => f.tipo === 'Receita').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0);
-            const despDia = lancHoje.filter(f => f.tipo === 'Despesa').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0);
-            const saldoDia = recDia - despDia;
-
-            document.getElementById('lbl-fat-dia').innerText = `R$ ${recDia.toFixed(2)}`;
-            document.getElementById('lbl-desp-dia').innerText = `R$ ${despDia.toFixed(2)}`;
-            const elSaldo = document.getElementById('lbl-saldo-dia');
-            if (elSaldo) {
-                elSaldo.innerText = `R$ ${saldoDia.toFixed(2)}`;
-                elSaldo.style.color = saldoDia >= 0 ? 'var(--primary)' : 'var(--danger)';
-            }
-            const elFinDia = document.getElementById('lbl-fin-fat-dia');
-            if (elFinDia) elFinDia.innerText = `R$ ${recDia.toFixed(2)}`;
-
-            const elDataRef = document.getElementById('dash-data-ref');
-            if (elDataRef) elDataRef.innerText = `Referência: ${formatarDataBR(hojeStr)} • ${lancHoje.length} lançamento(s)`;
-
-            const divMov = document.getElementById('dash-movimentos-dia');
-            if (divMov) {
-                if (lancHoje.length === 0) {
-                    divMov.innerHTML = `<p style="color:var(--text-light); font-size:13px;">Nenhuma receita ou despesa lançada em ${formatarDataBR(hojeStr)}.</p>`;
-                } else {
-                    const ordenados = lancHoje.slice().sort((a, b) => (parseDataHoraParaTimestamp(b.data, b.horaPagamento, b.dataHora) || 0) - (parseDataHoraParaTimestamp(a.data, a.horaPagamento, a.dataHora) || 0));
-                    divMov.innerHTML = `<table><thead><tr><th>Hora</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th></tr></thead><tbody>` +
-                        ordenados.map(f => {
-                            const hora = (f.horaPagamento || '').slice(0, 5) || '--:--';
-                            const isRec = f.tipo === 'Receita';
-                            return `<tr><td>${escapeHtml(hora)}</td><td>${escapeHtml(f.descricao || '-')}</td><td><span class="badge ${isRec ? 'badge-success' : 'badge-danger'}">${escapeHtml(f.tipo)}</span></td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="font-weight:700; color:${isRec ? 'var(--success)' : 'var(--danger)'};">${isRec ? '+' : '-'} R$ ${(parseFloat(f.valor) || 0).toFixed(2)}</td></tr>`;
-                        }).join('') + `</tbody></table>`;
-                }
-            }
-
-            const chegadasHoje = (db.reservas || []).filter(r => r.status === 'Confirmada' && r.entrada === hojeStr);
-            const saidasHoje = (db.reservas || []).filter(r => r.status === 'Hospedado' && r.saida === hojeStr);
-            document.getElementById('dash-badge-checkins').innerText = chegadasHoje.length;
-            document.getElementById('dash-badge-checkouts').innerText = saidasHoje.length;
-
-            document.getElementById('dash-lista-checkins').innerHTML = chegadasHoje.length === 0
-                ? `<p style="color:var(--text-light);">Nenhuma chegada prevista para hoje.</p>`
-                : chegadasHoje.map(r => {
-                    const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
-                    const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' };
-                    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);"><span><b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}</span><button type="button" class="btn btn-success btn-sm" onclick="fazerCheckin(${r.id})">Check-in</button></div>`;
-                }).join('');
-
-            document.getElementById('dash-lista-checkouts').innerHTML = saidasHoje.length === 0
-                ? `<p style="color:var(--text-light);">Nenhum check-out previsto para hoje.</p>`
-                : saidasHoje.map(r => {
-                    const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
-                    const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' };
-                    return `<div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid var(--border);"><span><b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}</span><button type="button" class="btn btn-danger btn-sm" onclick="fazerCheckout(${r.id})">Check-out</button></div>`;
-                }).join('');
-        }
-
-        // ============================================================
-        // CÁLCULOS, AUTH, NAVEGAÇÃO E CRUD (INTEGRADOS)
-        // ============================================================
-        function calcularResumoContaReserva(res, q, db, hojeStr) {
-            const dataLimite = (res.status === 'Finalizada' && res.dataCheckoutReal) ? res.dataCheckoutReal : hojeStr;
-            if (!Array.isArray(res.diariasExcluidas)) res.diariasExcluidas = [];
-            const tarifaPrincipal = q ? (parseFloat(q.tarifa) || 0) : 0;
-            let diasPassados = calcularDiariasExatas(res.entrada, dataLimite);
-            let acumDiariasPrincipal = 0;
-            const trechosDetalhados = [];
-
-            if (res.trechosQuarto && res.trechosQuarto.length > 0) {
-                res.trechosQuarto.forEach((tr, idxTr) => {
-                    const fimTr = (idxTr === res.trechosQuarto.length - 1) ? dataLimite : tr.saida;
-                    const diasTr = calcularDiariasExatas(tr.entrada, fimTr);
-                    const tarifaTr = parseFloat(tr.tarifa) || 0;
-                    const excl = (res.diariasExcluidas || []).filter(ex => ex.tipo === 'principal' && String(ex.quartoNumero) === String(tr.quartoNumero) && ex.data >= tr.entrada && ex.data < fimTr);
-                    const diasEf = Math.max(0, diasTr - excl.length);
-                    acumDiariasPrincipal += diasEf * tarifaTr;
-                    trechosDetalhados.push({ quartoNumero: tr.quartoNumero, entrada: tr.entrada, saida: fimTr, dias: diasTr, diasEfetivos: diasEf, tarifa: tarifaTr, subtotal: diasEf * tarifaTr });
-                });
-                diasPassados = trechosDetalhados.reduce((s, t) => s + t.dias, 0);
-            } else {
-                const qNum = q ? q.numero : '?';
-                const excl = (res.diariasExcluidas || []).filter(ex => ex.tipo === 'principal' && String(ex.quartoNumero) === String(qNum) && ex.data >= res.entrada && ex.data < dataLimite);
-                const diasEf = Math.max(0, diasPassados - excl.length);
-                acumDiariasPrincipal = diasEf * tarifaPrincipal;
-                trechosDetalhados.push({ quartoNumero: qNum, entrada: res.entrada, saida: dataLimite, dias: diasPassados, diasEfetivos: diasEf, tarifa: tarifaPrincipal, subtotal: acumDiariasPrincipal });
-            }
-
-            const historico = res.historicoAbatimentos || [];
-            const abatPrincipal = historico.filter(ab => ab.alvoTipo === 'principal').reduce((s, ab) => s + (parseFloat(ab.valor) || 0), 0);
-            const abatGerais = historico.filter(ab => !ab.alvoTipo || ab.alvoTipo === 'quarto').reduce((s, ab) => s + (parseFloat(ab.valor) || 0), 0);
-            const consumoFrigobar = (db.frigobar_vendas || []).filter(v => (v.hospede_id == res.hospede_id || (q && v.quartoNum == q.numero)) && v.pagamento === 'Conta do Quarto').reduce((s, v) => s + (parseFloat(v.total) || 0), 0);
-
-            const entradaPrincipal = parseFloat(res.valorEntrada) || 0;
-            const saldoPrincipal = Math.max(0, (acumDiariasPrincipal + consumoFrigobar) - (entradaPrincipal + abatPrincipal));
-
-            let acumDiariasAcomp = 0, entradasAcomp = 0, abatAcompTotal = 0;
-            const detalhesAcomp = (res.acompanhantes || []).map((ac, idxAc) => {
-                const diariaAc = parseFloat(ac.diaria) || 0;
-                const dataFimAc = ac.checkoutFeito ? (ac.saida || dataLimite) : dataLimite;
-                const entradaAc = ac.entrada || res.entrada;
-                const diasAc = calcularDiariasExatas(entradaAc, dataFimAc);
-                const exclAc = (res.diariasExcluidas || []).filter(ex => ex.tipo === 'acomp' && (ex.alvoIndex === idxAc || (ac.nome && ex.alvoNome === ac.nome)) && ex.data >= entradaAc && ex.data < dataFimAc);
-                const diasEfAc = Math.max(0, diasAc - exclAc.length);
-                const totalAc = diariaAc > 0 ? diasEfAc * diariaAc : (parseFloat(ac.valor) || 0);
-                const entAc = parseFloat(ac.valorEntrada) || 0;
-                const abatAc = historico.filter(ab => ab.alvoTipo === 'acomp' && (ab.alvoIndex === idxAc || (ac.hospede_id && ab.alvoHospedeId == ac.hospede_id))).reduce((s, ab) => s + (parseFloat(ab.valor) || 0), 0);
-                acumDiariasAcomp += totalAc; entradasAcomp += entAc; abatAcompTotal += abatAc;
-                return { index: idxAc, nome: ac.nome, cpf: ac.cpf || '-', entrada: entradaAc, saida: ac.saida || res.saida, diaria: diariaAc, dias: diasAc, total: totalAc, valorEntrada: entAc, abatimentos: abatAc, saldoDevedor: Math.max(0, totalAc - (entAc + abatAc)), checkinFeito: !!ac.checkinFeito, checkoutFeito: !!ac.checkoutFeito };
-            });
-
-            const totalEntradas = entradaPrincipal + entradasAcomp;
-            const totalAbatimentos = abatPrincipal + abatAcompTotal + abatGerais;
-            const totalBruto = acumDiariasPrincipal + acumDiariasAcomp + consumoFrigobar;
-            let dividaTotal = totalBruto - (totalEntradas + totalAbatimentos);
-            if (dividaTotal < 0.005) dividaTotal = 0;
-
-            return { diasPassados, tarifaPrincipal, acumDiariasPrincipal, trechosDetalhados, saldoPrincipal, acumDiariasAcomp, detalhesAcomp, consumoFrigobar, entradaPrincipal, entradasAcomp, totalEntradas, totalAbatimentos, totalBruto, dividaTotal };
+        function abrirSeletorRestaurarBackup() { if (exigirMasterParaDeletar('restaurar backup')) document.getElementById('import-file')?.click(); }
+        function importarBackup(ev) {
+            const f = ev.target.files[0]; if (!f) return;
+            const r = new FileReader();
+            r.onload = (e) => { try { const db = JSON.parse(e.target.result); if (Array.isArray(db.quartos)) { saveDB(garantirUsuarioMasterNoDB(db)); mostrarToast('Backup restaurado!'); } } catch (err) { mostrarToast('Arquivo inválido.', 'error'); } };
+            r.readAsText(f);
         }
 
         function verificarSenha() {
-            let loginDigitado = (document.getElementById('input-usuario-acesso')?.value || '').trim().toLowerCase();
-            const senhaDigitada = document.getElementById('input-senha-acesso').value;
-            const db = getDB();
-            if (!loginDigitado && senhaDigitada === SENHA_MESTRE) loginDigitado = 'admin';
-            const u = (db.usuarios || []).find(item => (item.login || '').toLowerCase() === loginDigitado && item.senha === senhaDigitada);
-            const errEl = document.getElementById('login-erro');
-            if (!u || u.ativo === false) {
-                errEl.innerText = u && u.ativo === false ? 'Usuário inativo.' : 'Usuário ou senha incorretos!';
-                errEl.style.display = 'block';
-                return;
-            }
-            errEl.style.display = 'none';
+            const login = (document.getElementById('input-usuario-acesso').value || 'admin').trim().toLowerCase();
+            const senha = document.getElementById('input-senha-acesso').value;
+            const u = getDB().usuarios.find(i => i.login.toLowerCase() === login && i.senha === senha && i.ativo !== false);
+            if (!u) { document.getElementById('login-erro').style.display = 'block'; return; }
             usuarioLogadoAtual = u;
-            estoqueAdminLiberado = (u.perfil === 'Master');
-            aplicarPermissoesUsuarioLogado();
+            document.getElementById('lbl-usuario-logado').innerText = `${u.nome} (${u.perfil})`;
             document.getElementById('login-screen').style.display = 'none';
-            inicializarAutoBackupHandle().then(() => fazerBackupAutomatico(getDB()));
-            mostrarToast(`Bem-vindo(a), ${u.nome}!`);
-        }
-
-        function aplicarPermissoesUsuarioLogado() {
-            if (!usuarioLogadoAtual) return;
-            const isMaster = usuarioLogadoAtual.perfil === 'Master';
-            const perms = isMaster ? [...TODOS_MODULOS_SISTEMA, 'usuarios'] : (usuarioLogadoAtual.permissoes || []);
-            document.getElementById('lbl-usuario-logado').innerText = `${usuarioLogadoAtual.nome} (${usuarioLogadoAtual.perfil})`;
-            document.getElementById('li-menu-usuarios').style.display = isMaster ? 'block' : 'none';
-            TODOS_MODULOS_SISTEMA.forEach(mod => {
-                const a = document.querySelector(`.sidebar-menu a[onclick*="'${mod}'"]`);
-                if (a && a.parentElement) a.parentElement.style.display = perms.includes(mod) ? 'block' : 'none';
-            });
-        }
-
-        function sairSistemaUsuario() {
-            usuarioLogadoAtual = null;
-            document.getElementById('input-senha-acesso').value = '';
-            document.getElementById('login-screen').style.display = 'flex';
-        }
-
-        function switchTab(tabId, element) {
-            if (usuarioLogadoAtual && usuarioLogadoAtual.perfil !== 'Master') {
-                const perms = usuarioLogadoAtual.permissoes || [];
-                if (tabId === 'usuarios' || !perms.includes(tabId)) { mostrarToast('Sem permissão.', 'error'); return; }
-            }
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.sidebar-menu a').forEach(el => el.classList.remove('active'));
-            document.getElementById(tabId)?.classList.add('active');
-            element?.classList.add('active');
             atualizarSistema();
         }
-
-        function atualizarSistema() {
-            const db = getDB();
-            const hojeStr = getDataLocalISO();
-            const totalQ = db.quartos.length;
-            const ocupadosQ = db.quartos.filter(q => q.status === 'Ocupado').length;
-            const dispQ = db.quartos.filter(q => q.status === 'Disponível').length;
-            const reservasAtivas = db.reservas.filter(r => r.status === 'Confirmada' || r.status === 'Hospedado').length;
-
-            document.getElementById('lbl-ocupacao').innerText = (totalQ ? Math.round((ocupadosQ / totalQ) * 100) : 0) + '%';
-            document.getElementById('lbl-disp').innerText = dispQ;
-            document.getElementById('lbl-ocupados').innerText = ocupadosQ;
-            document.getElementById('lbl-reservas').innerText = reservasAtivas;
-
-            const inicioFin = document.getElementById('rel-fin-inicio')?.value || '';
-            const fimFin = document.getElementById('rel-fin-fim')?.value || '';
-            const finFiltrado = (db.financeiro || []).filter(f => (!inicioFin || !fimFin) || (f.data >= inicioFin && f.data <= fimFin));
-            if (document.getElementById('lbl-fin-rec')) document.getElementById('lbl-fin-rec').innerText = `R$ ${finFiltrado.filter(f => f.tipo === 'Receita').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0).toFixed(2)}`;
-            if (document.getElementById('lbl-fin-desp')) document.getElementById('lbl-fin-desp').innerText = `R$ ${finFiltrado.filter(f => f.tipo === 'Despesa').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0).toFixed(2)}`;
-
-            const tbodyFin = document.getElementById('tabela-financeiro');
-            if (tbodyFin) {
-                tbodyFin.innerHTML = finFiltrado.slice().reverse().map(f => {
-                    const isRec = f.tipo === 'Receita';
-                    const hora = (f.horaPagamento || '').slice(0, 5);
-                    return `<tr><td>${formatarDataBR(f.data)} ${escapeHtml(hora)}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento || 'Dinheiro')}</td><td style="font-weight:700; color:${isRec ? 'var(--success)' : 'var(--danger)'};">R$ ${(parseFloat(f.valor) || 0).toFixed(2)}</td><td><button type="button" class="btn btn-sm" onclick="abrirModalEditarFinanceiro(${f.id})"><i class="fa-solid fa-pen"></i></button> ${ehUsuarioMaster() ? `<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})"><i class="fa-solid fa-trash"></i></button>` : ''}</td></tr>`;
-                }).join('');
-            }
-
+        function sairSistemaUsuario() { usuarioLogadoAtual = null; document.getElementById('login-screen').style.display = 'flex'; }
+        function switchTab(id, el) {
+            document.querySelectorAll('.tab-content').forEach(x => x.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu a').forEach(x => x.classList.remove('active'));
+            document.getElementById(id)?.classList.add('active');
+            el?.classList.add('active');
+            atualizarSistema();
+        }
+        function selecionarSegmentoRecepcao(seg) {
+            ['checkin','checkout','sujos','vazios','manutencao'].forEach(n => {
+                document.getElementById(`btn-seg-quad-${n}`)?.classList.toggle('active', n === seg);
+                document.getElementById(`recep-pane-quad-${n}`)?.classList.toggle('active', n === seg);
+            });
             renderizarQuadradosRecepcao();
-            atualizarDashboardAcionavel(db, hojeStr);
         }
-
-        function renderizarQuadradosRecepcao() {
-            const db = getDB();
-            const termo = (document.getElementById('recep-busca-quarto-nome')?.value || '').trim().toLowerCase();
-            const gIn = document.getElementById('grid-quad-checkin');
-            const gOut = document.getElementById('grid-quad-checkout');
-            const gDirty = document.getElementById('grid-quad-sujos');
-            const gFree = document.getElementById('grid-quad-vazios');
-            const gMaint = document.getElementById('grid-quad-manutencao');
-            if (!gIn || !gOut || !gDirty || !gFree || !gMaint) return;
-
-            const inCards = [], outCards = [], dirtyCards = [], freeCards = [], maintCards = [];
-            (db.reservas || []).filter(r => r.status === 'Confirmada').forEach(r => {
-                const q = db.quartos.find(i => i.id == r.quarto_id) || { id: r.quarto_id, numero: '?', categoria: '-' };
-                const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
-                if (termo && !String(q.numero).toLowerCase().includes(termo) && !h.nome.toLowerCase().includes(termo)) return;
-                inCards.push(`<div class="room-box reservado" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(h.nome)}</p><span class="badge badge-warning">Check-in</span></div>`);
+        function switchDividaSubtab(pane) {
+            ['ativos','pos','nf'].forEach(n => {
+                document.getElementById(`btn-divida-tab-${n}`)?.classList.toggle('active', n === pane);
+                document.getElementById(`divida-pane-${n}`)?.classList.toggle('active', n === pane);
             });
-            db.quartos.forEach(q => {
-                if (q.status === 'Ocupado') {
-                    const r = db.reservas.find(i => i.quarto_id == q.id && i.status === 'Hospedado');
-                    const h = r ? db.hospedes.find(i => i.id == r.hospede_id) : null;
-                    if (termo && !String(q.numero).toLowerCase().includes(termo) && !(h?.nome || '').toLowerCase().includes(termo)) return;
-                    outCards.push(`<div class="room-box ocupado" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(h ? h.nome : 'Hóspede')}</p><span class="badge badge-danger">Check-out</span></div>`);
-                }
-                if (q.limpeza === 'Sujo') dirtyCards.push(`<div class="room-box sujo" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>Sujo</p><span class="badge badge-purple">Limpar</span></div>`);
-                if (q.status === 'Disponível') freeCards.push(`<div class="room-box livre" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(q.categoria)}</p><span class="badge badge-success">Livre</span></div>`);
-                if (q.status === 'Manutenção') maintCards.push(`<div class="room-box manutencao" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(q.manutencaoMotivo || 'Reparo')}</p><span class="badge badge-orange">Manutenção</span></div>`);
+            if (pane === 'nf') atualizarBaixasNotaFiscal();
+        }
+        function switchRelatorioSubtab(pane) {
+            ['extrato','diario','caixa','historico'].forEach(n => {
+                document.getElementById(`btn-rel-tab-${n}`)?.classList.toggle('active', n === pane);
+                document.getElementById(`rel-pane-${n}`)?.classList.toggle('active', n === pane);
             });
-
-            gIn.innerHTML = inCards.join('') || '<p style="color:var(--text-light);">Nenhum check-in pendente.</p>';
-            gOut.innerHTML = outCards.join('') || '<p style="color:var(--text-light);">Nenhum quarto ocupado.</p>';
-            gDirty.innerHTML = dirtyCards.join('') || '<p style="color:var(--text-light);">Nenhum quarto sujo.</p>';
-            gFree.innerHTML = freeCards.join('') || '<p style="color:var(--text-light);">Nenhum quarto livre.</p>';
-            gMaint.innerHTML = maintCards.join('') || '<p style="color:var(--text-light);">Nenhum quarto em manutenção.</p>';
+            if (pane === 'extrato') filtrarExtratoIndividualSelect();
+            if (pane === 'diario') atualizarRelatorioDiario();
+            if (pane === 'historico') atualizarHistoricoHospedesEmpresas();
         }
 
-        function abrirModalAcoesQuartoRecep(quartoId) {
-            const db = getDB();
-            const q = db.quartos.find(i => i.id == quartoId);
-            if (!q) return;
-            const resHospedado = db.reservas.find(r => r.quarto_id == q.id && r.status === 'Hospedado');
-            const resConfirmada = !resHospedado ? db.reservas.find(r => r.quarto_id == q.id && r.status === 'Confirmada') : null;
-            document.getElementById('modal-acoes-q-titulo').innerText = `Quarto ${q.numero}`;
-            document.getElementById('modal-acoes-q-info').innerHTML = `Status: <b>${escapeHtml(q.status)}</b> | Limpeza: <b>${escapeHtml(q.limpeza)}</b>`;
-            const div = document.getElementById('modal-acoes-q-botoes');
-            div.innerHTML = '';
-            if (resHospedado) {
-                div.innerHTML += `<button type="button" class="btn btn-danger" onclick="fecharModalAcoesQuartoRecep(); fazerCheckout(${resHospedado.id})">Check-out (Data & Hora)</button>`;
-                div.innerHTML += `<button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); abrirModalDetalheDivida(${resHospedado.id})">Ver Conta / Abater</button>`;
-            } else if (resConfirmada) {
-                div.innerHTML += `<button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); fazerCheckin(${resConfirmada.id})">Check-in</button>`;
-            } else {
-                div.innerHTML += `<button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); mudarLimpeza(${q.id})">Alternar Limpeza</button>`;
-            }
-            document.getElementById('modal-acoes-quarto-recep').style.display = 'flex';
+        function calcularResumoContaReserva(res, q, db, hojeStr) {
+            const dataLimite = (res.status === 'Finalizada' && res.dataCheckoutReal) ? res.dataCheckoutReal : hojeStr;
+            const tarifa = q ? (parseFloat(q.tarifa) || 0) : 0;
+            const dias = calcularDiariasExatas(res.entrada, dataLimite);
+            const totalDiarias = dias * tarifa;
+            const consumoFrig = (db.frigobar_vendas || []).filter(v => (v.hospede_id == res.hospede_id || (q && v.quartoNum == q.numero)) && v.pagamento === 'Conta do Quarto').reduce((s, v) => s + (parseFloat(v.total) || 0), 0);
+            const totalEntradas = parseFloat(res.valorEntrada) || 0;
+            const totalAbatimentos = (res.historicoAbatimentos || []).reduce((s, a) => s + (parseFloat(a.valor) || 0), 0);
+            const totalBruto = totalDiarias + consumoFrig;
+            const dividaTotal = Math.max(0, totalBruto - (totalEntradas + totalAbatimentos));
+            return { diasPassados: dias, totalBruto, totalEntradas, totalAbatimentos, dividaTotal };
         }
 
-        function fecharModalAcoesQuartoRecep() { document.getElementById('modal-acoes-quarto-recep').style.display = 'none'; }
-        function fazerCheckin(reservaId) {
-            const db = getDB();
-            const r = db.reservas.find(i => i.id == reservaId);
-            if (!r) return;
-            r.status = 'Hospedado';
+        function fazerCheckout(reservaId) {
+            const db = getDB(), r = db.reservas.find(i => i.id == reservaId); if (!r) return;
+            const q = db.quartos.find(i => i.id == r.quarto_id), h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+            const hoje = getDataLocalISO(), resumo = calcularResumoContaReserva(r, q, db, hoje);
+            reservaIdCheckoutAtual = reservaId;
+            document.getElementById('modal-checkout-info').innerHTML = `<b>Quarto ${escapeHtml(q ? q.numero : '?')}</b> — <b>${escapeHtml(h.nome)}</b><br>Entrada: ${formatarDataBR(r.entrada)} | Saída Prevista: ${formatarDataBR(r.saida)}`;
+            document.getElementById('modal-checkout-data').value = hoje;
+            document.getElementById('modal-checkout-hora').value = getHoraLocalHMS();
+            const al = document.getElementById('modal-checkout-divida-alerta');
+            al.style.display = resumo.dividaTotal > 0 ? 'block' : 'none';
+            al.innerHTML = resumo.dividaTotal > 0 ? `Saldo devedor: <b>R$ ${resumo.dividaTotal.toFixed(2)}</b> (ficará em Pós-Check-out).` : '';
+            document.getElementById('modal-checkout-data-hora').style.display = 'flex';
+        }
+        function fecharModalCheckout() { document.getElementById('modal-checkout-data-hora').style.display = 'none'; reservaIdCheckoutAtual = null; }
+        function confirmarCheckoutComDataHora() {
+            const db = getDB(), r = db.reservas.find(i => i.id == reservaIdCheckoutAtual); if (!r) return;
+            const dataOut = document.getElementById('modal-checkout-data').value || getDataLocalISO();
+            const horaOut = normalizarHoraHMS(document.getElementById('modal-checkout-hora').value || getHoraLocalHMS());
             const q = db.quartos.find(i => i.id == r.quarto_id);
-            if (q) q.status = 'Ocupado';
-            saveDB(db);
-            mostrarToast('Check-in realizado!');
+            r.status = 'Finalizada'; r.dataCheckoutReal = dataOut; r.horaCheckoutReal = horaOut; r.dataHoraCheckoutReal = normalizarDataHoraISO(dataOut, horaOut);
+            r.dividaPendente = calcularResumoContaReserva(r, q, db, dataOut).dividaTotal > 0;
+            if (q) { q.status = 'Disponível'; q.limpeza = 'Sujo'; }
+            saveDB(db); fecharModalCheckout(); mostrarToast(`Check-out registrado em ${formatarDataBR(dataOut)} ${horaOut}`);
         }
-        function mudarLimpeza(quartoId) {
-            const db = getDB();
-            const q = db.quartos.find(i => i.id == quartoId);
-            if (!q) return;
-            q.limpeza = q.limpeza === 'Limpo' ? 'Sujo' : 'Limpo';
-            saveDB(db);
+        function fazerCheckin(id) {
+            const db = getDB(), r = db.reservas.find(i => i.id == id); if (!r) return;
+            r.status = 'Hospedado'; const q = db.quartos.find(i => i.id == r.quarto_id); if (q) q.status = 'Ocupado';
+            saveDB(db); mostrarToast('Check-in realizado!');
+        }
+
+        function renderizarGestaoDividas(db, hojeStr) {
+            const gA = document.getElementById('grid-quadradinhos-dividas-ativos'), gP = document.getElementById('grid-quadradinhos-dividas-pos');
+            if (!gA && !gP) return;
+            const filtroH = document.getElementById('filtro-divida-hospede')?.value || '';
+            const termo = (document.getElementById('filtro-divida-busca')?.value || '').trim().toLowerCase();
+            const ativos = [], pos = [];
+            db.reservas.forEach(r => {
+                const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?', tarifa: 0 };
+                const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+                const res = calcularResumoContaReserva(r, q, db, hojeStr);
+                if (r.status !== 'Hospedado' && !(r.status === 'Finalizada' && res.dividaTotal > 0)) return;
+                if (filtroH && r.hospede_id != filtroH) return;
+                if (termo && !String(q.numero).toLowerCase().includes(termo) && !h.nome.toLowerCase().includes(termo)) return;
+                const card = `<div class="debt-card ${r.status==='Finalizada'?'post-checkout':(res.dividaTotal>0?'has-debt':'zero-debt')}" onclick="abrirModalDetalheDivida(${r.id})"><div><div class="debt-card-header"><span class="debt-card-room">Quarto ${escapeHtml(q.numero)}</span><span class="badge ${r.status==='Finalizada'?'badge-danger':(res.dividaTotal>0?'badge-warning':'badge-success')}">${r.status==='Finalizada'?'Pós-Checkout':(res.dividaTotal>0?'Em Aberto':'Quitado')}</span></div><div class="debt-card-guest">${escapeHtml(h.nome)}</div></div><div class="debt-card-amount"><span>Saldo:</span><span style="color:${res.dividaTotal>0?'var(--danger)':'var(--success)'};">R$ ${res.dividaTotal.toFixed(2)}</span></div></div>`;
+                if (r.status === 'Finalizada') pos.push(card); else ativos.push(card);
+            });
+            if (gA) gA.innerHTML = ativos.join('') || '<p style="color:var(--text-light);">Nenhum quarto ativo.</p>';
+            if (gP) gP.innerHTML = pos.join('') || '<p style="color:var(--text-light);">Nenhuma dívida pós-check-out.</p>';
+            document.getElementById('count-divida-ativos').innerText = ativos.length;
+            document.getElementById('count-divida-pos').innerText = pos.length;
+        }
+        function abrirModalDetalheDivida(id) {
+            const db = getDB(), r = db.reservas.find(i => i.id == id); if (!r) return;
+            const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+            const res = calcularResumoContaReserva(r, q, db, getDataLocalISO());
+            document.getElementById('modal-detalhe-divida-conteudo').innerHTML = `<div class="modal-summary-box"><b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}<br>Total Bruto: R$ ${res.totalBruto.toFixed(2)} | Pago: R$ ${(res.totalEntradas+res.totalAbatimentos).toFixed(2)} | <b>Saldo: R$ ${res.dividaTotal.toFixed(2)}</b></div>`;
+            const btn = document.getElementById('btn-modal-detalhe-quitar');
+            btn.style.display = res.dividaTotal > 0 ? 'inline-flex' : 'none';
+            btn.onclick = () => { fecharModalDetalheDivida(); darBaixaDivida(r.id); };
+            document.getElementById('modal-detalhe-divida').style.display = 'flex';
+        }
+        function fecharModalDetalheDivida() { document.getElementById('modal-detalhe-divida').style.display = 'none'; }
+        function darBaixaDivida(id) {
+            const db = getDB(), r = db.reservas.find(i => i.id == id); if (!r) return;
+            const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+            const res = calcularResumoContaReserva(r, q, db, getDataLocalISO());
+            reservaIdParaBaixaAtual = id; saldoAtualAlvoBaixa = res.dividaTotal;
+            document.getElementById('modal-info-hospede').innerHTML = `<b>${escapeHtml(h.nome)}</b> (Q.${escapeHtml(q.numero)}) — Saldo: <b>R$ ${res.dividaTotal.toFixed(2)}</b>`;
+            document.getElementById('modal-input-valor').value = res.dividaTotal.toFixed(2);
+            document.getElementById('modal-input-data').value = getDataLocalISO();
+            document.getElementById('modal-input-hora').value = getHoraLocalHMS();
+            atualizarPreviewRestanteModalBaixa();
+            document.getElementById('modal-baixa-divida').style.display = 'flex';
+        }
+        function fecharModalBaixa() { document.getElementById('modal-baixa-divida').style.display = 'none'; }
+        function preencherSaldoTotalModalBaixa() { document.getElementById('modal-input-valor').value = saldoAtualAlvoBaixa.toFixed(2); atualizarPreviewRestanteModalBaixa(); }
+        function atualizarPreviewRestanteModalBaixa() {
+            const v = parseFloat(document.getElementById('modal-input-valor').value) || 0, rest = Math.max(0, saldoAtualAlvoBaixa - v);
+            document.getElementById('modal-preview-restante').innerText = rest <= 0.005 ? 'Quitação total' : `Restará R$ ${rest.toFixed(2)}`;
+        }
+        function confirmarBaixaDivida() {
+            const db = getDB(), r = db.reservas.find(i => i.id == reservaIdParaBaixaAtual); if (!r) return;
+            const val = parseFloat(document.getElementById('modal-input-valor').value) || 0; if (val <= 0) return;
+            const d = document.getElementById('modal-input-data').value || getDataLocalISO(), h = normalizarHoraHMS(document.getElementById('modal-input-hora').value);
+            const f = document.getElementById('modal-select-pagamento').value;
+            const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, hosp = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+            r.historicoAbatimentos = r.historicoAbatimentos || [];
+            r.historicoAbatimentos.push({ id: gerarIdUnico(), data: d, valor: val, tipoPagamento: f });
+            db.financeiro.push({ id: gerarIdUnico(1), reserva_id: r.id, descricao: `Abatimento - ${hosp.nome} (Q.${q.numero})`, tipo: 'Receita', valor: val, data: d, horaPagamento: h, dataHora: normalizarDataHoraISO(d, h), formaPagamento: f });
+            if (calcularResumoContaReserva(r, q, db, getDataLocalISO()).dividaTotal <= 0) r.dividaPendente = false;
+            saveDB(db); fecharModalBaixa(); mostrarToast('Pagamento registrado!');
+        }
+        function atualizarBaixasNotaFiscal() {
+            const db = getDB(), sel = document.getElementById('nf-baixa-empresa');
+            if (sel) { sel.innerHTML = '<option value="">Selecione...</option>' + db.empresas.map(e => `<option value="${e.id}">${escapeHtml(e.nome)}</option>`).join(''); }
+        }
+        function carregarEstadiasBaixaNF() {
+            const db = getDB(), empId = document.getElementById('nf-baixa-empresa').value, box = document.getElementById('nf-baixa-lista-estadias');
+            if (!empId) { box.innerHTML = ''; return; }
+            const lista = db.reservas.filter(r => r.empresa_id == empId && calcularResumoContaReserva(r, db.quartos.find(q => q.id == r.quarto_id), db, getDataLocalISO()).dividaTotal > 0);
+            box.innerHTML = lista.map(r => { const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, s = calcularResumoContaReserva(r, q, db, getDataLocalISO()).dividaTotal; return `<label style="display:flex; justify-content:space-between; padding:8px; border:1px solid var(--border); border-radius:6px; margin-bottom:6px;"><span><input type="checkbox" class="nf-chk-reserva" data-id="${r.id}" data-saldo="${s}" checked onchange="let sum=0; document.querySelectorAll('.nf-chk-reserva:checked').forEach(c=>sum+=+c.dataset.saldo); document.getElementById('nf-baixa-total-selecionado').value='R$ '+sum.toFixed(2); document.getElementById('nf-baixa-valor').value=sum.toFixed(2);"> Quarto ${escapeHtml(q.numero)}</span><b>R$ ${s.toFixed(2)}</b></label>`; }).join('');
+        }
+        function confirmarBaixaNotaFiscalEmpresa() { mostrarToast('Selecione uma empresa com pendências para dar baixa por NF.', 'error'); }
+
+        function filtrarExtratoIndividualSelect() {
+            const db = getDB(), sel = document.getElementById('rel-ind-hospede'), t = (document.getElementById('rel-ind-busca')?.value || '').toLowerCase();
+            if (!sel) return;
+            sel.innerHTML = '<option value="">Selecione...</option>' + db.reservas.filter(r => {
+                const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: '' };
+                return !t || String(q.numero).toLowerCase().includes(t) || h.nome.toLowerCase().includes(t);
+            }).map(r => {
+                const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+                return `<option value="${r.id}">Quarto ${escapeHtml(q.numero)} — ${escapeHtml(h.nome)}</option>`;
+            }).join('');
+        }
+        function gerarExtratoIndividual() {
+            const db = getDB(), r = db.reservas.find(i => i.id == document.getElementById('rel-ind-hospede').value);
+            if (!r) return;
+            const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+            const res = calcularResumoContaReserva(r, q, db, getDataLocalISO());
+            document.getElementById('conteudo-nota-individual').innerHTML = `<p><b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}</p><p>Período: ${formatarDataBR(r.entrada)} a ${formatarDataBR(r.dataCheckoutReal || r.saida)} ${r.horaCheckoutReal||''}</p><p>Total: R$ ${res.totalBruto.toFixed(2)} | Pago: R$ ${(res.totalEntradas+res.totalAbatimentos).toFixed(2)} | Saldo: <b>R$ ${res.dividaTotal.toFixed(2)}</b></p>`;
+            document.getElementById('container-extrato-individual').style.display = 'block';
+        }
+        function atualizarRelatorioDiario() {
+            const db = getDB(), d = document.getElementById('rel-diario-data')?.value || getDataLocalISO();
+            const rows = db.reservas.filter(r => r.status === 'Hospedado' || (r.entrada <= d && (r.dataCheckoutReal || r.saida) >= d)).map(r => {
+                const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?', tarifa: 0 }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+                return `<tr><td>Quarto ${escapeHtml(q.numero)}</td><td>${escapeHtml(h.nome)}</td><td>R$ ${(parseFloat(q.tarifa)||0).toFixed(2)}</td><td>${escapeHtml(r.status)}</td></tr>`;
+            }).join('');
+            document.getElementById('conteudo-relatorio-diario').innerHTML = `<table><thead><tr><th>Quarto</th><th>Hóspede</th><th>Diária</th><th>Status</th></tr></thead><tbody>${rows || '<tr><td colspan="4">Sem registros.</td></tr>'}</tbody></table>`;
+        }
+        function calcularFechamentoCaixa() {
+            const db = getDB(), op = document.getElementById('fechamento-operador').value || 'Recepção';
+            const ti = parseInputDatetimeLocalParaTimestamp(document.getElementById('fechamento-inicio').value, false);
+            const tf = parseInputDatetimeLocalParaTimestamp(document.getElementById('fechamento-fim').value, true);
+            if (ti === null || tf === null) { mostrarToast('Informe início e fim.', 'error'); return; }
+            const lanc = db.financeiro.filter(f => { const ts = parseDataHoraParaTimestamp(f.data, f.horaPagamento, f.dataHora); return ts !== null && ts >= ti && ts <= tf; });
+            const rec = lanc.filter(f => f.tipo === 'Receita').reduce((s, f) => s + (parseFloat(f.valor)||0), 0);
+            const desp = lanc.filter(f => f.tipo === 'Despesa').reduce((s, f) => s + (parseFloat(f.valor)||0), 0);
+            document.getElementById('resultado-fechamento-caixa').innerHTML = `<div class="caixa-print-wrap"><div class="caixa-print-header"><div><b>CAPRI HOTEL — FECHAMENTO DE CAIXA</b><br><small>Operador: ${escapeHtml(op)}</small></div><div>${lanc.length} lançamento(s)</div></div><p>Entradas: <b style="color:var(--success);">R$ ${rec.toFixed(2)}</b> | Despesas/Extras: <b style="color:var(--danger);">R$ ${desp.toFixed(2)}</b> | Saldo: <b>R$ ${(rec-desp).toFixed(2)}</b></p></div>`;
+        }
+        function atualizarHistoricoHospedesEmpresas() {
+            const db = getDB(), t = (document.getElementById('rel-hist-busca')?.value || '').toLowerCase(), st = document.getElementById('rel-hist-status')?.value || '';
+            const tbody = document.getElementById('tabela-historico-hospedes-empresas'); if (!tbody) return;
+            tbody.innerHTML = db.reservas.filter(r => (!st || r.status === st)).filter(r => {
+                const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: '' }, q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '' };
+                return !t || h.nome.toLowerCase().includes(t) || String(q.numero).toLowerCase().includes(t);
+            }).map(r => {
+                const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' }, q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' }, emp = db.empresas.find(e => e.id == r.empresa_id);
+                return `<tr><td>${escapeHtml(r.numNota||'-')}</td><td>${escapeHtml(h.nome)}</td><td>${escapeHtml(emp?emp.nome:'Particular')}</td><td>${escapeHtml(q.numero)}</td><td>${formatarDataBR(r.entrada)} → ${formatarDataBR(r.dataCheckoutReal||r.saida)}</td><td>${escapeHtml(r.placa||'-')}</td><td>R$ ${calcularResumoContaReserva(r,q,db,getDataLocalISO()).totalBruto.toFixed(2)}</td><td>${escapeHtml(r.status)}</td></tr>`;
+            }).join('');
         }
 
         function salvarFinanceiro() {
             const tipo = document.getElementById('fin-tipo').value;
             let desc = document.getElementById('fin-desc').value.trim();
-            const valor = parseFloat(document.getElementById('fin-valor').value);
-            const data = document.getElementById('fin-data').value || getDataLocalISO();
-            const hora = normalizarHoraHMS(document.getElementById('fin-hora').value || getHoraLocalHMS());
-            const formaPagamento = document.getElementById('fin-pag').value;
-            const isExtra = document.getElementById('fin-is-extra')?.checked || false;
-            if (!desc || isNaN(valor) || valor <= 0) { mostrarToast('Preencha descrição e valor.', 'error'); return; }
-            if (isExtra && !desc.toLowerCase().includes('extra')) desc = `Extra: ${desc}`;
+            const val = parseFloat(document.getElementById('fin-valor').value);
+            const d = document.getElementById('fin-data').value || getDataLocalISO();
+            const h = normalizarHoraHMS(document.getElementById('fin-hora').value || getHoraLocalHMS());
+            const pag = document.getElementById('fin-pag').value;
+            if (!desc || isNaN(val) || val <= 0) { mostrarToast('Preencha descrição e valor.', 'error'); return; }
+            if (document.getElementById('fin-is-extra').checked && !desc.toLowerCase().includes('extra')) desc = `Extra: ${desc}`;
             const db = getDB();
-            db.financeiro.push({ id: gerarIdUnico(), descricao: desc, tipo, valor, data, horaPagamento: hora, dataHora: normalizarDataHoraISO(data, hora), formaPagamento, isExtra });
-            saveDB(db);
-            document.getElementById('fin-desc').value = '';
-            document.getElementById('fin-valor').value = '';
-            mostrarToast('Lançamento salvo!');
+            db.financeiro.push({ id: gerarIdUnico(), descricao: desc, tipo, valor: val, data: d, horaPagamento: h, dataHora: normalizarDataHoraISO(d, h), formaPagamento: pag });
+            saveDB(db); document.getElementById('fin-desc').value = ''; document.getElementById('fin-valor').value = '';
         }
-
-        function abrirModalEditarFinanceiro(finId) {
-            const db = getDB();
-            const f = db.financeiro.find(i => String(i.id) === String(finId));
-            if (!f) return;
+        function abrirModalEditarFinanceiro(id) {
+            const f = getDB().financeiro.find(i => String(i.id) === String(id)); if (!f) return;
             window._editFinId = f.id;
-            document.getElementById('modal-edit-fin-desc').value = f.descricao || '';
-            document.getElementById('modal-edit-fin-data').value = f.data || getDataLocalISO();
-            document.getElementById('modal-edit-fin-hora').value = normalizarHoraHMS(f.horaPagamento || getHoraLocalHMS());
-            document.getElementById('modal-edit-fin-valor').value = (parseFloat(f.valor) || 0).toFixed(2);
+            document.getElementById('modal-edit-fin-desc').value = f.descricao;
+            document.getElementById('modal-edit-fin-data').value = f.data;
+            document.getElementById('modal-edit-fin-hora').value = normalizarHoraHMS(f.horaPagamento);
+            document.getElementById('modal-edit-fin-valor').value = f.valor.toFixed(2);
             document.getElementById('modal-edit-fin-pagamento').value = f.formaPagamento || 'Dinheiro';
             document.getElementById('modal-editar-financeiro').style.display = 'flex';
         }
-
         function fecharModalEditarFinanceiro() { document.getElementById('modal-editar-financeiro').style.display = 'none'; }
-
         function confirmarEdicaoFinanceiro() {
-            const db = getDB();
-            const f = db.financeiro.find(i => String(i.id) === String(window._editFinId));
-            if (!f) return;
+            const db = getDB(), f = db.financeiro.find(i => String(i.id) === String(window._editFinId)); if (!f) return;
             f.descricao = document.getElementById('modal-edit-fin-desc').value.trim();
             f.data = document.getElementById('modal-edit-fin-data').value;
             f.horaPagamento = normalizarHoraHMS(document.getElementById('modal-edit-fin-hora').value);
             f.dataHora = normalizarDataHoraISO(f.data, f.horaPagamento);
             f.valor = parseFloat(document.getElementById('modal-edit-fin-valor').value) || 0;
             f.formaPagamento = document.getElementById('modal-edit-fin-pagamento').value;
-            saveDB(db);
-            fecharModalEditarFinanceiro();
-            mostrarToast('Lançamento atualizado!');
+            saveDB(db); fecharModalEditarFinanceiro(); mostrarToast('Atualizado!');
         }
+        function excluirLancamentoFinanceiro(id) { if (!exigirMasterParaDeletar('excluir lançamento')) return; const db = getDB(); db.financeiro = db.financeiro.filter(i => String(i.id) !== String(id)); saveDB(db); }
+        function definirPeriodo30DiasFin() { const h = getDataLocalISO(), i = new Date(); i.setDate(i.getDate()-30); document.getElementById('rel-fin-inicio').value = getDataLocalISO(i); document.getElementById('rel-fin-fim').value = h; atualizarSistema(); }
 
-        function excluirLancamentoFinanceiro(finId) {
-            if (!exigirMasterParaDeletar('excluir lançamento')) return;
-            const db = getDB();
-            db.financeiro = db.financeiro.filter(i => String(i.id) !== String(finId));
-            saveDB(db);
-            mostrarToast('Lançamento excluído!');
+        function renderizarQuadradosRecepcao() {
+            const db = getDB(), t = (document.getElementById('recep-busca-quarto-nome')?.value || '').toLowerCase();
+            const gIn = document.getElementById('grid-quad-checkin'), gOut = document.getElementById('grid-quad-checkout'), gD = document.getElementById('grid-quad-sujos'), gV = document.getElementById('grid-quad-vazios'), gM = document.getElementById('grid-quad-manutencao');
+            if (!gIn) return;
+            const cIn=[], cOut=[], cD=[], cV=[], cM=[];
+            db.reservas.filter(r => r.status === 'Confirmada').forEach(r => {
+                const q = db.quartos.find(i => i.id == r.quarto_id) || { id: r.quarto_id, numero: '?' }, h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
+                if (t && !String(q.numero).includes(t) && !h.nome.toLowerCase().includes(t)) return;
+                cIn.push(`<div class="room-box reservado" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(h.nome)}</p><span class="badge badge-warning">Check-in</span></div>`);
+            });
+            db.quartos.forEach(q => {
+                if (q.status === 'Ocupado') { const r = db.reservas.find(i => i.quarto_id == q.id && i.status === 'Hospedado'), h = r ? db.hospedes.find(i => i.id == r.hospede_id) : null; cOut.push(`<div class="room-box ocupado" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><p>${escapeHtml(h?h.nome:'')}</p><span class="badge badge-danger">Check-out</span></div>`); }
+                if (q.limpeza === 'Sujo') cD.push(`<div class="room-box sujo" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><span class="badge badge-purple">Sujo</span></div>`);
+                if (q.status === 'Disponível') cV.push(`<div class="room-box livre" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><span class="badge badge-success">Livre</span></div>`);
+                if (q.status === 'Manutenção') cM.push(`<div class="room-box manutencao" style="cursor:pointer;" onclick="abrirModalAcoesQuartoRecep(${q.id})"><h4>Quarto ${escapeHtml(q.numero)}</h4><span class="badge badge-orange">Manutenção</span></div>`);
+            });
+            gIn.innerHTML = cIn.join(''); gOut.innerHTML = cOut.join(''); gD.innerHTML = cD.join(''); gV.innerHTML = cV.join(''); gM.innerHTML = cM.join('');
+            document.getElementById('count-quad-checkin').innerText = cIn.length;
+            document.getElementById('count-quad-checkout').innerText = cOut.length;
+            document.getElementById('count-quad-sujos').innerText = cD.length;
+            document.getElementById('count-quad-vazios').innerText = cV.length;
+            document.getElementById('count-quad-manutencao').innerText = cM.length;
         }
-
-        function abrirModalDetalheDivida(reservaId) {
-            const db = getDB();
-            const r = db.reservas.find(i => i.id == reservaId);
-            if (!r) return;
-            const q = db.quartos.find(i => i.id == r.quarto_id) || { numero: '?' };
-            const h = db.hospedes.find(i => i.id == r.hospede_id) || { nome: 'Hóspede' };
-            const resumo = calcularResumoContaReserva(r, q, db, getDataLocalISO());
-            document.getElementById('modal-detalhe-divida-conteudo').innerHTML = `<div class="modal-summary-box"><b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}<br>Total Bruto: R$ ${resumo.totalBruto.toFixed(2)} | Pago: R$ ${(resumo.totalEntradas + resumo.totalAbatimentos).toFixed(2)} | <b>Saldo: R$ ${resumo.dividaTotal.toFixed(2)}</b></div>`;
-            document.getElementById('modal-detalhe-divida').style.display = 'flex';
+        function abrirModalAcoesQuartoRecep(qid) {
+            const db = getDB(), q = db.quartos.find(i => i.id == qid); if (!q) return;
+            const rO = db.reservas.find(r => r.quarto_id == q.id && r.status === 'Hospedado');
+            const rC = !rO ? db.reservas.find(r => r.quarto_id == q.id && r.status === 'Confirmada') : null;
+            document.getElementById('modal-acoes-q-titulo').innerText = `Quarto ${q.numero}`;
+            document.getElementById('modal-acoes-q-info').innerHTML = `Status: <b>${escapeHtml(q.status)}</b> | Limpeza: <b>${escapeHtml(q.limpeza)}</b>`;
+            const b = document.getElementById('modal-acoes-q-botoes'); b.innerHTML = '';
+            if (rO) b.innerHTML += `<button type="button" class="btn btn-danger" onclick="fecharModalAcoesQuartoRecep(); fazerCheckout(${rO.id})">Check-out (Data & Hora)</button><button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); abrirModalDetalheDivida(${rO.id})">Ver Conta / Abater</button>`;
+            else if (rC) b.innerHTML += `<button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); fazerCheckin(${rC.id})">Check-in</button>`;
+            else b.innerHTML += `<button type="button" class="btn btn-success" onclick="fecharModalAcoesQuartoRecep(); let d=getDB(), x=d.quartos.find(i=>i.id==${q.id}); if(x){x.limpeza=x.limpeza==='Limpo'?'Sujo':'Limpo'; saveDB(d);}">Alternar Limpeza</button>`;
+            document.getElementById('modal-acoes-quarto-recep').style.display = 'flex';
         }
+        function fecharModalAcoesQuartoRecep() { document.getElementById('modal-acoes-quarto-recep').style.display = 'none'; }
 
-        function fecharModalDetalheDivida() { document.getElementById('modal-detalhe-divida').style.display = 'none'; }
-        function mascaraCPF(el) { el.value = el.value.replace(/\D/g, '').slice(0, 11).replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2'); }
-        function mascaraCNPJ(el) { el.value = el.value.replace(/\D/g, '').slice(0, 14).replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2'); }
-        function mascaraTelefone(el) { el.value = el.value.replace(/\D/g, '').slice(0, 11); }
-        function alternarMenuMobile() { document.querySelector('aside')?.classList.toggle('mobile-collapsed'); }
-        function definirPeriodo30DiasFin() {
-            const hoje = getDataLocalISO();
-            const ini = new Date(); ini.setDate(ini.getDate() - 30);
-            document.getElementById('rel-fin-inicio').value = getDataLocalISO(ini);
-            document.getElementById('rel-fin-fim').value = hoje;
-            atualizarSistema();
+        function atualizarSistema() {
+            const db = getDB(), hoje = getDataLocalISO();
+            const lancHoje = db.financeiro.filter(f => f.data === hoje);
+            const recDia = lancHoje.filter(f => f.tipo === 'Receita').reduce((s, f) => s + (parseFloat(f.valor)||0), 0);
+            const despDia = lancHoje.filter(f => f.tipo === 'Despesa').reduce((s, f) => s + (parseFloat(f.valor)||0), 0);
+            document.getElementById('lbl-fat-dia').innerText = `R$ ${recDia.toFixed(2)}`;
+            document.getElementById('lbl-desp-dia').innerText = `R$ ${despDia.toFixed(2)}`;
+            document.getElementById('lbl-saldo-dia').innerText = `R$ ${(recDia - despDia).toFixed(2)}`;
+            document.getElementById('lbl-fin-fat-dia').innerText = `R$ ${recDia.toFixed(2)}`;
+            document.getElementById('lbl-ocupacao').innerText = (db.quartos.length ? Math.round((db.quartos.filter(q=>q.status==='Ocupado').length / db.quartos.length)*100) : 0) + '%';
+            document.getElementById('lbl-disp').innerText = db.quartos.filter(q => q.status === 'Disponível').length;
+            document.getElementById('lbl-ocupados').innerText = db.quartos.filter(q => q.status === 'Ocupado').length;
+            document.getElementById('lbl-reservas').innerText = db.reservas.filter(r => r.status === 'Confirmada' || r.status === 'Hospedado').length;
+            document.getElementById('dash-data-ref').innerText = `${formatarDataBR(hoje)} • ${lancHoje.length} lançamento(s)`;
+            document.getElementById('dash-movimentos-dia').innerHTML = lancHoje.length ? `<table><thead><tr><th>Hora</th><th>Descrição</th><th>Tipo</th><th>Forma</th><th>Valor</th></tr></thead><tbody>${lancHoje.map(f=>`<tr><td>${escapeHtml((f.horaPagamento||'').slice(0,5))}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento||'Dinheiro')}</td><td style="font-weight:700; color:${f.tipo==='Receita'?'var(--success)':'var(--danger)'};">${f.tipo==='Receita'?'+':'-'} R$ ${f.valor.toFixed(2)}</td></tr>`).join('')}</tbody></table>` : '<p style="color:var(--text-light);">Nenhuma movimentação hoje.</p>';
+
+            const iniF = document.getElementById('rel-fin-inicio').value, fimF = document.getElementById('rel-fin-fim').value;
+            const finF = db.financeiro.filter(f => (!iniF || !fimF) || (f.data >= iniF && f.data <= fimF));
+            document.getElementById('lbl-fin-rec').innerText = `R$ ${finF.filter(f=>f.tipo==='Receita').reduce((s,f)=>s+f.valor,0).toFixed(2)}`;
+            document.getElementById('lbl-fin-desp').innerText = `R$ ${finF.filter(f=>f.tipo==='Despesa').reduce((s,f)=>s+f.valor,0).toFixed(2)}`;
+            document.getElementById('tabela-financeiro').innerHTML = finF.slice().reverse().map(f => `<tr><td>${formatarDataBR(f.data)} ${escapeHtml((f.horaPagamento||'').slice(0,5))}</td><td>${escapeHtml(f.descricao)}</td><td>${escapeHtml(f.tipo)}</td><td>${escapeHtml(f.formaPagamento||'Dinheiro')}</td><td>R$ ${f.valor.toFixed(2)}</td><td><button type="button" class="btn btn-sm" onclick="abrirModalEditarFinanceiro(${f.id})"><i class="fa-solid fa-pen"></i></button> ${ehUsuarioMaster()?`<button type="button" class="btn btn-danger btn-sm" onclick="excluirLancamentoFinanceiro(${f.id})"><i class="fa-solid fa-trash"></i></button>`:''}</td></tr>`).join('');
+
+            renderizarQuadradosRecepcao();
+            renderizarGestaoDividas(db, hoje);
+            filtrarExtratoIndividualSelect();
+            atualizarHistoricoHospedesEmpresas();
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const hoje = getDataLocalISO();
-            const ini30 = new Date(); ini30.setDate(ini30.getDate() - 30);
-            if (document.getElementById('fin-data')) document.getElementById('fin-data').value = hoje;
+            const h = getDataLocalISO(), i30 = new Date(); i30.setDate(i30.getDate() - 30);
+            ['fin-data','rel-diario-data','nf-baixa-data'].forEach(id => { const el = document.getElementById(id); if (el) el.value = h; });
             if (document.getElementById('fin-hora')) document.getElementById('fin-hora').value = getHoraLocalHMS();
-            if (document.getElementById('rel-fin-inicio')) document.getElementById('rel-fin-inicio').value = getDataLocalISO(ini30);
-            if (document.getElementById('rel-fin-fim')) document.getElementById('rel-fin-fim').value = hoje;
+            if (document.getElementById('rel-fin-inicio')) document.getElementById('rel-fin-inicio').value = getDataLocalISO(i30);
+            if (document.getElementById('rel-fin-fim')) document.getElementById('rel-fin-fim').value = h;
+            if (document.getElementById('fechamento-inicio')) document.getElementById('fechamento-inicio').value = `${h}T00:00`;
+            if (document.getElementById('fechamento-fim')) document.getElementById('fechamento-fim').value = `${h}T23:59`;
             atualizarSistema();
             carregarEstadoInicialSupabase();
         });

@@ -426,6 +426,29 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         </div>
     </div>
 
+    <!-- Modal para Check-out com Data e Hora Editáveis -->
+    <div id="modal-checkout" class="modal-overlay" onmousedown="if(event.target === this) fecharModalCheckout()">
+        <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
+            <h3><i class="fa-solid fa-right-from-bracket" style="color: var(--danger);"></i> Confirmar Check-out (Data/Hora Editáveis)</h3>
+            <div id="modal-checkout-info" class="modal-summary-box"></div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+                <div class="form-group">
+                    <label>Data do Check-out *</label>
+                    <input type="date" id="modal-checkout-data" onchange="atualizarResumoModalCheckout()">
+                </div>
+                <div class="form-group">
+                    <label>Hora do Check-out *</label>
+                    <input type="time" id="modal-checkout-hora" step="1">
+                </div>
+            </div>
+            <div id="modal-checkout-resumo" class="modal-summary-box" style="margin-bottom:0;"></div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-sm" style="background:#64748b;" onclick="fecharModalCheckout()">Cancelar</button>
+                <button type="button" class="btn btn-sm btn-danger" onclick="confirmarCheckoutModal()"><i class="fa-solid fa-check"></i> Confirmar Check-out</button>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal para Baixa de Dívida (com proteção contra fechamento ao selecionar valor) -->
     <div id="modal-baixa-divida" class="modal-overlay" onmousedown="if(event.target === this) fecharModalBaixa()">
         <div class="modal-card" onmousedown="event.stopPropagation()" onclick="event.stopPropagation()">
@@ -699,7 +722,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
         </ul>
         <div class="backup-section">
             <div id="status-auto-bkp-dia" style="font-size: 10.5px; color: #86efac; text-align: center; line-height: 1.35; padding: 6px 8px; background: rgba(255,255,255,0.05); border-radius: 6px;" title="Arquivo único substituído automaticamente a cada movimentação">Auto-BKP Único Ativo</div>
-            <button type="button" class="backup-btn" id="btn-vincular-pasta-bkp" onclick="vincularArquivoUnicoBackup()"><i class="fa-solid fa-folder-open"></i> Vincular Arquivo BKP Único</button>
+            <button type="button" class="backup-btn" id="btn-vincular-pasta-bkp" onclick="vincularPastaBackupUnico()"><i class="fa-solid fa-folder-open"></i> Vincular Pasta BKP Local</button>
             <button type="button" class="backup-btn" onclick="exportarBackup()"><i class="fa-solid fa-download"></i> Salvar Backup</button>
             <button type="button" class="backup-btn" id="btn-restaurar-bkp" onclick="abrirSeletorRestaurarBackup()"><i class="fa-solid fa-upload"></i> Restaurar Backup</button>
             <input type="file" id="import-file" style="display:none" onchange="importarBackup(event)">
@@ -726,12 +749,13 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             <!-- Dashboard Tab -->
             <div id="dashboard" class="tab-content active">
                 <div class="cards-grid">
-                    <div class="card"><h3>Faturamento do Dia</h3><div class="value" id="lbl-fat-dia" style="color:var(--success);">R$ 0,00</div></div>
+                    <div class="card"><h3>Receitas do Dia</h3><div class="value" id="lbl-fat-dia" style="color:var(--success);">R$ 0,00</div></div>
+                    <div class="card"><h3>Despesas do Dia</h3><div class="value" id="lbl-desp" style="color:var(--danger);">R$ 0,00</div></div>
+                    <div class="card"><h3>Saldo do Dia</h3><div class="value" id="lbl-saldo-dia">R$ 0,00</div></div>
                     <div class="card"><h3>Taxa Ocupação</h3><div class="value" id="lbl-ocupacao">0%</div></div>
                     <div class="card"><h3>Quartos Livres</h3><div class="value" id="lbl-disp">0</div></div>
                     <div class="card"><h3>Quartos Ocupados</h3><div class="value" id="lbl-ocupados">0</div></div>
                     <div class="card"><h3>Reservas Ativas</h3><div class="value" id="lbl-reservas">0</div></div>
-                    <div class="card"><h3>Despesas</h3><div class="value" id="lbl-desp" style="color:var(--danger);">R$ 0,00</div></div>
                 </div>
 
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px;">
@@ -838,26 +862,62 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                         <div class="form-group"><label>Bairro</label><input type="text" id="h-bairro" placeholder="Centro"></div>
                         <div class="form-group"><label>Cidade / UF</label><input type="text" id="h-cidade" placeholder="Três Corações - MG"></div>
                     </div>
-                    <div class="form-section-title">Check-in Direto (Opcional)</div>
+                    <div class="form-section-title">Reserva / Check-in Direto do Quarto (Opcional)</div>
                     <div class="form-grid">
                         <div class="form-group">
                             <label>Quarto Disponível</label>
                             <select id="h-checkin-quarto" onchange="aoSelecionarQuartoCheckinDireto()">
-                                <option value="">Não fazer check-in agora</option>
+                                <option value="">Não fazer reserva/check-in agora</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label>Valor da Diária (R$)</label>
-                            <input type="number" step="0.01" id="h-checkin-valor" placeholder="0.00">
+                            <input type="number" step="0.01" id="h-checkin-valor" placeholder="0.00" oninput="calcularReservaDiretaHospede()">
                         </div>
                         <div class="form-group">
-                            <label>Data do Check-in (12h)</label>
-                            <input type="date" id="h-checkin-data">
+                            <label>Data de Entrada (12h)</label>
+                            <input type="date" id="h-checkin-data" onchange="calcularReservaDiretaHospede()">
+                        </div>
+                        <div class="form-group">
+                            <label>Data de Saída (12h)</label>
+                            <input type="date" id="h-res-saida-direta" onchange="calcularReservaDiretaHospede()">
+                        </div>
+                        <div class="form-group">
+                            <label>Valor Total (R$)</label>
+                            <input type="number" step="0.01" id="h-res-valor-direta" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Sinal / Entrada (R$)</label>
+                            <input type="number" step="0.01" id="h-res-sinal-direta" value="0.00" placeholder="0.00">
+                        </div>
+                        <div class="form-group">
+                            <label>Forma de Pagamento</label>
+                            <select id="h-res-pag-direta">
+                                <option>PIX</option>
+                                <option>Dinheiro</option>
+                                <option>Cartão de Crédito</option>
+                                <option>Cartão de Débito</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Ação ao Salvar</label>
+                            <select id="h-res-modo-direta">
+                                <option value="Confirmada">Confirmar Reserva</option>
+                                <option value="Hospedado">Check-in Direto</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Veículo / Modelo</label>
+                            <input type="text" id="h-res-veiculo-direta" placeholder="Ex: Onix Prata">
+                        </div>
+                        <div class="form-group">
+                            <label>Placa</label>
+                            <input type="text" id="h-res-placa-direta" placeholder="Ex: ABC-1234">
                         </div>
                         <div class="form-group" style="justify-content:flex-end;">
                             <label style="display:flex; align-items:center; gap:8px; cursor:pointer; background:#f8fafc; padding:10px 12px; border:1px solid var(--border); border-radius:var(--radius-sm); margin:0;">
                                 <input type="checkbox" id="h-checkin-auto" style="width:16px; height:16px;">
-                                <span><b>Fazer Check-in automático direto</b></span>
+                                <span><b>Aplicar reserva/check-in ao salvar</b></span>
                             </label>
                         </div>
                     </div>
@@ -7796,6 +7856,202 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             carregarEstadoInicialSupabase();
             document.getElementById('input-usuario-acesso')?.focus();
         });
+
+// --- PATCH MELHORIAS CAPRI HOTEL (v5) ---
+let reservaIdCheckoutModalAtual = null;
+
+function abrirModalCheckout(reservaId) {
+    const db = getDB();
+    const res = (db.reservas || []).find(r => String(r.id) === String(reservaId));
+    if (!res) return mostrarToast('Estadia não encontrada.', 'error');
+    const q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id)) || { numero: '?', tarifa: 0 };
+    const h = (db.hospedes || []).find(item => String(item.id) === String(res.hospede_id)) || { nome: 'Hóspede' };
+    reservaIdCheckoutModalAtual = res.id;
+    document.getElementById('modal-checkout-info').innerHTML = `<b>Quarto ${escapeHtml(q.numero)}</b> — ${escapeHtml(h.nome)}<br>Entrada: ${formatarDataBR(res.entrada)}`;
+    document.getElementById('modal-checkout-data').value = res.dataCheckoutReal || getDataLocalISO();
+    document.getElementById('modal-checkout-hora').value = res.horaCheckoutReal || getHoraLocalHMS();
+    atualizarResumoModalCheckout();
+    document.getElementById('modal-checkout').style.display = 'flex';
+}
+
+function fecharModalCheckout() {
+    document.getElementById('modal-checkout').style.display = 'none';
+    reservaIdCheckoutModalAtual = null;
+}
+
+function atualizarResumoModalCheckout() {
+    if (!reservaIdCheckoutModalAtual) return;
+    const db = getDB();
+    const res = (db.reservas || []).find(r => String(r.id) === String(reservaIdCheckoutModalAtual));
+    if (!res) return;
+    const q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id)) || { numero: '?', tarifa: 0 };
+    const dataRef = document.getElementById('modal-checkout-data').value || getDataLocalISO();
+    const resumo = calcularResumoContaReserva(res, q, db, dataRef);
+    document.getElementById('modal-checkout-resumo').innerHTML =
+        `Diárias até ${formatarDataBR(dataRef)}: <b>${resumo.diasPassados}</b> | Total Bruto: <b>R$ ${resumo.totalBruto.toFixed(2)}</b> | Pago: <b style="color:var(--success);">R$ ${(resumo.totalEntradas + resumo.totalAbatimentos).toFixed(2)}</b><br>` +
+        (resumo.dividaTotal > 0 ? `<b style="color:var(--danger);">Saldo pendente pós-check-out: R$ ${resumo.dividaTotal.toFixed(2)}</b>` : `<b style="color:var(--success);">Conta quitada (R$ 0,00)</b>`);
+}
+
+function confirmarCheckoutModal() {
+    if (!reservaIdCheckoutModalAtual) return;
+    const db = getDB();
+    const res = (db.reservas || []).find(r => String(r.id) === String(reservaIdCheckoutModalAtual));
+    if (!res) return;
+    const q = (db.quartos || []).find(item => String(item.id) === String(res.quarto_id));
+    const h = (db.hospedes || []).find(item => String(item.id) === String(res.hospede_id)) || { nome: 'Hóspede' };
+    const dataOut = document.getElementById('modal-checkout-data').value || getDataLocalISO();
+    const horaOut = document.getElementById('modal-checkout-hora').value || getHoraLocalHMS();
+    const resumo = calcularResumoContaReserva(res, q, db, dataOut);
+    if (resumo.dividaTotal > 0) {
+        if (!confirm(`ATENÇÃO: ${h.nome} (Quarto ${q ? q.numero : '?'}) possui dívida de R$ ${resumo.dividaTotal.toFixed(2)}. Registrar check-out em ${formatarDataBR(dataOut)} ${horaOut} mantendo a dívida?`)) return;
+    }
+    res.status = 'Finalizada';
+    res.dataCheckoutReal = dataOut;
+    res.horaCheckoutReal = horaOut;
+    res.dataHoraCheckout = normalizarDataHoraISO(dataOut, horaOut);
+    res.dividaPendente = resumo.dividaTotal > 0;
+    if (Array.isArray(res.trechosQuarto) && res.trechosQuarto.length > 0) {
+        res.trechosQuarto[res.trechosQuarto.length - 1].saida = dataOut;
+    }
+    if (q) { q.status = 'Disponível'; q.limpeza = 'Sujo'; q.manutencaoMotivo = ''; }
+    saveDB(db);
+    fecharModalCheckout();
+    mostrarToast(`Check-out concluído em ${formatarDataBR(dataOut)} às ${horaOut}!`);
+}
+
+// Sobrescreve fazerCheckout para abrir o modal editável
+const _fazerCheckoutOriginal = fazerCheckout;
+fazerCheckout = function(reservaId) { abrirModalCheckout(reservaId); };
+
+function calcularReservaDiretaHospede() {
+    const qId = document.getElementById('h-checkin-quarto')?.value;
+    const ent = document.getElementById('h-checkin-data')?.value || getDataLocalISO();
+    const saiEl = document.getElementById('h-res-saida-direta');
+    const diariaEl = document.getElementById('h-checkin-valor');
+    const totalEl = document.getElementById('h-res-valor-direta');
+    if (!qId) return;
+    if (saiEl && (!saiEl.value || saiEl.value <= ent)) {
+        const dt = new Date(ent + 'T12:00:00');
+        dt.setDate(dt.getDate() + 1);
+        saiEl.value = getDataLocalISO(dt);
+    }
+    const db = getDB();
+    const q = (db.quartos || []).find(item => String(item.id) === String(qId));
+    const diaria = parseFloat(diariaEl?.value) || (q ? q.tarifa : 0);
+    if (diariaEl && !diariaEl.value && q) diariaEl.value = diaria.toFixed(2);
+    if (totalEl && saiEl && saiEl.value) {
+        totalEl.value = (calcularDiariasExatas(ent, saiEl.value) * diaria).toFixed(2);
+    }
+}
+
+const _aoSelQDirOrig = aoSelecionarQuartoCheckinDireto;
+aoSelecionarQuartoCheckinDireto = function() {
+    _aoSelQDirOrig();
+    calcularReservaDiretaHospede();
+};
+
+const _execCheckinDirOrig = executarCheckinDiretoCadastroHospede;
+executarCheckinDiretoCadastroHospede = function(db, hospedeObj, empresaId) {
+    const chkAuto = document.getElementById('h-checkin-auto');
+    const selQuarto = document.getElementById('h-checkin-quarto');
+    if (!chkAuto || !chkAuto.checked || !selQuarto || !selQuarto.value) return null;
+    const q = (db.quartos || []).find(item => String(item.id) === String(selQuarto.value));
+    if (!q || q.status !== 'Disponível') {
+        mostrarToast('Quarto selecionado indisponível.', 'error');
+        return null;
+    }
+    const entrada = document.getElementById('h-checkin-data')?.value || getDataLocalISO();
+    const saiInput = document.getElementById('h-res-saida-direta')?.value;
+    const dtSaida = new Date(entrada + 'T12:00:00'); dtSaida.setDate(dtSaida.getDate() + 1);
+    const saida = saiInput && saiInput > entrada ? saiInput : getDataLocalISO(dtSaida);
+    const tarifa = parseFloat(document.getElementById('h-checkin-valor')?.value) || q.tarifa || 0;
+    const valorTotal = parseFloat(document.getElementById('h-res-valor-direta')?.value) || (calcularDiariasExatas(entrada, saida) * tarifa);
+    const sinal = parseFloat(document.getElementById('h-res-sinal-direta')?.value) || 0;
+    const pag = document.getElementById('h-res-pag-direta')?.value || 'PIX';
+    const modo = document.getElementById('h-res-modo-direta')?.value || 'Hospedado';
+    const veiculo = (document.getElementById('h-res-veiculo-direta')?.value || '').trim() || 'Não informado';
+    const placa = (document.getElementById('h-res-placa-direta')?.value || '').trim() || 'Não informada';
+    q.tarifa = tarifa;
+    q.status = modo === 'Confirmada' ? 'Reservado' : 'Ocupado';
+    q.limpeza = 'Limpo';
+    const numNota = proximoNumeroNota();
+    const resId = Date.now() + 7;
+    db.reservas.push({
+        id: resId, numNota, empresa_id: empresaId ? parseInt(empresaId) : '',
+        hospede_id: hospedeObj.id, quarto_id: q.id, entrada, saida,
+        veiculo, placa, temToalha: 'Sim', qtdToalha: 2, acompanhantes: [],
+        pagamento: pag, valor: valorTotal, valorEntrada: sinal, status: modo,
+        trechosQuarto: [{ quarto_id: q.id, quartoNumero: q.numero, tarifa, entrada, saida }],
+        historicoAbatimentos: [], diariasExcluidas: []
+    });
+    if (sinal > 0) {
+        const hora = getHoraLocalHMS();
+        db.financeiro.push({
+            id: resId + 1, reserva_id: resId,
+            descricao: `Reserva (Nota ${numNota}) - Hóspede: ${hospedeObj.nome} (Quarto ${q.numero})`,
+            tipo: 'Receita', valor: sinal, data: getDataLocalISO(),
+            horaPagamento: hora, dataHora: normalizarDataHoraISO(getDataLocalISO(), hora),
+            hospede_id: hospedeObj.id, formaPagamento: pag
+        });
+    }
+    return { quartoNumero: q.numero, dataCheckin: entrada, tarifaEfetiva: tarifa };
+};
+
+async function vincularPastaBackupUnico() {
+    if (!exigirMasterParaDeletar('vincular pasta de backup')) return;
+    try {
+        if (window.showDirectoryPicker) {
+            const dir = await window.showDirectoryPicker({ mode: 'readwrite' });
+            const file = await dir.getFileHandle(NOME_ARQUIVO_BKP_UNICO, { create: true });
+            autoBackupFileHandle = file;
+            await salvarHandleArquivoUnicoIDB(file);
+            await gravarNoArquivoUnicoVinculado(JSON.stringify(getDB()));
+            atualizarIndicadorAutoBackup(`Pasta ${dir.name} vinculada`, '#86efac');
+            mostrarToast(`Auto-BKP ativo na pasta "${dir.name}" (${NOME_ARQUIVO_BKP_UNICO}).`);
+            return;
+        }
+        await vincularArquivoUnicoBackup();
+    } catch (e) {
+        if (e && e.name !== 'AbortError') mostrarToast('Erro ao vincular pasta de backup.', 'error');
+    }
+}
+
+const _gravarBkpOrig = gravarNoArquivoUnicoVinculado;
+gravarNoArquivoUnicoVinculado = async function(dbContent) {
+    try {
+        if (!autoBackupFileHandle) autoBackupFileHandle = await lerHandleArquivoUnicoIDB();
+        if (!autoBackupFileHandle) return false;
+        if (autoBackupFileHandle.queryPermission) {
+            let perm = await autoBackupFileHandle.queryPermission({ mode: 'readwrite' });
+            if (perm !== 'granted' && autoBackupFileHandle.requestPermission) {
+                perm = await autoBackupFileHandle.requestPermission({ mode: 'readwrite' });
+            }
+            if (perm !== 'granted') return false;
+        }
+        const writable = await autoBackupFileHandle.createWritable();
+        await writable.write(dbContent);
+        await writable.close();
+        return true;
+    } catch { return false; }
+};
+
+const _atualizarSistemaOrig = atualizarSistema;
+atualizarSistema = function() {
+    _atualizarSistemaOrig();
+    const db = getDB();
+    const hoje = getDataLocalISO();
+    const recDia = (db.financeiro || []).filter(f => f.data === hoje && f.tipo === 'Receita').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0);
+    const despDia = (db.financeiro || []).filter(f => f.data === hoje && f.tipo === 'Despesa').reduce((s, f) => s + (parseFloat(f.valor) || 0), 0);
+    const saldoEl = document.getElementById('lbl-saldo-dia');
+    if (saldoEl) {
+        const saldo = recDia - despDia;
+        saldoEl.innerText = `R$ ${saldo.toFixed(2)}`;
+        saldoEl.style.color = saldo >= 0 ? 'var(--primary)' : 'var(--danger)';
+    }
+    const despEl = document.getElementById('lbl-desp');
+    if (despEl) despEl.innerText = `R$ ${despDia.toFixed(2)}`;
+};
+
     </script>
 </body>
 </html>

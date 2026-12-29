@@ -7693,6 +7693,7 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             });
             renderizarControlesPaginacao('paginacao-financeiro', 'financeiro', totalFinFiltrado, 'irPaginaFinanceiro');
             atualizarDashboardAcionavel(db, hojeStr);
+            atualizarDashboardCiclo12h(db, hojeStr);
         }
 
         function selecionarHospedeCadastro(hospedeId) {
@@ -7985,6 +7986,73 @@ fazerCheckout = function(reservaId) {
 
 // Recalcula dividaPendente em todas as reservas ao salvar/atualizar sistema quando necessário
 const _salvarReservaOrig = salvarReserva;
+
+
+function obterJanelaDiaria12h(dataRefIso = getDataLocalISO()) {
+    const [ano, mes, dia] = dataRefIso.split('-').map(Number);
+    const fim = new Date(ano, mes - 1, dia, 12, 0, 0, 0);
+    const inicio = new Date(ano, mes - 1, dia - 1, 12, 0, 0, 0);
+    return { inicioMs: inicio.getTime(), fimMs: fim.getTime(), inicio, fim };
+}
+
+function obterTimestampLancamento(f) {
+    if (!f) return null;
+    if (typeof parseDataHoraParaTimestamp === 'function') {
+        const ts = parseDataHoraParaTimestamp(f.data, f.horaPagamento, f.dataHora);
+        if (ts !== null) return ts;
+    }
+    if (!f.data) return null;
+    const hora = (f.horaPagamento && /^\d{2}:\d{2}(:\d{2})?$/.test(f.horaPagamento))
+        ? (f.horaPagamento.length === 5 ? f.horaPagamento + ':00' : f.horaPagamento)
+        : '12:00:00';
+    const dt = new Date(`${f.data}T${hora}`);
+    return isNaN(dt.getTime()) ? null : dt.getTime();
+}
+
+function atualizarDashboardCiclo12h(db, hojeStr) {
+    const { inicioMs, fimMs, inicio, fim } = obterJanelaDiaria12h(hojeStr);
+    const lancamentos = Array.isArray(db.financeiro) ? db.financeiro : [];
+
+    let recJanela = 0;
+    let despJanela = 0;
+
+    lancamentos.forEach(f => {
+        const ts = obterTimestampLancamento(f);
+        if (ts === null) return;
+        if (ts >= inicioMs && ts <= fimMs) {
+            const val = parseFloat(f.valor) || 0;
+            if (f.tipo === 'Receita') recJanela += val;
+            else if (f.tipo === 'Despesa') despJanela += val;
+        }
+    });
+
+    const lblFat = document.getElementById('lbl-fat-dia');
+    const lblFinFat = document.getElementById('lbl-fin-fat-dia');
+    const lblDesp = document.getElementById('lbl-desp');
+    const lblSaldo = document.getElementById('lbl-saldo-dia');
+
+    if (lblFat) lblFat.innerText = `R$ ${recJanela.toFixed(2)}`;
+    if (lblFinFat) lblFinFat.innerText = `R$ ${recJanela.toFixed(2)}`;
+    if (lblDesp) lblDesp.innerText = `R$ ${despJanela.toFixed(2)}`;
+    if (lblSaldo) {
+        const saldo = recJanela - despJanela;
+        lblSaldo.innerText = `R$ ${saldo.toFixed(2)}`;
+        lblSaldo.style.color = saldo >= 0 ? 'var(--primary)' : 'var(--danger)';
+    }
+
+    const alertas = document.getElementById('dash-alertas-operacionais');
+    if (alertas) {
+        const fmtDtHora = d => `${formatarDataBR(getDataLocalISO(d))} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+        let badgeJanela = alertas.querySelector('.janela-12h-info');
+        if (!badgeJanela) {
+            badgeJanela = document.createElement('div');
+            badgeJanela.className = 'janela-12h-info';
+            badgeJanela.style.cssText = 'margin-top:10px; font-size:12px; color:var(--text-light);';
+            alertas.appendChild(badgeJanela);
+        }
+        badgeJanela.innerHTML = `Janela financeira do Dashboard (12h–12h): <b>${fmtDtHora(inicio)}</b> até <b>${fmtDtHora(fim)}</b> — Receitas: <b style="color:var(--success);">R$ ${recJanela.toFixed(2)}</b> | Despesas: <b style="color:var(--danger);">R$ ${despJanela.toFixed(2)}</b>`;
+    }
+}
 
     </script>
 </body>

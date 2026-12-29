@@ -755,12 +755,13 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             <!-- Dashboard Tab -->
             <div id="dashboard" class="tab-content active">
                 <div class="cards-grid">
-                    <div class="card"><h3>Faturamento do Dia</h3><div class="value" id="lbl-fat-dia" style="color:var(--success);">R$ 0,00</div></div>
+                    <div class="card"><h3>Receitas do Dia</h3><div class="value" id="lbl-fat-dia" style="color:var(--success);">R$ 0,00</div></div>
+                    <div class="card"><h3>Despesas do Dia</h3><div class="value" id="lbl-desp" style="color:var(--danger);">R$ 0,00</div></div>
+                    <div class="card"><h3>Saldo do Dia</h3><div class="value" id="lbl-saldo-dia">R$ 0,00</div></div>
                     <div class="card"><h3>Taxa Ocupação</h3><div class="value" id="lbl-ocupacao">0%</div></div>
                     <div class="card"><h3>Quartos Livres</h3><div class="value" id="lbl-disp">0</div></div>
                     <div class="card"><h3>Quartos Ocupados</h3><div class="value" id="lbl-ocupados">0</div></div>
                     <div class="card"><h3>Reservas Ativas</h3><div class="value" id="lbl-reservas">0</div></div>
-                    <div class="card"><h3>Despesas</h3><div class="value" id="lbl-desp" style="color:var(--danger);">R$ 0,00</div></div>
                 </div>
 
                 <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:18px; margin-bottom:24px;">
@@ -7373,9 +7374,11 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
                 return dataOk && hospOk && pagOk;
             });
 
-            let fatDoDia = db.financeiro.filter(f => f.data === hojeStr && f.tipo === 'Receita').reduce((sum, f) => sum + f.valor, 0);
-            let totalReceita = finFiltrado.filter(f => f.tipo === 'Receita').reduce((sum, f) => sum + f.valor, 0);
-            let totalDespesa = finFiltrado.filter(f => f.tipo === 'Despesa').reduce((sum, f) => sum + f.valor, 0);
+            let fatDoDia = db.financeiro.filter(f => f.data === hojeStr && f.tipo === 'Receita').reduce((sum, f) => sum + (parseFloat(f.valor) || 0), 0);
+            let despDoDia = db.financeiro.filter(f => f.data === hojeStr && f.tipo === 'Despesa').reduce((sum, f) => sum + (parseFloat(f.valor) || 0), 0);
+            let saldoDoDia = fatDoDia - despDoDia;
+            let totalReceita = finFiltrado.filter(f => f.tipo === 'Receita').reduce((sum, f) => sum + (parseFloat(f.valor) || 0), 0);
+            let totalDespesa = finFiltrado.filter(f => f.tipo === 'Despesa').reduce((sum, f) => sum + (parseFloat(f.valor) || 0), 0);
 
             document.getElementById('lbl-fat-dia').innerText = `R$ ${fatDoDia.toFixed(2)}`;
             document.getElementById('lbl-fin-fat-dia').innerText = `R$ ${fatDoDia.toFixed(2)}`;
@@ -7385,7 +7388,12 @@ html, body { width: 100vw; max-width: 100vw; overflow-x: hidden; }
             document.getElementById('lbl-disp').innerText = dispQ;
             document.getElementById('lbl-ocupados').innerText = ocupadosQ;
             document.getElementById('lbl-reservas').innerText = reservasAtivas;
-            document.getElementById('lbl-desp').innerText = `R$ ${totalDespesa.toFixed(2)}`;
+            document.getElementById('lbl-desp').innerText = `R$ ${despDoDia.toFixed(2)}`;
+            let lblSaldoDia = document.getElementById('lbl-saldo-dia');
+            if (lblSaldoDia) {
+                lblSaldoDia.innerText = `R$ ${saldoDoDia.toFixed(2)}`;
+                lblSaldoDia.style.color = saldoDoDia >= 0 ? 'var(--primary)' : 'var(--danger)';
+            }
 
             db.quartos.sort((a, b) => (parseInt(a.numero.replace(/\D/g, '')) || 0) - (parseInt(b.numero.replace(/\D/g, '')) || 0));
 

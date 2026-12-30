@@ -8161,3 +8161,91 @@ function atualizarDashboardCiclo12h(db, hojeStr) {
     </script>
 </body>
 </html>
+<script>
+// ============================================================
+// FUSO HORÁRIO DE BRASÍLIA (America/Sao_Paulo) — AUTO-PREENCHIMENTO
+// ============================================================
+(function () {
+    const TZ_BRASILIA = 'America/Sao_Paulo';
+
+    function obterPartesBrasilia(dateObj = new Date()) {
+        const dtf = new Intl.DateTimeFormat('pt-BR', {
+            timeZone: TZ_BRASILIA,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+        });
+        const partes = {};
+        dtf.formatToParts(dateObj).forEach(p => {
+            if (p.type !== 'literal') partes[p.type] = p.value;
+        });
+        // Normaliza caso algum navegador retorne "24" à meia-noite
+        if (partes.hour === '24') partes.hour = '00';
+        return partes;
+    }
+
+    function dataBrasiliaISO(dateObj = new Date()) {
+        const p = obterPartesBrasilia(dateObj);
+        return `${p.year}-${p.month}-${p.day}`;
+    }
+
+    function horaBrasiliaHMS(dateObj = new Date()) {
+        const p = obterPartesBrasilia(dateObj);
+        return `${p.hour}:${p.minute}:${p.second}`;
+    }
+
+    function dataHoraBrasiliaLocal(dateObj = new Date()) {
+        const p = obterPartesBrasilia(dateObj);
+        return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
+    }
+
+    // Sobrescreve as funções globais do sistema para sempre usar Brasília
+    window.getDataLocalISO = function (dateObj = new Date()) {
+        return dataBrasiliaISO(dateObj);
+    };
+    window.getHoraLocalHMS = function (dateObj = new Date()) {
+        return horaBrasiliaHMS(dateObj);
+    };
+
+    // Preenche apenas campos que ainda estejam vazios
+    function preencherCamposDataHoraBrasilia() {
+        const dataHoje = dataBrasiliaISO();
+        const horaAgora = horaBrasiliaHMS();
+        const dataHoraAgora = dataHoraBrasiliaLocal();
+
+        // Campos <input type="date">
+        document.querySelectorAll('input[type="date"]').forEach(el => {
+            if (!el.value) el.value = dataHoje;
+        });
+
+        // Campos <input type="time">
+        document.querySelectorAll('input[type="time"]').forEach(el => {
+            if (!el.value) {
+                const temStepSeg = el.getAttribute('step') === '1';
+                el.value = temStepSeg ? horaAgora : horaAgora.slice(0, 5);
+            }
+        });
+
+        // Campos <input type="datetime-local">
+        document.querySelectorAll('input[type="datetime-local"]').forEach(el => {
+            if (!el.value) el.value = dataHoraAgora;
+        });
+    }
+
+    // Executa ao carregar a página
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', preencherCamposDataHoraBrasilia);
+    } else {
+        preencherCamposDataHoraBrasilia();
+    }
+
+    // Atualiza campos vazios quando trocar de aba ou abrir qualquer modal
+    document.addEventListener('click', () => {
+        setTimeout(preencherCamposDataHoraBrasilia, 80);
+    });
+})();
+</script>
